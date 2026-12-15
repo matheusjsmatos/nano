@@ -1,0 +1,136 @@
+---
+// Página de acessibilidade (recomendada pelo eMAG): descreve os recursos do site,
+// os atalhos de teclado, as normas de referência e os limites conhecidos.
+// ATENÇÃO ao grupo: revise o texto e o canal de contato antes de publicar.
+import Base from '../layouts/Base.astro';
+import { useLang } from '../i18n.js';
+
+const { lang = 'pt' } = Astro.props;
+const { href: p } = useLang(lang);
+const en = lang === 'en';
+const T = en ? {
+  title: 'Accessibility', h1: 'Accessibility on this site',
+  lede: 'This site is built to be usable by everyone, including people who use screen readers, keyboard-only navigation, screen magnifiers, Brazilian Sign Language (Libras) or who are sensitive to motion.',
+  refsH: 'Reference standards',
+  refs: ['ABNT NBR 17225:2025 — Web accessibility (requirements and recommendations)', 'eMAG 3.1 — Brazilian Government Accessibility Model', 'WCAG 2.2, level AA (W3C)', 'Law 13,146/2015 (Brazilian Inclusion Law), art. 63', 'Law 14,129/2021 (Digital Government Law)', 'Decree 5,296/2004'],
+  refsNote: 'The site aims to meet the requirements of these standards. Automated checks were run during development, but conformance depends on ongoing human review; if you find a barrier, please tell us.',
+  keysH: 'Keyboard shortcuts',
+  keysNote: 'The shortcuts follow the eMAG pattern. The key combination depends on the browser:',
+  keys: [['1', 'Go to content'], ['2', 'Go to the main menu'], ['4', 'Go to the footer']],
+  combos: 'Chrome, Edge and Opera on Windows/Linux: Alt + number · Firefox: Alt + Shift + number · Firefox on macOS: Control + Option + number · Safari and Chrome on macOS: Control + Option + number. The same shortcuts are listed in the accessibility bar, which appears at the top of every page when you press Tab. This site has no search box, so shortcut 3 is not used; the site map lists every page.',
+  tab: 'You can also press Tab right after the page loads to reveal the accessibility bar with the skip links. Esc closes the menu and the accessibility panel.',
+  resH: 'Accessibility resources',
+  res: [
+    ['Accessibility panel', 'The button with the person icon at the top of every page lets you increase or decrease text size (up to 150 %), switch on high contrast, widen letter, word, line and paragraph spacing, and pause all animations. Your choices are remembered on this device.'],
+    ['Dyslexia-friendly reading', 'Switches to the Lexend typeface, designed for reading fluency, with left-aligned text, more space between words and lines, shorter lines, no italics or all-caps and a soft cream background instead of bright white. The reading ruler highlights the line under the pointer (or around the focused element) and dims the rest of the screen.'],
+    ['High contrast', 'Follows the eMAG pattern: black background, white text and yellow underlined links. It is available in the accessibility panel and in the accessibility bar (shown when you press Tab).'],
+    ['Site map and breadcrumbs', 'The site map (link in the footer and in the accessibility bar) lists every page, and a breadcrumb trail at the top of each inner page shows where you are.'],
+    ['Light and dark themes', 'The ◐ button switches between light and dark themes. By default the site follows your operating system setting.'],
+    ['Libras (VLibras)', 'The VLibras widget, from the Brazilian Federal Government, translates the page text into Libras. Open it from the hand icon on the side of the screen.'],
+    ['Reduced motion', 'The image carousel never advances on its own until you press play. If your system is set to reduce motion, or you choose "Pause animations", the background animation and the opening video also stay still.'],
+    ['Responsive layout', 'Every page works from 320 px wide screens to large monitors and with browser zoom up to 200 % or more, without horizontal scrolling. On small screens, wide tables are shown as stacked cards.'],
+    ['Structure', 'Pages use headings in order, landmarks (header, menu, main content, footer), descriptive link text and alternative text for images. Links that open in a new tab say so to screen readers.'],
+  ],
+  limH: 'Known limitations',
+  lim: [
+    'Article titles in the publication lists keep the language of the original paper and are not always marked as such for screen readers.',
+    'PDF files and pages on external sites (journals, Lattes, social networks) are outside our control and may not be accessible.',
+    'The opening animation on the About page has no audio description; it is short, silent and decorative.',
+  ],
+  contactH: 'Found a barrier?',
+  contact: 'Please let us know which page and what happened, using the contacts on the',
+  about: 'About page',
+  tools: 'Checks performed so far: automated testing with axe-core and keyboard navigation testing.',
+} : {
+  title: 'Acessibilidade', h1: 'Acessibilidade neste site',
+  lede: 'Este site foi construído para ser usado por todas as pessoas, inclusive quem usa leitor de tela, navega só pelo teclado, usa ampliador de tela, se comunica em Libras ou é sensível a movimento.',
+  refsH: 'Normas de referência',
+  refs: ['ABNT NBR 17225:2025 — Acessibilidade em conteúdo e aplicações web (requisitos e recomendações)', 'eMAG 3.1 — Modelo de Acessibilidade em Governo Eletrônico', 'WCAG 2.2, nível AA (W3C)', 'Lei nº 13.146/2015 (Lei Brasileira de Inclusão), art. 63', 'Lei nº 14.129/2021 (Lei do Governo Digital)', 'Decreto nº 5.296/2004'],
+  refsNote: 'O site busca atender aos requisitos dessas normas. Verificações automáticas foram feitas durante o desenvolvimento, mas a conformidade depende de revisão humana contínua; se você encontrar uma barreira, avise-nos.',
+  keysH: 'Atalhos de teclado',
+  keysNote: 'Os atalhos seguem o padrão do eMAG. A combinação de teclas depende do navegador:',
+  keys: [['1', 'Ir para o conteúdo'], ['2', 'Ir para o menu principal'], ['4', 'Ir para o rodapé']],
+  combos: 'Chrome, Edge e Opera no Windows/Linux: Alt + número · Firefox: Alt + Shift + número · Firefox no macOS: Control + Option + número · Safari e Chrome no macOS: Control + Option + número. Os mesmos atalhos aparecem na barra de acessibilidade, que surge no topo de todas as páginas ao apertar Tab. O site não tem caixa de busca, por isso o atalho 3 não é usado; o mapa do site lista todas as páginas.',
+  tab: 'Também é possível apertar Tab logo após a página carregar para ver a barra de acessibilidade com os links de salto. A tecla Esc fecha o menu e o painel de acessibilidade.',
+  resH: 'Recursos de acessibilidade',
+  res: [
+    ['Painel de acessibilidade', 'O botão com o ícone de pessoa, no topo de todas as páginas, permite aumentar ou diminuir o texto (até 150 %), ativar o alto contraste, ampliar o espaçamento entre letras, palavras, linhas e parágrafos e pausar todas as animações. As escolhas ficam guardadas neste dispositivo.'],
+    ['Leitura para dislexia', 'Troca a fonte para a Lexend, criada para facilitar a fluência na leitura, com texto alinhado à esquerda, mais espaço entre palavras e linhas, linhas mais curtas, sem itálico nem caixa alta e fundo creme suave no lugar do branco intenso. A régua de leitura destaca a linha sob o cursor (ou em volta do elemento com foco) e escurece o resto da tela.'],
+    ['Alto contraste', 'Segue o padrão do eMAG: fundo preto, texto branco e links amarelos sublinhados. Fica disponível no painel de acessibilidade e na barra de acessibilidade (que aparece ao apertar Tab).'],
+    ['Mapa do site e trilha de navegação', 'O mapa do site (link no rodapé e na barra de acessibilidade) lista todas as páginas, e uma trilha no topo de cada página interna mostra onde você está.'],
+    ['Temas claro e escuro', 'O botão ◐ alterna entre os temas claro e escuro. Por padrão, o site segue a configuração do seu sistema operacional.'],
+    ['Libras (VLibras)', 'O VLibras, do Governo Federal, traduz o texto da página para Libras. Abra pelo ícone de mãos na lateral da tela.'],
+    ['Menos movimento', 'O carrossel de imagens só avança depois que você aperta "Reproduzir". Se o seu sistema estiver configurado para reduzir movimento, ou se você escolher "Pausar animações", a animação de fundo e o vídeo de abertura também ficam parados.'],
+    ['Layout adaptável', 'Todas as páginas funcionam de telas com 320 px de largura até monitores grandes, e com zoom do navegador de 200 % ou mais, sem rolagem lateral. Em telas pequenas, tabelas largas aparecem como cartões empilhados.'],
+    ['Estrutura', 'As páginas usam títulos em ordem, regiões (cabeçalho, menu, conteúdo principal, rodapé), textos de link descritivos e texto alternativo nas imagens. Links que abrem em nova aba avisam isso ao leitor de tela.'],
+  ],
+  limH: 'Limitações conhecidas',
+  lim: [
+    'Os títulos de artigos nas listas de publicações mantêm o idioma original do trabalho e nem sempre estão marcados como tal para leitores de tela.',
+    'Arquivos PDF e páginas de sites externos (periódicos, Lattes, redes sociais) estão fora do nosso controle e podem não ser acessíveis.',
+    'A animação de abertura da página Sobre não tem audiodescrição; ela é curta, sem som e decorativa.',
+  ],
+  contactH: 'Encontrou uma barreira?',
+  contact: 'Conte-nos em qual página e o que aconteceu, pelos contatos da',
+  about: 'página Sobre',
+  tools: 'Verificações feitas até agora: testes automáticos com axe-core e navegação por teclado.',
+};
+---
+<Base title={T.title} lang={lang} funding={false}>
+  <section class="stratum">
+    <div class="wrap">
+      <h1>{T.h1}</h1>
+      <p class="lede">{T.lede}</p>
+    </div>
+  </section>
+
+  <section class="stratum stratum--sunk" aria-labelledby="a11y-res">
+    <div class="wrap">
+      <h2 id="a11y-res">{T.resH}</h2>
+      <dl class="a11y-list">
+        {T.res.map(([h, d]) => (<div><dt>{h}</dt><dd>{d}</dd></div>))}
+      </dl>
+    </div>
+  </section>
+
+  <section class="stratum" aria-labelledby="a11y-keys">
+    <div class="wrap">
+      <h2 id="a11y-keys">{T.keysH}</h2>
+      <p>{T.keysNote}</p>
+      <table class="tbl" style="max-width:34rem">
+        <thead><tr><th scope="col">{en ? 'Key' : 'Tecla'}</th><th scope="col">{en ? 'Action' : 'Ação'}</th></tr></thead>
+        <tbody>{T.keys.map(([k, a]) => <tr><td><kbd>{k}</kbd></td><td>{a}</td></tr>)}</tbody>
+      </table>
+      <p class="small" style="margin-top:1rem">{T.combos}</p>
+      <p class="small">{T.tab}</p>
+    </div>
+  </section>
+
+  <section class="stratum stratum--sunk" aria-labelledby="a11y-refs">
+    <div class="wrap">
+      <h2 id="a11y-refs">{T.refsH}</h2>
+      <ul>{T.refs.map((r) => <li>{r}</li>)}</ul>
+      <p>{T.refsNote}</p>
+      <p class="small muted">{T.tools}</p>
+    </div>
+  </section>
+
+  <section class="stratum" aria-labelledby="a11y-lim">
+    <div class="wrap">
+      <h2 id="a11y-lim">{T.limH}</h2>
+      <ul>{T.lim.map((r) => <li>{r}</li>)}</ul>
+      <h2 style="margin-top:2.5rem">{T.contactH}</h2>
+      <p>{T.contact} <a href={p('about/')}>{T.about}</a>.</p>
+    </div>
+  </section>
+</Base>
+
+<style>
+  .a11y-list { display: grid; gap: 1.4rem; margin: 1.5rem 0 0; max-width: 72ch; }
+  .a11y-list dt { font-family: var(--sans); font-weight: 600; font-size: var(--t-m); }
+  .a11y-list dd { margin: .25rem 0 0; }
+  kbd { font-family: var(--mono); font-size: .9em; border: 1px solid var(--line-firm); border-bottom-width: 2px;
+    border-radius: 4px; padding: .05rem .45rem; background: var(--paper-lift); }
+  ul { max-width: 72ch; }
+  li { margin-bottom: .4rem; }
+</style>

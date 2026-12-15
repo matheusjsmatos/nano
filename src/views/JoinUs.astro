@@ -45,6 +45,7 @@ const T = en ? {
 
   <section class="stratum stratum--sunk">
     <div class="wrap">
+      <h2 class="sr">{en ? 'Training levels' : 'Níveis de formação'}</h2>
       <div class="grid g-2">
         {T.levels.map(([t, d]) => (
           <div><h3>{t}</h3><p class="small">{d}</p></div>))}

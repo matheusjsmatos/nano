@@ -40,6 +40,7 @@ const ptLang = (n, f) => en && !n[`${f}_en`] ? 'pt' : undefined;
   </section>
   <section class="stratum stratum--sunk">
     <div class="wrap">
+      <h2 class="sr">{en ? 'News items' : 'Lista de notícias'}</h2>
       <div class="grid g-3" id="feed">
         {items.map(n => (
           <article class="card" data-cat={n.category}>

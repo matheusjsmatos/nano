@@ -12,12 +12,12 @@ const p = (s) => (base + s).replace(/\/{2,}/g, '/');
   {items.map((f) => {
     const inner = f.logo
       ? <img src={p(f.logo)} alt={f.full ?? f.name} loading="lazy" />
-      : <span class="wall__label">{f.name}</span>;
+      : <span class="wall__label">{f.name}{f.full && f.full !== f.name && <span class="sr"> — {f.full}</span>}</span>;
     return (
       <li>
         {f.url
-          ? <a href={f.url} title={f.full ?? f.name} rel="noopener">{inner}</a>
-          : <span class="wall__static" title={f.full ?? f.name}>{inner}</span>}
+          ? <a href={f.url} rel="noopener">{inner}</a>
+          : <span class="wall__static">{inner}</span>}
       </li>
     );
   })}

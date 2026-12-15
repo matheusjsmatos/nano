@@ -10,6 +10,33 @@ const desc = description ?? t('site.desc');
 const here = Astro.url.pathname.replace(/\/$/, '') || '/';
 const alt = altPath(Astro.url.pathname);
 const LOGO = asset('media/brand/nano-logo.png');
+const pageTitle = title ? `${title} — NANO` : 'NANO — The Nanoscale Physics Group';
+const ogImage = new URL(LOGO, Astro.site).href;
+const locale = lang === 'en' ? 'en_US' : 'pt_BR';
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'ResearchOrganization',
+  name: 'NANO — The Nanoscale Physics Group',
+  alternateName: 'Grupo de Física em Nanoescala',
+  url: new URL(p(''), Astro.site).href,
+  logo: ogImage,
+  description: t('site.desc'),
+  parentOrganization: { '@type': 'CollegeOrUniversity', name: 'Universidade Federal de Ouro Preto', url: 'https://ufop.br' },
+  address: { '@type': 'PostalAddress', streetAddress: 'Campus Morro do Cruzeiro', addressLocality: 'Ouro Preto', addressRegion: 'MG', postalCode: '35400-000', addressCountry: 'BR' },
+  sameAs: ['https://www.linkedin.com/company/144213459/', 'https://nano.ufop.br/', 'http://dgp.cnpq.br/dgp/espelhogrupo/479477'],
+};
+// trilha de navegação (eMAG 3.4): Início › seção › página
+const segs = here.replace(new RegExp('^' + p('').replace(/\/$/, '')), '').split('/').filter(Boolean);
+const crumbLabel = {
+  research: t('nav.research'), people: t('nav.people'), publications: t('nav.publications'), projects: t('nav.projects'),
+  facilities: t('nav.facilities'), international: t('nav.international'), outreach: t('nav.outreach'), news: t('nav.news'),
+  about: t('nav.about'), awards: t('nav.awards'), topics: t('ftr.topics'), 'former-students': t('ftr.training'),
+  'join-us': t('ftr.join'), producao: lang === 'en' ? 'Research output' : 'Produção', acessibilidade: t('a11y.page'), 'mapa-do-site': t('sitemap'),
+};
+const crumbs = segs.map((sg, i) => ({
+  href: p(segs.slice(0, i + 1).join('/') + '/'),
+  label: i === segs.length - 1 ? (title ?? crumbLabel[sg] ?? sg) : (crumbLabel[sg] ?? sg),
+}));
 const nav = ['research', 'people', 'publications', 'projects', 'facilities', 'international', 'outreach', 'news', 'about']
   .map((k) => [t(`nav.${k}`), p(`${k}/`)]);
 ---
@@ -18,19 +45,48 @@ const nav = ['research', 'people', 'publications', 'projects', 'facilities', 'in
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>{title ? `${title} — NANO` : 'NANO — The Nanoscale Physics Group'}</title>
+  <title>{pageTitle}</title>
   <meta name="description" content={desc} />
   <link rel="alternate" hreflang={alt.lang === 'en' ? 'en' : 'pt-BR'} href={new URL(alt.path, Astro.site).href} />
   <link rel="canonical" href={Astro.url.href} />
   <link rel="icon" href={LOGO} />
+  <link rel="alternate" hreflang="x-default" href={new URL(lang === 'en' ? alt.path : Astro.url.pathname, Astro.site).href} />
+  <meta name="robots" content="index, follow, max-image-preview:large" />
+  <meta name="author" content="NANO — Universidade Federal de Ouro Preto" />
+  <meta name="theme-color" content="#EDEBE6" media="(prefers-color-scheme: light)" />
+  <meta name="theme-color" content="#161817" media="(prefers-color-scheme: dark)" />
+  <meta property="og:site_name" content="NANO — The Nanoscale Physics Group" />
+  <meta property="og:locale" content={locale} />
+  <meta property="og:locale:alternate" content={lang === 'en' ? 'pt_BR' : 'en_US'} />
+  <meta property="og:url" content={Astro.url.href} />
   <meta property="og:title" content={title ?? 'NANO — The Nanoscale Physics Group'} />
   <meta property="og:description" content={desc} />
-  <meta property="og:image" content={LOGO} />
+  <meta property="og:image" content={ogImage} />
+  <meta property="og:image:alt" content="NANO — The Nanoscale Physics Group" />
   <meta property="og:type" content="website" />
+  <meta name="twitter:card" content="summary" />
+  <meta name="twitter:title" content={title ?? 'NANO — The Nanoscale Physics Group'} />
+  <meta name="twitter:description" content={desc} />
+  <meta name="twitter:image" content={ogImage} />
+  <meta name="twitter:image:alt" content="NANO — The Nanoscale Physics Group" />
+  <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />
   <script is:inline>
-    (() => { const t = localStorage.getItem('nano-theme');
-      if (t === 'dark' || (!t && matchMedia('(prefers-color-scheme:dark)').matches))
-        document.documentElement.dataset.theme = 'dark'; })();
+    (() => {
+      const d = document.documentElement;
+      d.classList.add('js');
+      try {
+        const t = localStorage.getItem('nano-theme');
+        if (t === 'dark' || (!t && matchMedia('(prefers-color-scheme:dark)').matches)) d.dataset.theme = 'dark';
+        const fs = parseInt(localStorage.getItem('nano-fs'), 10);
+        if (fs >= 100 && fs <= 150) d.style.fontSize = fs + '%';
+        if (localStorage.getItem('nano-contrast') === 'high') d.dataset.contrast = 'high';
+        if (localStorage.getItem('nano-spacing') === 'wide') d.dataset.spacing = 'wide';
+        if (localStorage.getItem('nano-dyslexia') === 'on') d.dataset.dyslexia = 'on';
+        if (localStorage.getItem('nano-ruler') === 'on') d.dataset.ruler = 'on';
+        if (localStorage.getItem('nano-motion') === 'off' ||
+            (!localStorage.getItem('nano-motion') && matchMedia('(prefers-reduced-motion: reduce)').matches)) d.dataset.motion = 'off';
+      } catch (e) {}
+    })();
   </script>
   {accent && <style set:html={`:root{--accent:var(--nm-${accent})}`} />}
   <style>
@@ -47,26 +103,84 @@ const nav = ['research', 'people', 'publications', 'projects', 'facilities', 'in
   </style>
 </head>
 <body>
-  <a class="skip" href="#main">{t('skip')}</a>
-  <header class="hdr">
+  <!-- barra de acessibilidade (eMAG 3.1, cap. 4.3): atalhos, alto contraste e página de acessibilidade -->
+  <nav class="barra" aria-label={t('skips.aria')}>
+    <div class="wrap barra__in">
+      <ul class="barra__atalhos">
+        <li><a href="#main" accesskey="1">{t('skip.short')} <span class="skip__k">[1]</span></a></li>
+        <li><a href="#nav" accesskey="2" id="skip-nav">{t('skip.nav.short')} <span class="skip__k">[2]</span></a></li>
+        <li><a href="#rodape" accesskey="4">{t('skip.footer.short')} <span class="skip__k">[4]</span></a></li>
+      </ul>
+      <ul class="barra__botoes">
+        <li><a href={p('acessibilidade/')}>{t('a11y.page')}</a></li>
+        <li><a href={p('mapa-do-site/')}>{t('sitemap')}</a></li>
+        <li><button type="button" id="contrast-bar" aria-pressed="false">{t('a11y.contrast')}</button></li>
+      </ul>
+    </div>
+  </nav>
+  <header class="hdr" id="hdr">
     <div class="wrap hdr__in">
       <a class="brand" href={p('')}>
         <img src={LOGO} alt="NANO — The Nanoscale Physics Group" />
       </a>
-      <nav class="nav" id="nav" aria-label="Principal">
-        {nav.map(([label, href]) => (
-          <a href={href} aria-current={here.startsWith(href.replace(/\/$/, '')) && href !== p('') ? 'page' : undefined}>{label}</a>
+      <nav class="nav" id="nav" aria-label={t('nav.aria')}>
+        {nav.map(([label, href], i) => (
+          <a href={href} style={`--i:${i}`} aria-current={here.startsWith(href.replace(/\/$/, '')) && href !== p('') ? 'page' : undefined}>
+            <span class="nav__n" aria-hidden="true">{String(i + 1).padStart(2, '0')}</span>
+            <span class="nav__l">{label}</span>
+            <span class="nav__go" aria-hidden="true">→</span>
+          </a>
         ))}
+        <a class="nav__cta" href={p('join-us/')}>{t('ftr.join')}</a>
+        <div class="nav__prefs" role="group" aria-label={t('prefs')}>
+          <a class="iconbtn lang" href={alt.path} hreflang={alt.lang} lang={alt.lang}>{t('lang.switch')}</a>
+          <button type="button" class="iconbtn" data-theme-toggle aria-pressed="false"><span aria-hidden="true">◐</span> {t('theme.short')}</button>
+        </div>
       </nav>
       <div class="hdr__tools">
-        <a class="iconbtn lang" href={alt.path} hreflang={alt.lang} lang={alt.lang} aria-label={t('lang.switch.aria')}>
+        <a class="iconbtn lang hdr__opt" href={alt.path} hreflang={alt.lang} lang={alt.lang} aria-label={`${lang === 'en' ? 'PT' : 'EN'} — ${t('lang.switch.aria')}`}>
           <span aria-hidden="true">{lang === 'en' ? 'PT' : 'EN'}</span></a>
-        <button class="iconbtn" id="theme" aria-label={t('theme')}>◐</button>
-        <button class="iconbtn burger" id="burger" aria-expanded="false" aria-controls="nav" data-open={t('close')} data-closed={t('menu')}>{t('menu')}</button>
+        <button type="button" class="iconbtn hdr__opt" data-theme-toggle aria-label={t('theme')} aria-pressed="false"><span aria-hidden="true">◐</span></button>
+        <button type="button" class="iconbtn" id="a11y-btn" aria-expanded="false" aria-controls="a11y-panel" aria-label={t('a11y.btn')}>
+          <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="4.5" r="1.6"/><path d="M5 8.5l7 1.5 7-1.5M12 10v5m0 0l-3 5.5M12 15l3 5.5"/></svg>
+        </button>
+        <button type="button" class="iconbtn burger" id="burger" aria-expanded="false" aria-controls="nav"
+          data-open-label={t('close')} data-closed-label={t('menu')} data-open-aria={t('menu.close.aria')} data-closed-aria={t('menu.open.aria')}
+          aria-label={t('menu.open.aria')}>
+          <span class="burger__ico" aria-hidden="true"><i></i><i></i><i></i></span>
+          <span class="burger__txt" aria-hidden="true">{t('menu')}</span>
+        </button>
+      </div>
+    </div>
+    <div class="a11y" id="a11y-panel" role="group" aria-labelledby="a11y-h" hidden>
+      <div class="wrap a11y__in">
+        <p class="a11y__h sans" id="a11y-h">{t('a11y.title')}</p>
+        <div class="a11y__row" role="group" aria-label={t('a11y.font')}>
+          <button type="button" class="iconbtn" id="fs-dec" aria-label={t('a11y.dec')}><span aria-hidden="true">A−</span></button>
+          <button type="button" class="iconbtn" id="fs-reset" aria-label={t('a11y.reset')}><span aria-hidden="true">A</span></button>
+          <button type="button" class="iconbtn" id="fs-inc" aria-label={t('a11y.inc')}><span aria-hidden="true">A+</span></button>
+          <span class="a11y__val small" id="fs-val" aria-live="polite">100%</span>
+        </div>
+        <button type="button" class="iconbtn" id="contrast" aria-pressed="false">{t('a11y.contrast')}</button>
+        <button type="button" class="iconbtn" id="dyslexia" aria-pressed="false">{t('a11y.dyslexia')}</button>
+        <button type="button" class="iconbtn" id="ruler" aria-pressed="false">{t('a11y.ruler')}</button>
+        <button type="button" class="iconbtn" id="spacing" aria-pressed="false">{t('a11y.spacing')}</button>
+        <button type="button" class="iconbtn" id="motion" aria-pressed="false">{t('a11y.motion')}</button>
+        <a class="a11y__more small" href={p('acessibilidade/')}>{t('a11y.page')}</a>
+        <button type="button" class="iconbtn a11y__close" id="a11y-close" aria-label={t('a11y.close')}><span aria-hidden="true">✕</span></button>
       </div>
     </div>
   </header>
-  <main id="main"><slot /></main>
+  <main id="main" tabindex="-1">
+    {crumbs.length > 0 && (
+      <nav class="crumbs wrap" aria-label={t('crumbs')}>
+        <ol>
+          <li><a href={p('')}>{t('home')}</a></li>
+          {crumbs.map((c, i) => <li>{i === crumbs.length - 1 ? <span aria-current="page">{c.label}</span> : <a href={c.href}>{c.label}</a>}</li>)}
+        </ol>
+      </nav>)}
+    <slot />
+  </main>
   {funding && (
     <section class="stratum stratum--sunk funding" aria-labelledby="funding-h">
       <div class="wrap">
@@ -74,25 +188,25 @@ const nav = ['research', 'people', 'publications', 'projects', 'facilities', 'in
         <LogoWall items={funders.funders} />
       </div>
     </section>)}
-  <footer class="ftr">
+  <footer class="ftr" id="rodape" tabindex="-1">
     <div class="wrap">
       <div class="grid g-4">
         <div>
           <a class="brand" href={p('')}>
             <img src={LOGO} alt="NANO — The Nanoscale Physics Group" />
           </a>
-          <p class="small" style="opacity:.7;margin-top:.9rem">
+          <p class="small ftr__addr">
             {t('ftr.dept')}<br />
             {t('ftr.univ')}
           </p>
         </div>
-        <div><h4>{t('ftr.research')}</h4><ul>
+        <div><h2 class="ftr__h">{t('ftr.research')}</h2><ul>
           <li><a href={p('research/')}>{t('ftr.areas')}</a></li>
           <li><a href={p('topics/')}>{t('ftr.topics')}</a></li>
           <li><a href={p('publications/')}>{t('nav.publications')}</a></li>
           <li><a href={p('projects/')}>{t('nav.projects')}</a></li>
         </ul></div>
-        <div><h4>{t('ftr.group')}</h4><ul>
+        <div><h2 class="ftr__h">{t('ftr.group')}</h2><ul>
           <li><a href={p('people/')}>{t('nav.people')}</a></li>
           <li><a href={p('people/former-students/')}>{t('ftr.training')}</a></li>
           <li><a href={p('facilities/')}>{t('nav.facilities')}</a></li>
@@ -100,9 +214,11 @@ const nav = ['research', 'people', 'publications', 'projects', 'facilities', 'in
           <li><a href={p('international/')}>{t('ftr.intl')}</a></li>
           <li><a href={p('outreach/')}>{t('ftr.outreach')}</a></li>
         </ul></div>
-        <div><h4>{t('ftr.contact')}</h4><ul>
+        <div><h2 class="ftr__h">{t('ftr.contact')}</h2><ul>
           <li><a href={p('join-us/')}>{t('ftr.join')}</a></li>
           <li><a href={p('about/')}>{t('nav.about')}</a></li>
+          <li><a href={p('acessibilidade/')}>{t('a11y.page')}</a></li>
+          <li><a href={p('mapa-do-site/')}>{t('sitemap')}</a></li>
           <li><a href="https://www.linkedin.com/company/144213459/" rel="noopener">LinkedIn</a></li>
           <li>Campus Morro do Cruzeiro<br />Ouro Preto — MG — 35400-000</li>
         </ul></div>
@@ -114,18 +230,184 @@ const nav = ['research', 'people', 'publications', 'projects', 'facilities', 'in
     </div>
   </footer>
   <script is:inline>
-    document.getElementById('theme').addEventListener('click', () => {
+    (() => {
       const d = document.documentElement;
-      const next = d.dataset.theme === 'dark' ? 'light' : 'dark';
-      d.dataset.theme = next === 'dark' ? 'dark' : '';
-      localStorage.setItem('nano-theme', next);
-    });
-    const b = document.getElementById('burger'), n = document.getElementById('nav');
-    b.addEventListener('click', () => {
-      const open = n.classList.toggle('nav--open');
-      b.setAttribute('aria-expanded', String(open));
-      b.textContent = open ? b.dataset.open : b.dataset.closed;
-    });
+      const $ = (id) => document.getElementById(id);
+      const store = (k, v) => { try { v == null ? localStorage.removeItem(k) : localStorage.setItem(k, v); } catch (e) {} };
+      const hdr = $('hdr'), burger = $('burger'), nav = $('nav');
+      const mq = matchMedia('(max-width: 640px)');
+
+      /* tema claro/escuro */
+      const themeBtns = document.querySelectorAll('[data-theme-toggle]');
+      const syncTheme = () => themeBtns.forEach((b) => b.setAttribute('aria-pressed', String(d.dataset.theme === 'dark')));
+      syncTheme();
+      themeBtns.forEach((b) => b.addEventListener('click', () => {
+        const next = d.dataset.theme === 'dark' ? 'light' : 'dark';
+        d.dataset.theme = next === 'dark' ? 'dark' : '';
+        store('nano-theme', next); syncTheme();
+      }));
+
+      /* menu móvel / tablet */
+      const bg = [document.getElementById('main'), $('rodape'), document.querySelector('.funding')].filter(Boolean);
+      const setMenu = (open, returnFocus) => {
+        nav.classList.toggle('nav--open', open);
+        d.classList.toggle('menu-open', open);
+        burger.setAttribute('aria-expanded', String(open));
+        burger.setAttribute('aria-label', open ? burger.dataset.openAria : burger.dataset.closedAria);
+        burger.querySelector('.burger__txt').textContent = open ? burger.dataset.openLabel : burger.dataset.closedLabel;
+        bg.forEach((el) => (open ? el.setAttribute('inert', '') : el.removeAttribute('inert')));
+        if (open) {
+          d.style.setProperty('--hdr-h', hdr.offsetHeight + 'px');
+          const cur = nav.querySelector('[aria-current]') || nav.querySelector('a');
+          cur && cur.focus({ preventScroll: true });
+        } else if (returnFocus) burger.focus();
+      };
+      burger.addEventListener('click', () => setMenu(!nav.classList.contains('nav--open')));
+      nav.addEventListener('click', (e) => { if (e.target.closest('a')) setMenu(false); });
+      mq.addEventListener('change', () => { if (!mq.matches) setMenu(false); });
+
+      /* painel de acessibilidade */
+      const btn = $('a11y-btn'), panel = $('a11y-panel');
+      const setPanel = (open, returnFocus) => {
+        panel.hidden = !open;
+        btn.setAttribute('aria-expanded', String(open));
+        if (open) { setMenu(false); $('fs-inc').focus(); } else if (returnFocus) btn.focus();
+      };
+      btn.addEventListener('click', () => setPanel(panel.hidden));
+      $('a11y-close').addEventListener('click', () => setPanel(false, true));
+
+      let fs = parseInt(d.style.fontSize, 10) || 100;
+      const applyFs = (v) => {
+        fs = Math.min(150, Math.max(100, v));
+        d.style.fontSize = fs === 100 ? '' : fs + '%';
+        store('nano-fs', fs === 100 ? null : fs);
+        $('fs-val').textContent = fs + '%';
+        $('fs-dec').disabled = fs <= 100; $('fs-inc').disabled = fs >= 150;
+      };
+      applyFs(fs);
+      $('fs-dec').addEventListener('click', () => applyFs(fs - 10));
+      $('fs-inc').addEventListener('click', () => applyFs(fs + 10));
+      $('fs-reset').addEventListener('click', () => applyFs(100));
+
+      /* alternâncias persistentes: alto contraste, espaçamento de texto, pausa de animações */
+      const toggle = (ids, key, val, storeKey, onChange) => {
+        const bs = [].concat(ids).map($).filter(Boolean);
+        const sync = () => bs.forEach((b) => b.setAttribute('aria-pressed', String(d.dataset[key] === val)));
+        sync();
+        bs.forEach((b) => b.addEventListener('click', () => {
+          const on = d.dataset[key] !== val;
+          if (on) d.dataset[key] = val; else delete d.dataset[key];
+          store(storeKey, on ? val : (key === 'motion' ? 'on' : null)); sync();
+          onChange && onChange(on);
+        }));
+      };
+      toggle(['contrast', 'contrast-bar'], 'contrast', 'high', 'nano-contrast');
+
+      /* atalho "Menu [2]": no celular, abre o menu em vez de saltar para um bloco oculto */
+      $('skip-nav').addEventListener('click', (e) => { if (mq.matches) { e.preventDefault(); setMenu(true); } });
+      toggle('spacing', 'spacing', 'wide', 'nano-spacing');
+
+      /* dislexia: fonte Lexend (carregada só quando o modo é ligado) e régua de leitura */
+      const loadLexend = () => {
+        if (document.getElementById('lexend-font')) return;
+        const l = document.createElement('link');
+        l.id = 'lexend-font'; l.rel = 'stylesheet';
+        l.href = 'https://fonts.googleapis.com/css2?family=Lexend:wght@300..700&display=swap';
+        document.head.appendChild(l);
+      };
+      if (d.dataset.dyslexia === 'on') loadLexend();
+      toggle('dyslexia', 'dyslexia', 'on', 'nano-dyslexia', (on) => on && loadLexend());
+
+      const ruler = document.createElement('div');
+      ruler.className = 'ruler'; ruler.setAttribute('aria-hidden', 'true');
+      document.body.appendChild(ruler);
+      const moveRuler = (y) => { ruler.style.transform = `translateY(${y}px)`; };
+      document.addEventListener('pointermove', (e) => { if (d.dataset.ruler === 'on') moveRuler(e.clientY); }, { passive: true });
+      /* no teclado, a régua acompanha o elemento focado */
+      document.addEventListener('focusin', (e) => {
+        if (d.dataset.ruler !== 'on' || !(e.target instanceof Element)) return;
+        const r = e.target.getBoundingClientRect(); moveRuler(r.top + r.height / 2);
+      });
+      toggle('ruler', 'ruler', 'on', 'nano-ruler', (on) => on && moveRuler(innerHeight / 3));
+      const motionOff = () => d.dataset.motion === 'off';
+      const applyMotion = () => {
+        document.querySelectorAll('video[autoplay], video[data-autoplay]').forEach((v) => {
+          if (motionOff()) { v.pause(); } else if (v.dataset.userPaused !== '1') { v.play().catch(() => {}); }
+        });
+        document.dispatchEvent(new CustomEvent('nano:motion', { detail: { off: motionOff() } }));
+      };
+      toggle('motion', 'motion', 'off', 'nano-motion', applyMotion);
+      applyMotion();
+
+      /* links que abrem nova aba: avisa leitores de tela (NBR 17225 5.7.6) */
+      const newTab = d.lang === 'en' ? '(opens in a new tab)' : '(abre em nova aba)';
+      document.querySelectorAll('a[target="_blank"]:not([aria-hidden="true"])').forEach((a) => {
+        if (a.querySelector('.sr-newtab')) return;
+        const sp = document.createElement('span'); sp.className = 'sr sr-newtab'; sp.textContent = ' ' + newTab;
+        const ic = document.createElement('span'); ic.className = 'newtab-ic'; ic.setAttribute('aria-hidden', 'true'); ic.textContent = ' ↗';
+        a.append(ic, sp);
+      });
+
+      /* filtros em "chips": expõem o estado ligado/desligado (NBR 17225 5.13.12) */
+      document.querySelectorAll('button.chip').forEach((b) => {
+        b.type = 'button';
+        const sync = () => b.setAttribute('aria-pressed', String(b.classList.contains('chip--on')));
+        sync(); new MutationObserver(sync).observe(b, { attributes: true, attributeFilter: ['class'] });
+        const g = b.parentElement;
+        if (g && !g.hasAttribute('role')) { g.setAttribute('role', 'group'); g.setAttribute('aria-label', d.lang === 'en' ? 'Filters' : 'Filtros'); }
+      });
+
+      /* links para PDF avisam o formato (NBR 17225 5.7.7; guia UNESP) */
+      document.querySelectorAll('a[href$=".pdf" i], a[href*=".pdf?" i]').forEach((a) => {
+        if (a.querySelector('.sr-pdf')) return;
+        const sp = document.createElement('span'); sp.className = 'sr-pdf small'; sp.textContent = ' (PDF)';
+        a.appendChild(sp);
+      });
+
+      /* tabelas: cabeçalhos com scope, título associado e rótulos para o modo empilhado no celular */
+      document.querySelectorAll('main table').forEach((tb, n) => {
+        const heads = [...tb.querySelectorAll('thead th')];
+        heads.forEach((th) => th.hasAttribute('scope') || th.setAttribute('scope', 'col'));
+        tb.querySelectorAll('tbody th, tr > th:first-child').forEach((th) => {
+          if (!th.closest('thead') && !th.hasAttribute('scope')) th.setAttribute('scope', 'row');
+        });
+        if (!tb.caption && !tb.hasAttribute('aria-label') && !tb.hasAttribute('aria-labelledby')) {
+          let el = tb.previousElementSibling, hops = 0;
+          while (el && hops < 4 && !/^H[2-4]$/.test(el.tagName)) { el = el.previousElementSibling; hops++; }
+          if (!el) { const sec = tb.closest('section, article'); el = sec && sec.querySelector('h2, h3'); }
+          if (el) { el.id = el.id || 'tbl-h-' + n; tb.setAttribute('aria-labelledby', el.id); }
+        }
+        if (heads.length > 1) {
+          /* papéis explícitos: preservam a semântica de tabela quando o CSS empilha as linhas */
+          tb.setAttribute('role', 'table');
+          tb.querySelectorAll('tr').forEach((tr) => tr.setAttribute('role', 'row'));
+          tb.querySelectorAll('thead th').forEach((th) => th.setAttribute('role', 'columnheader'));
+          tb.querySelectorAll('tbody th').forEach((th) => th.setAttribute('role', 'rowheader'));
+          tb.querySelectorAll('td').forEach((td) => td.setAttribute('role', 'cell'));
+          tb.querySelectorAll('thead, tbody').forEach((g) => g.setAttribute('role', 'rowgroup'));
+          tb.classList.add('tbl--stack');
+          tb.querySelectorAll('tbody tr').forEach((tr) => [...tr.children].forEach((c, i) => {
+            if (heads[i]) c.setAttribute('data-label', heads[i].textContent.trim());
+          }));
+        }
+      });
+
+      /* Esc fecha o que estiver aberto e devolve o foco ao botão */
+      document.addEventListener('keydown', (e) => {
+        if (e.key !== 'Escape') return;
+        if (nav.classList.contains('nav--open')) setMenu(false, true);
+        else if (!panel.hidden) setPanel(false, true);
+      });
+    })();
+  </script>
+  <!-- VLibras: tradução automática para Libras (widget oficial do Governo Federal) -->
+  <div vw class="enabled">
+    <div vw-access-button class="active"></div>
+    <div vw-plugin-wrapper><div class="vw-plugin-top-wrapper"></div></div>
+  </div>
+  <script is:inline src="https://vlibras.gov.br/app/vlibras-plugin.js" defer></script>
+  <script is:inline>
+    window.addEventListener('load', () => { if (window.VLibras) new window.VLibras.Widget('https://vlibras.gov.br/app'); });
   </script>
 </body>
 </html>

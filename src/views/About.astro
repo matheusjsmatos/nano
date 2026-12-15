@@ -32,13 +32,25 @@ const T = en ? {
   <section class="stratum">
     <div class="wrap">
       <h1>{T.h1}</h1>
-      <video class="abertura" src={asset('media/brand/abertura-nano.mp4')} poster={asset('media/brand/abertura-nano-final.jpg')}
-             autoplay muted playsinline preload="auto"
-             aria-label={en ? 'NANO opening animation' : 'Animação de abertura do NANO'}></video>
+      <figure class="abertura__fig">
+        <video class="abertura" src={asset('media/brand/abertura-nano.mp4')} poster={asset('media/brand/abertura-nano-final.jpg')}
+               autoplay muted playsinline preload="auto" data-autoplay
+               aria-label={en ? 'NANO opening animation (plays muted)' : 'Animação de abertura do NANO (reproduzida sem som)'}></video>
+        <button type="button" class="iconbtn abertura__pp" data-pause={en ? 'Pause animation' : 'Pausar animação'} data-play={en ? 'Play animation' : 'Reproduzir animação'}>
+          {en ? 'Pause animation' : 'Pausar animação'}</button>
+      </figure>
       <script is:inline>
-        // quem pediu menos movimento vê só o quadro final
-        if (matchMedia('(prefers-reduced-motion: reduce)').matches)
-          document.querySelectorAll('video.abertura').forEach((v) => { v.removeAttribute('autoplay'); v.pause(); });
+        (() => {
+          const v = document.querySelector('video.abertura'), b = document.querySelector('.abertura__pp');
+          if (!v || !b) return;
+          // quem pediu menos movimento (sistema ou painel de acessibilidade) vê só o quadro final
+          if (document.documentElement.dataset.motion === 'off') { v.removeAttribute('autoplay'); v.pause(); }
+          const sync = () => { b.textContent = v.paused ? b.dataset.play : b.dataset.pause; };
+          b.addEventListener('click', () => {
+            if (v.paused) { v.dataset.userPaused = '0'; v.play(); } else { v.dataset.userPaused = '1'; v.pause(); }
+          });
+          v.addEventListener('play', sync); v.addEventListener('pause', sync); sync();
+        })();
       </script>
       <p class="lede">{T.lede}</p>
       <p style="margin-top:2rem">{T.body}</p>
@@ -85,4 +97,6 @@ const T = en ? {
     mix-blend-mode: darken; }
   /* no escuro, o logo (texto grafite) precisa de placa clara, como os logos de financiadores */
   [data-theme='dark'] .abertura { mix-blend-mode: normal; border-radius: 4px; }
+  .abertura__fig { margin: 0 0 1.5rem; }
+  .abertura__fig .abertura { margin-bottom: .6rem; }
 </style>
