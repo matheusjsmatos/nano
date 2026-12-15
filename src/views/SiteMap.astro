@@ -1,0 +1,61 @@
+---
+// Mapa do site (eMAG 3.1, cap. 4.4): lista hierárquica de todas as páginas.
+import Base from '../layouts/Base.astro';
+import areas from '../data/areas.json';
+import people from '../data/people.json';
+import tax from '../data/taxonomy.json';
+import { useLang } from '../i18n.js';
+
+const { lang = 'pt' } = Astro.props;
+const { t, L, href: p } = useLang(lang);
+const en = lang === 'en';
+const T = en
+  ? { title: 'Site map', lede: 'All pages of the site, organized by section.' }
+  : { title: 'Mapa do site', lede: 'Todas as páginas do site, organizadas por seção.' };
+---
+<Base title={T.title} lang={lang} funding={false}>
+  <section class="stratum">
+    <div class="wrap">
+      <h1>{T.title}</h1>
+      <p class="lede">{T.lede}</p>
+      <ul class="smap">
+        <li><a href={p('')}>{en ? 'Home' : 'Página inicial'}</a></li>
+        <li><a href={p('research/')}>{t('nav.research')}</a>
+          <ul>{areas.areas.map((a) => <li><a href={p(`research/${a.id}/`)}>{L(a, 'name')}</a></li>)}</ul>
+        </li>
+        <li><a href={p('topics/')}>{t('ftr.topics')}</a>
+          <ul>{tax.facets.map((fc) => (
+            <li>{L(fc, 'label')}
+              <ul>{tax.terms.filter((x) => x.facet === fc.id).map((x) => <li><a href={p(`topics/${x.id}/`)}>{en ? x.en : x.pt}</a></li>)}</ul>
+            </li>))}
+          </ul>
+        </li>
+        <li><a href={p('people/')}>{t('nav.people')}</a>
+          <ul>
+            {people.faculty.map((f) => <li><a href={p(`people/${f.slug}/`)}>{f.name}</a></li>)}
+            <li><a href={p('people/former-students/')}>{t('ftr.training')}</a></li>
+          </ul>
+        </li>
+        <li><a href={p('publications/')}>{t('nav.publications')}</a>
+          <ul><li><a href={p('producao/')}>{en ? 'Research output' : 'Produção'}</a></li></ul>
+        </li>
+        <li><a href={p('projects/')}>{t('nav.projects')}</a></li>
+        <li><a href={p('facilities/')}>{t('nav.facilities')}</a></li>
+        <li><a href={p('international/')}>{t('ftr.intl')}</a></li>
+        <li><a href={p('outreach/')}>{t('ftr.outreach')}</a></li>
+        <li><a href={p('news/')}>{t('nav.news')}</a></li>
+        <li><a href={p('awards/')}>{t('nav.awards')}</a></li>
+        <li><a href={p('join-us/')}>{t('ftr.join')}</a></li>
+        <li><a href={p('about/')}>{t('nav.about')}</a></li>
+        <li><a href={p('acessibilidade/')}>{t('a11y.page')}</a></li>
+      </ul>
+    </div>
+  </section>
+</Base>
+
+<style>
+  .smap { font-family: var(--sans); margin-top: 2rem; padding-left: 1.2rem; max-width: 72ch; }
+  .smap li { margin: .35rem 0; }
+  .smap ul { padding-left: 1.4rem; border-left: 1px solid var(--line); margin: .3rem 0 .8rem; }
+  .smap > li > a { font-weight: 600; }
+</style>

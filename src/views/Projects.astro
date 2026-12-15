@@ -291,6 +291,6 @@ const idxDe = (x) => [x.title_pt, x.summary_pt, x.grant,
     letter-spacing: .02em; white-space: nowrap;
   }
   .tag--coord { background: var(--graphite); color: var(--paper); }
-  .tag--doc { background: var(--accent); color: var(--paper); }
-  .tag--est { border: 1px solid var(--accent); color: var(--accent); }
+  .tag--doc { background: color-mix(in srgb, var(--accent) 72%, var(--graphite)); color: var(--paper); }
+  .tag--est { border: 1px solid var(--accent); color: color-mix(in srgb, var(--accent) 55%, var(--graphite)); }
 </style>

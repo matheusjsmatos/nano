@@ -108,6 +108,7 @@ const idx = (x) =>
 
   <section class="stratum stratum--sunk">
     <div class="wrap">
+      <h2 class="sr">{en ? 'Article list' : 'Lista de artigos'}</h2>
       <ol class="pubs" id="lista">
         {pubs.map((x) => (
           <li class="pub"
@@ -128,7 +129,7 @@ const idx = (x) =>
             {x.venue && <p class="pub__ven">{x.venue}</p>}
             <div class="pub__foot">
               {x.doi && <a class="mono doi" href={x.url} rel="noopener">{x.doi}</a>}
-              {x.students.map((s) => <span class="badge" title={T.badge}>{s.name}</span>)}
+              {x.students.map((s) => <span class="badge" title={T.badge}>{s.name}<span class="sr"> ({T.badge})</span></span>)}
               {x.terms.slice(0, 3).map((id) => {
                 const t = term(id);
                 return t && <a class="chip" href={p(`topics/${t.id}/`)}>{tl(t)}</a>;
@@ -229,6 +230,6 @@ const idx = (x) =>
   .doi:hover { color: var(--graphite); }
   .badge {
     font-family: var(--sans); font-size: var(--t-xs); padding: .25rem .55rem;
-    border-radius: 100px; background: var(--accent); color: var(--paper); line-height: 1;
+    border-radius: 100px; background: color-mix(in srgb, var(--accent) 72%, var(--graphite)); color: var(--paper); line-height: 1;
   }
 </style>

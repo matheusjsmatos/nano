@@ -25,6 +25,7 @@
   --nm-785: #8E1B12;
 
   --accent: var(--nm-488);
+  --focus: #1B4FD0;           /* anel de foco: >= 3:1 sobre as superfícies claras */
 
   /* tipografia */
   --sans:  'IBM Plex Sans', system-ui, sans-serif;
@@ -59,11 +60,13 @@
   --nm-488: #6FA0FF;
   --nm-532: #4FC47F;
   --nm-405: #A78FFF;
+  --focus: #8DB4FF;
 }
 
 * { box-sizing: border-box; }
 
-html { -webkit-text-size-adjust: 100%; scroll-behavior: smooth; }
+html { -webkit-text-size-adjust: 100%; scroll-behavior: smooth; scroll-padding-top: 5rem; }
+html.menu-open { overflow: hidden; }
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
   *, *::before, *::after { animation-duration: .001ms !important; animation-iteration-count: 1 !important; transition-duration: .001ms !important; }
@@ -88,7 +91,8 @@ p  { max-width: var(--measure); margin: 0 0 1em; }
 
 a { color: inherit; text-decoration-color: var(--line-firm); text-underline-offset: .2em; }
 a:hover { text-decoration-color: currentColor; }
-:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: 2px; }
+:focus-visible { outline: 3px solid var(--focus); outline-offset: 3px; border-radius: 2px; }
+main:focus, .ftr:focus { outline: none; }
 
 .mono { font-family: var(--mono); font-size: .85em; font-variant-numeric: tabular-nums; }
 
@@ -111,31 +115,143 @@ a:hover { text-decoration-color: currentColor; }
 .small { font-size: var(--t-s); }
 
 /* ---- skip link ---- */
-.skip { position: absolute; left: -9999px; }
-.skip:focus { left: var(--gut); top: .5rem; z-index: 99; background: var(--graphite); color: var(--paper); padding: .6rem 1rem; }
+/* barra de acessibilidade (eMAG 4.3): sempre visível no topo, antes do cabeçalho */
+.barra { background: var(--paper-sunk); border-bottom: 1px solid var(--line); font-family: var(--sans); font-size: var(--t-xs); }
+/* oculta visualmente (técnica do eMAG 1.5: fora da tela, sem display:none), mas continua sendo
+   o primeiro item do Tab e aparece inteira quando qualquer atalho recebe foco */
+.barra:not(:focus-within) { position: absolute; left: -999em; top: 0; width: 1px; height: 1px; overflow: hidden; }
+.barra:focus-within { position: relative; z-index: 60; }
+.barra__in { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 0 1.25rem; }
+.barra ul { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 0 .25rem; }
+.barra a, .barra button { display: inline-flex; align-items: center; min-height: 32px; padding: .2rem .5rem; color: inherit;
+  font: inherit; background: none; border: 0; border-radius: 4px; cursor: pointer; text-decoration: underline; text-underline-offset: .2em; }
+.barra a:hover, .barra button:hover { background: var(--paper-lift); }
+.barra button[aria-pressed='true'] { background: var(--graphite); color: var(--paper); text-decoration: none; }
+.skip__k { font-family: var(--mono); opacity: .8; margin-left: .25em; }
+@media (max-width: 640px) { .barra__in { justify-content: flex-start; } .barra__botoes li:nth-child(2) { display: none; } }
 
+/* trilha de navegação (eMAG 3.4) */
+.crumbs { font-family: var(--sans); font-size: var(--t-xs); padding-top: 1rem; margin-bottom: -1rem; position: relative; z-index: 1; }
+.crumbs ol { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: .2rem .45rem; color: var(--slate); }
+.crumbs li + li::before { content: '›'; content: '›' / ''; margin-right: .45rem; }
+.crumbs a { color: inherit; }
+.crumbs [aria-current='page'] { color: var(--graphite); font-weight: 600; }
+.newtab-ic { font-size: .85em; text-decoration: none; display: inline-block; }
+.skip__k { font-family: var(--mono); font-weight: 400; opacity: .75; }
 /* ---- header ---- */
 .hdr { position: sticky; top: 0; z-index: 40; background: color-mix(in srgb, var(--paper) 88%, transparent); backdrop-filter: blur(10px); border-bottom: 1px solid var(--line); }
-.hdr__in { display: flex; align-items: center; gap: 1.5rem; min-height: 62px; }
+.hdr__in { display: flex; align-items: center; gap: 1.5rem; min-height: 70px;
+  padding-top: calc(3px + .7rem); padding-bottom: .7rem; } /* 3px = faixa de espectro no topo */
 .wordmark { font-family: var(--sans); font-weight: 700; font-size: 1.15rem; letter-spacing: .06em; text-decoration: none; display: flex; align-items: baseline; gap: .55rem; }
 .wordmark small { font-weight: 400; font-size: .68rem; letter-spacing: .02em; color: var(--slate); }
-.nav { margin-left: auto; display: flex; gap: 1.35rem; font-family: var(--sans); font-size: var(--t-s); }
-.nav a { text-decoration: none; padding: .3rem 0; border-bottom: 2px solid transparent; }
-.nav a[aria-current='page'], .nav a:hover { border-bottom-color: var(--accent); }
+.nav { margin-left: auto; display: flex; flex-wrap: wrap; gap: .15rem; font-family: var(--sans); font-size: var(--t-s); min-width: 0; }
+.nav a { position: relative; text-decoration: none; padding: .5rem .8rem; font-weight: 500; transition: color .18s ease; }
+/* barra embaixo do item ao passar o mouse ou focar (como no site original); a página atual fica com a barra fixa */
+.nav a::after { content: ''; position: absolute; left: .8rem; right: .8rem; bottom: .2rem; height: 2px; border-radius: 2px;
+  background: var(--accent); transform: scaleX(0); transition: transform .2s ease; }
+.nav a:hover::after, .nav a:focus-visible::after, .nav a[aria-current='page']::after { transform: scaleX(1); }
+.nav a[aria-current='page'] { font-weight: 600; }
+.nav__n, .nav__go, .nav__cta, .nav__prefs { display: none; }
+.brand { flex: none; }
+.hdr__tools { flex: none; }
 .hdr__tools { display: flex; gap: .5rem; align-items: center; }
-.iconbtn { background: none; border: 1px solid var(--line); color: inherit; font-family: var(--sans); font-size: var(--t-xs); padding: .3rem .6rem; cursor: pointer; border-radius: 2px; }
-.iconbtn:hover { border-color: var(--line-firm); }
+.iconbtn { display: inline-flex; align-items: center; justify-content: center; gap: .5rem; min-width: 44px; min-height: 44px;
+  background: none; border: 1px solid var(--line-firm); color: inherit; font-family: var(--sans); font-size: var(--t-s);
+  padding: .3rem .7rem; cursor: pointer; border-radius: 999px; text-decoration: none;
+  transition: background .18s ease, border-color .18s ease, transform .12s ease; }
+.iconbtn:active { transform: scale(.95); }
+.iconbtn:hover { border-color: var(--graphite); background: var(--paper-lift); }
+.iconbtn:disabled { opacity: .4; cursor: not-allowed; }
+.iconbtn[aria-pressed='true'], .iconbtn[aria-expanded='true'] { background: var(--graphite); color: var(--paper); border-color: var(--graphite); }
 
-.burger { display: none; }
-@media (max-width: 900px) {
-  .nav { display: none; }
-  .burger { display: block; margin-left: auto; }
-  .nav--open {
-    display: flex; position: fixed; inset: 62px 0 0; background: var(--paper);
-    flex-direction: column; gap: 0; padding: var(--gut); font-size: var(--t-xl); overflow-y: auto;
-  }
-  .nav--open a { padding: .7rem 0; border-bottom: 1px solid var(--line); }
+/* botão de menu: três barras que viram X (só aparece em tablet e celular) */
+.burger { display: none; padding-inline: 1rem; }
+.burger__ico { position: relative; width: 20px; height: 14px; display: block; flex: none; }
+.burger__ico i { position: absolute; left: 0; width: 100%; height: 2px; background: currentColor; border-radius: 2px;
+  transition: transform .22s ease, opacity .18s ease, top .22s ease; }
+.burger__ico i:nth-child(1) { top: 0; }
+.burger__ico i:nth-child(2) { top: 6px; }
+.burger__ico i:nth-child(3) { top: 12px; }
+.burger[aria-expanded='true'] .burger__ico i:nth-child(1) { top: 6px; transform: rotate(45deg); }
+.burger[aria-expanded='true'] .burger__ico i:nth-child(2) { opacity: 0; }
+.burger[aria-expanded='true'] .burger__ico i:nth-child(3) { top: 6px; transform: rotate(-45deg); }
+
+/* painel de acessibilidade (tamanho do texto e alto contraste) */
+.a11y { position: absolute; top: 100%; left: 0; right: 0; background: var(--paper-lift); border-bottom: 1px solid var(--line-firm); box-shadow: 0 8px 24px rgba(0,0,0,.12); }
+.a11y[hidden] { display: none; }
+.a11y__in { display: flex; flex-wrap: wrap; align-items: center; gap: .75rem 1.5rem; padding-block: .9rem; }
+.a11y__h { margin: 0; font-size: var(--t-s); font-weight: 600; }
+.a11y__row { display: flex; align-items: center; gap: .4rem; }
+.a11y__val { min-width: 3.2em; text-align: center; color: var(--slate); font-family: var(--sans); }
+.a11y__more { font-family: var(--sans); }
+.a11y__close { margin-left: auto; }
+
+
+/* ---- cabeçalho responsivo em três faixas: nada some, só muda de lugar ----
+   >= 1280 px : logo | menu | ferramentas, numa linha
+   641–1279 px: logo + ferramentas na 1ª linha; menu inteiro na 2ª, quebrando se precisar
+   <= 640 px  : logo + acessibilidade + botão "Menu"; idioma e tema ficam dentro do menu */
+@media (max-width: 1279px) {
+  .hdr__in { flex-wrap: wrap; row-gap: 0; column-gap: .75rem; }
+  .hdr__tools { margin-left: auto; }
+  .nav { order: 3; width: 100%; margin: 0 0 .55rem -.8rem; gap: .1rem .15rem; }
+  .nav a { padding: .45rem .8rem; }
 }
+/* cabeçalho fixo só quando há altura de tela (zoom alto ou celular deitado: ele rola junto) */
+@media (max-height: 560px) { .hdr { position: relative; } }
+
+@media (max-width: 640px) {
+  .hdr__in { min-height: 64px; padding-top: calc(3px + .6rem); padding-bottom: .6rem; }
+  /* sem JavaScript: menu visível, quebrando em linhas */
+  .nav { margin-left: 0; gap: .1rem 1rem; }
+  .nav a { padding: .55rem 0; }
+  .nav a::after { left: 0; right: 0; }
+
+  /* com JavaScript: menu em tela cheia, aberto pelo botão */
+  .js .burger { display: inline-flex; }
+  .js .hdr__opt { display: none; }
+  .js .hdr__in { flex-wrap: nowrap; }
+  .js .hdr__tools { gap: .4rem; }
+  .js .nav { display: none; }
+  .js .nav--open {
+    display: flex; flex-direction: column; flex-wrap: nowrap; gap: .35rem; width: auto; margin: 0; order: 0;
+    position: absolute; top: 100%; left: 0; right: 0;
+    height: calc(100vh - var(--hdr-h, 62px)); height: calc(100dvh - var(--hdr-h, 62px));
+    padding: 1rem var(--gut) 2rem; overflow-y: auto; overscroll-behavior: contain;
+    background: linear-gradient(180deg, var(--paper-lift), var(--paper) 40%); /* opaco: garante o contraste do texto */
+    font-size: clamp(1.25rem, 5vw, 1.6rem); animation: nav-in .24s ease-out;
+  }
+  .js .nav--open a {
+    display: grid; grid-template-columns: 2.2rem 1fr auto; align-items: center; column-gap: .5rem;
+    min-height: 3.4rem; padding: .5rem .5rem .5rem 1rem; border-radius: 16px; border-bottom: 0;
+    text-decoration: none; font-weight: 500; letter-spacing: -.02em;
+    animation: nav-item .3s ease-out both; animation-delay: calc(var(--i, 0) * 30ms);
+  }
+  .js .nav--open a:hover { background: color-mix(in srgb, var(--accent) 8%, var(--paper-lift)); }
+  .js .nav--open a[aria-current='page'] {
+    background: color-mix(in srgb, var(--accent) 14%, var(--paper-lift)); font-weight: 650;
+    box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--accent) 35%, transparent);
+  }
+  .js .nav--open a::after { display: none; }
+  .js .nav--open .nav__n { display: block; font-family: var(--mono); font-size: var(--t-xs); color: var(--slate); }
+  .js .nav--open .nav__go { display: grid; place-items: center; width: 2rem; height: 2rem; border-radius: 50%;
+    font-size: 1rem; color: var(--slate); transition: transform .18s ease, background .18s ease; }
+  .js .nav--open a:hover .nav__go { transform: translateX(3px); background: color-mix(in srgb, var(--accent) 18%, transparent); }
+  .js .nav--open .nav__prefs { display: flex; flex-wrap: wrap; gap: .5rem; margin-top: 1rem; padding-top: 1rem; border-top: 1px solid var(--line); }
+  .js .nav--open .nav__prefs .iconbtn { display: inline-flex; grid-template-columns: none; min-height: 44px; padding: .4rem 1rem;
+    font-size: var(--t-s); border-radius: 999px; animation: none; }
+  .js .nav--open .nav__cta {
+    display: flex; justify-content: center; align-items: center; margin-top: auto; min-height: 3.4rem;
+    border-radius: 999px; background: var(--graphite); color: var(--paper); font-family: var(--sans);
+    font-size: var(--t-m); font-weight: 600; text-decoration: none; padding: .7rem 1.5rem;
+    animation: nav-item .3s ease-out both; animation-delay: 300ms;
+  }
+  .js .nav--open .nav__cta:hover { background: var(--accent); color: #fff; }
+  .a11y__close { margin-left: 0; }
+  .iconbtn { padding-inline: .55rem; }
+}
+@keyframes nav-in { from { opacity: 0; transform: translateY(-8px); } to { opacity: 1; transform: none; } }
+@keyframes nav-item { from { opacity: 0; transform: translateX(-8px); } to { opacity: 1; transform: none; } }
 
 /* ---- hero ---- */
 .hero { position: relative; min-height: min(76vh, 640px); display: grid; align-items: end; overflow: hidden; border-bottom: 1px solid var(--line); }
@@ -162,14 +278,22 @@ a:hover { text-decoration-color: currentColor; }
   transition: background .18s ease, padding-left .18s ease;
 }
 .area:hover, .area:focus-visible { background: var(--paper-lift); padding-left: 1rem; }
-.area__nm { font-family: var(--mono); font-size: var(--t-s); color: var(--wl); }
-.area__name { font-family: var(--sans); font-weight: 600; font-size: var(--t-xl); letter-spacing: -.02em; }
+.area { --wl-text: color-mix(in srgb, var(--wl) 55%, var(--graphite)); } /* variante do laser com contraste >= 4,5:1 para texto */
+.area__nm { font-family: var(--mono); font-size: var(--t-s); color: var(--wl-text); }
+.area__name { font-family: var(--sans); font-weight: 600; font-size: var(--t-xl); letter-spacing: -.02em;
+  margin-inline-end: .75rem; /* espaço horizontal (hspace) após o nome da área */ }
 .area__q { font-family: var(--serif); color: var(--slate); font-size: var(--t-s); max-width: 46ch; margin-top: .35rem; }
 .area__heads { font-family: var(--sans); font-size: var(--t-xs); color: var(--slate); text-align: right; }
 @media (max-width: 760px) {
-  .area { grid-template-columns: 4rem 1fr; }
+  .area { grid-template-columns: 4rem minmax(0, 1fr); }
   .area__heads { grid-column: 2; text-align: left; }
 }
+@media (max-width: 480px) {
+  .area { grid-template-columns: minmax(0, 1fr); row-gap: .35rem; }
+  .area__heads { grid-column: 1; }
+  .area__name { font-size: var(--t-l); }
+}
+.area > span { min-width: 0; }
 
 /* ---- cards ---- */
 .card { border: 1px solid var(--line); background: var(--paper-lift); padding: 1.15rem; border-radius: 2px; }
@@ -212,7 +336,8 @@ a:hover { text-decoration-color: currentColor; }
 /* ---- rodapé ---- */
 .ftr { background: var(--graphite); color: var(--paper); padding-block: var(--stack) 2rem; }
 .ftr a { color: var(--paper); text-decoration-color: rgba(237,235,230,.35); }
-.ftr h4 { font-family: var(--sans); font-size: var(--t-xs); font-weight: 600; letter-spacing: .04em; margin: 0 0 .8rem; opacity: .6; }
+.ftr h4, .ftr__h { font-family: var(--sans); font-size: var(--t-xs); font-weight: 600; letter-spacing: .04em; margin: 0 0 .8rem; opacity: .6; line-height: 1.3; }
+.ftr__addr { opacity: .8; margin-top: .9rem; }
 .ftr ul { list-style: none; padding: 0; margin: 0; font-family: var(--sans); font-size: var(--t-s); display: grid; gap: .45rem; }
 .ftr__base { margin-top: 3rem; padding-top: 1.5rem; border-top: 1px solid rgba(237,235,230,.18); font-size: var(--t-xs); opacity: .65; display: flex; gap: 1.5rem; flex-wrap: wrap; }
 
@@ -228,7 +353,7 @@ a:hover { text-decoration-color: currentColor; }
   /* acentos para o rodapé: ele é escuro no tema claro e claro no tema escuro */
   --ftr-accent: #6FA0FF;
 }
-[data-theme='dark'] { --ftr-accent: #2D6EE8; }
+[data-theme='dark'] { --ftr-accent: #1E4FC0; }
 
 /* 1. Faixa de espectro no topo do cabeçalho e do rodapé ------------------ */
 .hdr::before,
@@ -245,7 +370,7 @@ a:hover { text-decoration-color: currentColor; }
   background: color-mix(in srgb, var(--wl) 7%, var(--paper-lift));
   padding-left: 1.6rem;
 }
-.area:hover .area__name { color: var(--wl); }
+.area:hover .area__name { color: var(--wl-text); }
 
 /* títulos de página: fio curto na cor de acento da página
    (área → cor da área; perfil → área do docente; demais → azul 488) */
@@ -261,8 +386,130 @@ main p a, main td a { text-decoration-color: color-mix(in srgb, var(--accent) 70
 main p a:hover, main td a:hover { text-decoration-color: var(--accent); }
 
 /* 5. Rodapé -------------------------------------------------------------- */
-.ftr h4 { color: var(--ftr-accent); opacity: 1; letter-spacing: .08em; text-transform: uppercase; }
+.ftr h4, .ftr__h { color: var(--ftr-accent); opacity: 1; letter-spacing: .08em; text-transform: uppercase; }
 .ftr a:hover { text-decoration-color: var(--ftr-accent); }
 
 /* faixa de financiamento: título na cor de acento */
-.funding__h { color: var(--accent) !important; }
+.funding__h { color: color-mix(in srgb, var(--accent) 55%, var(--graphite)) !important; }
+
+/* ==========================================================================
+   Acessibilidade (eMAG / WCAG 2.2 AA)
+   ========================================================================== */
+/* alvos de toque confortáveis nas listas do rodapé */
+.ftr ul a { display: inline-block; padding-block: .25rem; }
+
+/* sublinhado sempre visível em links dentro de texto (não depender só de cor) */
+main p a, main td a, main li a { text-decoration-line: underline; }
+
+/* alto contraste no padrão do eMAG 3.1 (cap. 4.2): fundo preto #000, texto branco #FFF,
+   links amarelos #FFF333 sublinhados, linhas e contornos brancos (contraste >= 7:1) */
+[data-contrast='high'], [data-contrast='high'][data-theme='dark'] {
+  --paper: #000000; --paper-sunk: #000000; --paper-lift: #000000;
+  --graphite: #FFFFFF; --slate: #FFFFFF;
+  --line: #FFFFFF; --line-firm: #FFFFFF;
+  --nm-405: #FFFFFF; --nm-488: #FFFFFF; --nm-532: #FFFFFF; --nm-633: #FFFFFF; --nm-785: #FFFFFF;
+  --accent: #FFF333; --focus: #FFF333; --ftr-accent: #FFF333;
+  --spectrum: #FFFFFF;
+}
+[data-contrast='high'] body { background: #000; color: #FFF; }
+[data-contrast='high'] .hdr { backdrop-filter: none; background: #000; }
+[data-contrast='high'] a, [data-contrast='high'] a:hover, [data-contrast='high'] a:active,
+[data-contrast='high'] .ftr a { color: #FFF333 !important; text-decoration-line: underline !important; text-decoration-color: #FFF333 !important; }
+[data-contrast='high'] .ftr { background: #000; color: #FFF; border-top: 2px solid #FFF; }
+[data-contrast='high'] .ftr__base, [data-contrast='high'] .ftr p, [data-contrast='high'] .ftr__h { opacity: 1 !important; }
+[data-contrast='high'] .muted, [data-contrast='high'] .card__meta, [data-contrast='high'] .person__role { color: #FFF; }
+[data-contrast='high'] .iconbtn, [data-contrast='high'] .chip, [data-contrast='high'] .card, [data-contrast='high'] .cta { border: 1px solid #FFF; color: #FFF; background: #000; }
+[data-contrast='high'] .iconbtn[aria-pressed='true'], [data-contrast='high'] .iconbtn[aria-expanded='true'],
+[data-contrast='high'] .chip--on, [data-contrast='high'] .barra button[aria-pressed='true'],
+[data-contrast='high'] .cta--solid, [data-contrast='high'] .nav__cta { background: #FFF333 !important; color: #000 !important; border-color: #FFF333; }
+[data-contrast='high'] .nav a::after { background: #FFF333; height: 3px; }
+[data-contrast='high'] .hero__art, [data-contrast='high'] .person__ph { opacity: .2; }
+[data-contrast='high'] .brand img { filter: brightness(0) invert(1) !important; }
+/* fotos e logotipos não são alterados (eMAG 4.2); no logo-wall ficam sobre placa clara */
+[data-contrast='high'] .wall a, [data-contrast='high'] .wall__static { background: #FFF; padding: .5rem .7rem; }
+
+/* respeita as preferências do sistema operacional */
+@media (forced-colors: active) {
+  .iconbtn, .chip, .card { border: 1px solid ButtonText; }
+  .burger__ico i { background: ButtonText; }
+  .nav a[aria-current='page'] { text-decoration: underline; }
+}
+
+
+/* ==========================================================================
+   Responsividade do site inteiro (NBR 17225 5.10.4 e 5.12.7: 320 px e zoom de 200 %
+   sem perda de conteúdo nem rolagem lateral)
+   ========================================================================== */
+body { overflow-wrap: break-word; }
+img, video { max-width: 100%; }
+video { height: auto; }
+.mono, .tbl td, .tbl th, .card, .chip { overflow-wrap: anywhere; }
+pre, code { white-space: pre-wrap; overflow-wrap: anywhere; }
+.grid > *, .areas > * { min-width: 0; }
+h1 { font-size: clamp(1.9rem, 6vw, var(--t-3xl)); overflow-wrap: break-word; hyphens: auto; }
+h2 { font-size: clamp(1.45rem, 4.5vw, var(--t-2xl)); hyphens: auto; }
+
+/* tabelas largas viram "cartões" empilhados no celular; os rótulos vêm do cabeçalho
+   (data-label, preenchido pelo script do layout, que também mantém os papéis de tabela) */
+@media (max-width: 640px) {
+  .tbl--stack, .tbl--stack tbody, .tbl--stack tr, .tbl--stack td { display: block; width: 100% !important; }
+  .tbl--stack thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+  .tbl--stack tr { border-bottom: 1px solid var(--line-firm); padding: .6rem 0; }
+  .tbl--stack td { border: 0; padding: .2rem 0; text-align: left !important; }
+  .tbl--stack td[data-label]::before { content: attr(data-label); display: block; font-size: var(--t-xs); font-weight: 600;
+    letter-spacing: .04em; text-transform: uppercase; color: var(--slate); }
+  .tbl--stack td:empty { display: none; }
+}
+
+/* ==========================================================================
+   Preferências do painel de acessibilidade
+   ========================================================================== */
+/* "Espaçar texto": valores mínimos da NBR 17225 5.12.1–5.12.4 (linha 1,5; parágrafo 2;
+   letra 0,12; palavra 0,16) — aplicados com folga */
+[data-spacing='wide'] body, [data-spacing='wide'] p, [data-spacing='wide'] li,
+[data-spacing='wide'] td, [data-spacing='wide'] th, [data-spacing='wide'] dd { line-height: 1.8 !important; }
+[data-spacing='wide'] body * { letter-spacing: .12em !important; word-spacing: .16em !important; }
+[data-spacing='wide'] p { margin-bottom: 2em !important; }
+[data-spacing='wide'] h1, [data-spacing='wide'] h2, [data-spacing='wide'] h3 { line-height: 1.5 !important; }
+
+/* "Pausar animações": para tudo que se move sozinho (NBR 17225 5.15.1) */
+[data-motion='off'] *, [data-motion='off'] *::before, [data-motion='off'] *::after {
+  animation: none !important; transition: none !important; scroll-behavior: auto !important;
+}
+[data-motion='off'] { scroll-behavior: auto; }
+
+/* botão e janela do VLibras não podem cobrir o rodapé nem ficar sob o cabeçalho */
+[vw] { z-index: 30 !important; }
+@media print { [vw], .skips, .hdr__tools, .a11y { display: none !important; } }
+
+/* ==========================================================================
+   Leitura para dislexia (painel de acessibilidade)
+   Boas práticas da British Dyslexia Association (Dyslexia Style Guide):
+   fonte sem serifa com letras bem distintas, texto alinhado à esquerda, sem itálico
+   nem caixa alta, espaçamento maior, linhas mais curtas e fundo creme em vez de branco.
+   ========================================================================== */
+[data-dyslexia='on'] {
+  --sans: 'Lexend', 'Atkinson Hyperlegible', Verdana, system-ui, sans-serif;
+  --serif: var(--sans);
+  --mono: var(--sans);
+  --measure: 60ch;
+}
+[data-dyslexia='on']:not([data-theme='dark']):not([data-contrast='high']) { --paper: #FBF6E9; --paper-lift: #FFFBF0; --paper-sunk: #F3ECDB; }
+[data-dyslexia='on']:not([data-contrast='high'])[data-theme='dark'] { --graphite: #E6E1D3; }
+[data-dyslexia='on'] body { line-height: 1.75; word-spacing: .12em; letter-spacing: .02em; }
+[data-dyslexia='on'] p, [data-dyslexia='on'] li, [data-dyslexia='on'] dd { text-align: left !important; hyphens: none !important; margin-bottom: 1.4em; }
+[data-dyslexia='on'] h1, [data-dyslexia='on'] h2, [data-dyslexia='on'] h3, [data-dyslexia='on'] h4 { letter-spacing: 0; line-height: 1.35; hyphens: none; }
+[data-dyslexia='on'] em, [data-dyslexia='on'] i, [data-dyslexia='on'] cite, [data-dyslexia='on'] [style*='italic'] { font-style: normal !important; font-weight: 600; }
+[data-dyslexia='on'] * { text-transform: none !important; }
+[data-dyslexia='on'] main a { text-decoration-line: underline; text-decoration-thickness: 2px; }
+[data-dyslexia='on'] .lede, [data-dyslexia='on'] .area__q { max-width: 60ch; }
+
+/* régua de leitura: faixa clara que acompanha o cursor ou o foco */
+.ruler { display: none; }
+[data-ruler='on'] .ruler {
+  display: block; position: fixed; left: 0; right: 0; top: -1.4em; height: 2.8em; z-index: 35; pointer-events: none;
+  background: color-mix(in srgb, var(--accent) 10%, transparent);
+  border-block: 2px solid color-mix(in srgb, var(--accent) 55%, transparent);
+  box-shadow: 0 0 0 100vmax rgba(0, 0, 0, .18); /* escurece o resto da tela */
+}
+[data-motion='off'] .ruler { transition: none; }
