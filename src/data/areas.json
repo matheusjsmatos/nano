@@ -5,9 +5,11 @@
       "id": "computational-physics",
       "order": 1,
       "laser_nm": 488,
-      "name_pt": "Física Computacional",
-      "name_en": "Computational Physics",
-      "abbr": "CP",
+      "name_pt": "Física Teórica e Computacional",
+      "name_en": "Theoretical and Computational Physics",
+      "abbr": "FTC",
+      "lab": "Laboratório de Dinâmica Molecular e Estrutura Eletrônica",
+      "lab_en": "Molecular Dynamics and Electronic Structure Laboratory",
       "question_pt": "O que a estrutura atômica de um material determina sobre o que ele é capaz de fazer?",
       "question_en": "What does a material's atomic structure determine about what it can do?",
       "heads": [
@@ -17,15 +19,21 @@
       ],
       "collaborators": [],
       "lines_pt": [
-        "Estrutura eletrônica",
-        "Dinâmica molecular"
+        "Estrutura eletrônica (DFT, TDDFT, tight binding)",
+        "Dinâmica molecular",
+        "Espectroscopia teórica",
+        "Modelos analíticos",
+        "Inteligência artificial e algoritmos evolutivos"
       ],
       "lines_en": [
-        "Electronic structure",
-        "Molecular dynamics"
+        "Electronic structure (DFT, TDDFT, tight binding)",
+        "Molecular dynamics",
+        "Theoretical spectroscopy",
+        "Analytical models",
+        "Artificial intelligence and evolutionary algorithms"
       ],
-      "what_pt": "Simulamos materiais a partir dos primeiros princípios, sem parâmetros ajustados a experimentos. Usamos teoria do funcional da densidade para obter estrutura eletrônica, e dinâmica molecular para acompanhar como átomos se movem e se organizam ao longo do tempo.",
-      "what_en": "We simulate materials from first principles, with no parameters fitted to experiments. We use density functional theory to obtain electronic structure, and molecular dynamics to follow how atoms move and organize over time.",
+      "what_pt": "Combinamos teoria analítica e simulação para entender e prever propriedades de materiais. Usamos cálculos de primeiros princípios (DFT e TDDFT), modelos tight binding e modelos analíticos para a estrutura eletrônica e a resposta óptica, dinâmica molecular para acompanhar como os átomos se movem e se organizam, e métodos de inteligência artificial e algoritmos evolutivos para explorar estruturas e acelerar simulações.",
+      "what_en": "We combine analytical theory and simulation to understand and predict the properties of materials. We use first-principles calculations (DFT and TDDFT), tight-binding and analytical models for electronic structure and optical response, molecular dynamics to follow how atoms move and organize, and artificial intelligence and evolutionary algorithms to explore structures and speed up simulations.",
       "applications_pt": [
         "Materiais bidimensionais — grafeno, dicalcogenetos, materiais magnéticos",
         "Sistemas auto-organizados",
@@ -56,7 +64,7 @@
         "magnetic-properties"
       ],
       "facilities": [
-        "dinamo"
+        "lab-dme"
       ],
       "image": null
     },
@@ -119,7 +127,9 @@
         "photonics",
         "sensors"
       ],
-      "facilities": [],
+      "facilities": [
+        "lab-raman"
+      ],
       "image": null
     },
     {
@@ -177,7 +187,9 @@
         "cancer-diagnosis",
         "biological-systems"
       ],
-      "facilities": [],
+      "facilities": [
+        "lab-microscopia"
+      ],
       "image": null
     },
     {
@@ -297,7 +309,7 @@
         "photonics"
       ],
       "facilities": [
-        "cvd-lab"
+        "scnano"
       ],
       "image": null
     }

@@ -1,4 +1,5 @@
 ---
+import AreaIcon from '../../components/AreaIcon.astro';
 import Base from '../../layouts/Base.astro';
 import people from '../../data/people.json';
 import facilities from '../../data/facilities.json';
@@ -25,7 +26,7 @@ const labs = facilities.facilities.filter(f => (a.facilities ?? []).includes(f.i
 <Base title={L(a, 'name')} accent={a.laser_nm} lang={lang}>
   <section class="stratum">
     <div class="wrap">
-      <p class="mono muted">{a.laser_nm} nm · {a.abbr}</p>
+      <p class="mono muted area-top"><AreaIcon id={a.id} size={72} />{a.laser_nm} nm · {a.abbr}</p>
       <h1 style="max-width:20ch">{L(a, 'name')}</h1>
       <p class="lede" style="border-left:3px solid var(--accent);padding-left:1rem">{L(a, 'question')}</p>
     </div>
@@ -36,7 +37,7 @@ const labs = facilities.facilities.filter(f => (a.facilities ?? []).includes(f.i
       <div>
         <h2>{T.what}</h2>
         <p>{L(a, 'what')}</p>
-        {a.lab && <p class="small muted">{T.lab}: {en ? a.lab_en ?? a.lab : a.lab}</p>}
+        {a.lab && <p class="small muted">{en ? a.lab_en ?? a.lab : a.lab}</p>}
       </div>
       <div>
         <h2>{T.lines}</h2>

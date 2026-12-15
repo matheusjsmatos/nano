@@ -513,3 +513,11 @@ h2 { font-size: clamp(1.45rem, 4.5vw, var(--t-2xl)); hyphens: auto; }
   box-shadow: 0 0 0 100vmax rgba(0, 0, 0, .18); /* escurece o resto da tela */
 }
 [data-motion='off'] .ruler { transition: none; }
+
+/* símbolo de cada área (AreaIcon), abaixo do comprimento de onda */
+.area__nm .area-ico { display: block; margin-top: .55rem; color: var(--wl-text); }
+.area-top { display: flex; align-items: center; gap: .8rem; }
+.area-top .area-ico { color: color-mix(in srgb, var(--accent) 60%, var(--graphite)); }
+[data-theme='dark'] .area__nm .area-ico, [data-theme='dark'] .area-top .area-ico { color: var(--wl, var(--accent)); }
+[data-theme='dark'] .area-top .area-ico { color: var(--accent); }
+@media (max-width: 480px) { .area__nm .area-ico { display: inline-block; vertical-align: middle; margin: 0 0 0 .6rem; } }

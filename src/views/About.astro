@@ -11,19 +11,21 @@ const name = (id) => people.faculty.find(f => f.id === id)?.name ?? id;
 const T = en ? {
   title: 'About', h1: 'About the group',
   lede: 'NANO brings together experimental and computational research in condensed matter physics and nanoscience at the Department of Physics of the Federal University of Ouro Preto.',
-  body: 'The group comprises five laboratories — computational physics, Raman and photoluminescence spectroscopy, scanning probe microscopy, films and surfaces, and nanomaterials growth and synthesis. Nine faculty members and one collaborating professor lead these lines, and several of them work in more than one: atomistic simulation speaks directly to experimental measurement, and most of what we publish comes from that exchange.',
+  body: 'The group comprises five laboratories — theoretical and computational physics, Raman and photoluminescence spectroscopy, scanning probe microscopy, films and surfaces, and nanomaterials growth and synthesis. Nine faculty members and one collaborating professor lead these lines, and several of them work in more than one: atomistic simulation speaks directly to experimental measurement, and most of what we publish comes from that exchange.',
   labs: 'Laboratories and leads', lab: 'Laboratory', abbr: 'Acronym', heads: 'Leads',
   where: 'Where we are',
   addr: ['Department of Physics — DEFIS', 'Institute of Exact and Biological Sciences — ICEB', 'Federal University of Ouro Preto', 'Morro do Cruzeiro University Campus', 'Ouro Preto — MG — 35400-000 — Brazil'],
+  contact: 'Contact', cRes: 'Research and collaborations', cWeb: 'Webmaster (website issues and suggestions)',
   links: 'Institutional links', dgp: 'CNPq Directory of Research Groups',
   fimat: 'FIMAT — Materials Physics', redemat: 'REDEMAT — Materials Engineering',
 } : {
   title: 'Sobre', h1: 'Sobre o grupo',
   lede: 'O NANO reúne pesquisa experimental e computacional em física da matéria condensada e nanociência no Departamento de Física da Universidade Federal de Ouro Preto.',
-  body: 'O grupo é formado por cinco laboratórios — física computacional, espectroscopia Raman e fotoluminescência, microscopia de varredura por sonda, filmes e superfícies, e crescimento e síntese de nanomateriais. Nove docentes e um professor colaborador respondem por essas linhas, e vários deles atuam em mais de uma: a simulação atomística conversa diretamente com a medida experimental, e é dessa troca que sai a maior parte do que publicamos.',
+  body: 'O grupo é formado por cinco laboratórios — física teórica e computacional, espectroscopia Raman e fotoluminescência, microscopia de varredura por sonda, filmes e superfícies, e crescimento e síntese de nanomateriais. Nove docentes e um professor colaborador respondem por essas linhas, e vários deles atuam em mais de uma: a simulação atomística conversa diretamente com a medida experimental, e é dessa troca que sai a maior parte do que publicamos.',
   labs: 'Laboratórios e responsáveis', lab: 'Laboratório', abbr: 'Sigla', heads: 'Responsáveis',
   where: 'Onde estamos',
   addr: ['Departamento de Física — DEFIS', 'Instituto de Ciências Exatas e Biológicas — ICEB', 'Universidade Federal de Ouro Preto', 'Campus Universitário Morro do Cruzeiro', 'Ouro Preto — MG — CEP 35400-000'],
+  contact: 'Contato', cRes: 'Pesquisa e colaborações', cWeb: 'Webmaster (problemas e sugestões sobre o site)',
   links: 'Links institucionais', dgp: 'Diretório de Grupos de Pesquisa do CNPq',
   fimat: 'FIMAT — Física de Materiais', redemat: 'REDEMAT — Engenharia de Materiais',
 };
@@ -76,6 +78,13 @@ const T = en ? {
       <div>
         <h2>{T.where}</h2>
         <p>{T.addr.map((l, i) => (<>{i > 0 && <br />}{l}</>))}</p>
+        <h2 id="contato">{T.contact}</h2>
+        <dl class="contato">
+          <dt>{T.cRes}</dt>
+          <dd><a href="mailto:matheusmatos@ufop.edu.br">matheusmatos@ufop.edu.br</a></dd>
+          <dt>{T.cWeb}</dt>
+          <dd><a href="mailto:matheusmatos@ufop.edu.br?subject=Site%20NANO">matheusmatos@ufop.edu.br</a></dd>
+        </dl>
       </div>
       <div>
         <h2>{T.links}</h2>
@@ -91,6 +100,8 @@ const T = en ? {
 </Base>
 
 <style>
+  .contato dt { font-family: var(--sans); font-weight: 600; font-size: var(--t-xs); margin-top: .8rem; }
+  .contato dd { margin: .15rem 0 0; }
   /* o fundo do vídeo é um tom mais claro que o papel da página; com "darken"
      ele some e só o logo aparece */
   .abertura { display: block; width: 100%; max-width: 560px; aspect-ratio: 3 / 2; margin: .5rem 0 1.5rem;

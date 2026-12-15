@@ -3,10 +3,14 @@ import Base from '../layouts/Base.astro';
 import pubsData from '../data/publications.json';
 import people from '../data/people.json';
 import tax from '../data/taxonomy.json';
+import metrics from '../data/publications-metrics.json';
+import PubPanorama from '../components/PubPanorama.astro';
 import { useLang } from '../i18n.js';
+import { tituloHtml } from '../lib/titulo.js';
 
 const { lang = 'pt' } = Astro.props;
-const { href: p } = useLang(lang);
+const { href: p, num } = useLang(lang);
+const cit = (x) => (x.doi ? metrics.artigos[x.doi.toLowerCase()]?.cited_by ?? 0 : 0);
 const en = lang === 'en';
 const term = (id) => tax.terms.find((t) => t.id === id);
 const tl = (t) => (en ? t.en : t.pt);
@@ -19,6 +23,7 @@ const T = en ? {
   note: (o) => `This list includes journal articles only. The group's database also holds ${o} full conference papers and extended abstracts, not shown here. Data generated from the Lattes CVs via scriptLattes and deduplicated by DOI. Marcos Pimenta, collaborating professor, is not indexed by the group's scriptLattes, but appears among the authors of the papers he co-signs.`,
   prod: 'See production indicators',
   cAll: '{n} articles', cSome: '{n} of {t} articles',
+  listH: 'All articles', sort: 'Sort by', sYear: 'most recent', sCit: 'most cited', cits: (n) => (n === 1 ? '1 citation' : `${n} citations`),
 } : {
   title: 'Publicações',
   lede: (n, a, b, d, s) => `${n} artigos em periódicos entre ${a} e ${b}, extraídos dos currículos Lattes do grupo. ${d} têm DOI e ${s} foram assinados por estudantes ou ex-alunos do NANO.`,
@@ -28,6 +33,7 @@ const T = en ? {
   note: (o) => `Esta lista traz apenas artigos em periódicos. A base do grupo contém ainda ${o} trabalhos completos em congressos e resumos expandidos, que não entram aqui. Dados gerados a partir dos currículos Lattes via scriptLattes e deduplicados por DOI. Marcos Pimenta, professor colaborador, não é indexado pelo scriptLattes do grupo, mas aparece entre os autores dos trabalhos que coassina.`,
   prod: 'Ver indicadores de produção',
   cAll: '{n} artigos', cSome: '{n} de {t} artigos',
+  listH: 'Todos os artigos', sort: 'Ordenar por', sYear: 'mais recentes', sCit: 'mais citados', cits: (n) => (n === 1 ? '1 citação' : `${n} citações`),
 };
 
 // Esta seção considera apenas ARTIGOS EM PERIÓDICO. Trabalhos de congresso e
@@ -69,6 +75,10 @@ const idx = (x) =>
       <h1>{T.title}</h1>
       <p class="lede">{T.lede(pubs.length, Math.min(...anos), Math.max(...anos), comDoi, comAluno)}</p>
 
+      <PubPanorama lang={lang} pubs={pubs} />
+
+      <h2 id="lista-h" style="margin-top:3.5rem">{T.listH}</h2>
+
       <div class="filtros">
         <input type="search" id="q" placeholder={T.search} aria-label={T.searchAria} />
 
@@ -98,6 +108,11 @@ const idx = (x) =>
           </select>
         </div>
 
+        <div class="fgrupo">
+          <label for="fordem">{T.sort}</label>
+          <select id="fordem"><option value="ano">{T.sYear}</option><option value="cit">{T.sCit}</option></select>
+        </div>
+
         <label class="fcheck"><input type="checkbox" id="faluno" /> {T.student}</label>
         <button class="iconbtn" id="limpar">{T.clear}</button>
       </div>
@@ -108,8 +123,7 @@ const idx = (x) =>
 
   <section class="stratum stratum--sunk">
     <div class="wrap">
-      <h2 class="sr">{en ? 'Article list' : 'Lista de artigos'}</h2>
-      <ol class="pubs" id="lista">
+      <ol class="pubs" id="lista" aria-labelledby="lista-h">
         {pubs.map((x) => (
           <li class="pub"
               data-ano={x.year}
@@ -117,13 +131,15 @@ const idx = (x) =>
               data-qualis={x.qualis ?? ''}
               data-tema={x.terms.join(' ')}
               data-aluno={x.students.length > 0 ? '1' : '0'}
+              data-cit={cit(x)}
               data-idx={idx(x)}>
             <div class="pub__meta">
               <span class="mono">{x.year}</span>
               {x.qualis && <span class="q">Qualis {x.qualis}</span>}
+              {cit(x) > 0 && <span>{T.cits(cit(x))}</span>}
             </div>
             <h3 class="pub__title">
-              {x.url ? <a href={x.url} rel="noopener">{x.title}</a> : x.title}
+              {x.url ? <a href={x.url} rel="noopener" set:html={tituloHtml(x.title)} /> : <span set:html={tituloHtml(x.title)} />}
             </h3>
             <p class="pub__aut">{x.authors.join(' · ')}</p>
             {x.venue && <p class="pub__ven">{x.venue}</p>}
@@ -154,6 +170,13 @@ const idx = (x) =>
   const $ = (s) => document.querySelector(s);
   const itens = [...document.querySelectorAll('.pub')];
   const ctrl = ['#q', '#fdoc', '#fano', '#fqualis', '#ftema', '#faluno'].map($);
+  const lista = $('#lista');
+  function ordenar() {
+    const porCit = $('#fordem').value === 'cit';
+    [...itens].sort((a, b) => porCit ? b.dataset.cit - a.dataset.cit || b.dataset.ano - a.dataset.ano : itens.indexOf(a) - itens.indexOf(b))
+      .forEach((el) => lista.appendChild(el));
+  }
+  $('#fordem').addEventListener('change', ordenar);
 
   function aplicar() {
     const q = $('#q').value.trim().toLowerCase();
@@ -182,12 +205,14 @@ const idx = (x) =>
   $('#limpar').addEventListener('click', () => {
     $('#q').value = ''; $('#faluno').checked = false;
     ['#fdoc', '#fano', '#fqualis', '#ftema'].forEach((s) => ($(s).value = ''));
+    $('#fordem').value = 'ano'; ordenar();
     aplicar();
   });
 
   const u = new URLSearchParams(location.search);
   for (const [k, sel] of [['doc', '#fdoc'], ['ano', '#fano'], ['tema', '#ftema'], ['qualis', '#fqualis']])
     if (u.get(k)) $(sel).value = u.get(k);
+  if (u.get('ordem') === 'cit') { $('#fordem').value = 'cit'; ordenar(); }
   aplicar();
 </script>
 

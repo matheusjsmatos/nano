@@ -1,0 +1,2146 @@
+{
+ "_doc": "Gerado por importar-citacoes.mjs a partir do OpenAlex (openalex.org). Citações mudam com o tempo: rode de novo com --refazer para atualizar. mean_2yr = citações médias em 2 anos do periódico (indicador aberto do OpenAlex; não é o fator de impacto JCR).",
+ "_gerado_em": "2026-12-15",
+ "_total_dois": 243,
+ "_encontrados": 242,
+ "artigos": {
+  "10.1063/5.0251288": {
+   "cited_by": 22,
+   "field": "Materials Science",
+   "subfield": "Materials Chemistry",
+   "source": "S4210229136"
+  },
+  "10.1038/s41598-026-38096-4": {
+   "cited_by": 4,
+   "field": "Materials Science",
+   "subfield": "Materials Chemistry",
+   "source": "S196734849"
+  },
+  "10.1021/acs.jpcc.5c05571": {
+   "cited_by": 3,
+   "field": "Materials Science",
+   "subfield": "Materials Chemistry",
+   "source": "S95739953"
+  },
+  "10.1016/j.cocom.2026.e01293": {
+   "cited_by": 3,
+   "field": "Materials Science",
+   "subfield": "Materials Chemistry",
+   "source": "S2898583927"
+  },
+  "10.1002/smtd.70996": {
+   "cited_by": 3,
+   "field": "Materials Science",
+   "subfield": "Materials Chemistry",
+   "source": "S4210232622"
+  },
+  "10.1021/acs.jpcc.5c00951": {
+   "cited_by": 8,
+   "field": "Materials Science",
+   "subfield": "Materials Chemistry",
+   "source": "S95739953"
+  },
+  "10.3390/pharmaceutics17070868": {
+   "cited_by": 8,
+   "field": "Materials Science",
+   "subfield": "Biomaterials",
+   "source": "S30283931"
+  },
+  "10.1103/tdbk-3mv8": {
+   "cited_by": 7,
+   "field": "Physics and Astronomy",
+   "subfield": "Condensed Matter Physics",
+   "source": "S2786256796"
+  },
+  "10.1208/s12249-025-03081-z": {
+   "cited_by": 7,
+   "field": "Pharmacology, Toxicology and Pharmaceutics",
+   "subfield": "Pharmaceutical Science",
+   "source": "S1234972"
+  },
+  "10.1007/s00894-025-06460-2": {
+   "cited_by": 7,
+   "field": "Materials Science",
+   "subfield": "Electronic, Optical and Magnetic Materials",
+   "source": "S113170167"
+  },
+  "10.1002/adem.202501058": {
+   "cited_by": 6,
+   "field": "Materials Science",
+   "subfield": "Metals and Alloys",
+   "source": "S156255550"
+  },
+  "10.1021/acs.langmuir.5c00640": {
+   "cited_by": 4,
+   "field": "Chemistry",
+   "subfield": "Physical and Theoretical Chemistry",
+   "source": "S75741262"
+  },
+  "10.1016/j.msea.2025.149395": {
+   "cited_by": 4,
+   "field": "Materials Science",
+   "subfield": "Metals and Alloys",
+   "source": "S154732359"
+  },
+  "10.1002/pssr.202400410": {
+   "cited_by": 3,
+   "field": "Physics and Astronomy",
+   "subfield": "Atomic and Molecular Physics, and Optics",
+   "source": "S4210198591"
+  },
+  "10.1080/02678292.2025.2550421": {
+   "cited_by": 3,
+   "field": "Materials Science",
+   "subfield": "Electronic, Optical and Magnetic Materials",
+   "source": "S15647332"
+  },
+  "10.1088/1748-605x/ad9da4": {
+   "cited_by": 6,
+   "field": "Materials Science",
+   "subfield": "Biomaterials",
+   "source": "S110088896"
+  },
+  "10.1016/j.ijbiomac.2025.146883": {
+   "cited_by": 2,
+   "field": "Engineering",
+   "subfield": "Biomedical Engineering",
+   "source": "S83853393"
+  },
+  "10.1103/c48j-m4wf": {
+   "cited_by": 2,
+   "field": "Materials Science",
+   "subfield": "Materials Chemistry",
+   "source": "S4210237713"
+  },
+  "10.21577/0103-5053.20250102": {
+   "cited_by": 1,
+   "field": "Materials Science",
+   "subfield": "Biomaterials",
+   "source": "S23544583"
+  },
+  "10.1016/j.cplett.2025.142391": {
+   "cited_by": 1,
+   "field": "Materials Science",
+   "subfield": "Materials Chemistry",
+   "source": "S44567922"
+  },
+  "10.4322/2176-1523.20253211": {
+   "cited_by": 1,
+   "field": "Materials Science",
+   "subfield": "Surfaces, Coatings and Films",
+   "source": "S2738867817"
+  },
+  "10.1016/j.molstruc.2025.145171": {
+   "cited_by": 1,
+   "field": "Materials Science",
+   "subfield": "Electronic, Optical and Magnetic Materials",
+   "source": "S203479135"
+  },
+  "10.1007/s13632-025-01227-w": {
+   "cited_by": 0,
+   "field": "Engineering",
+   "subfield": "Mechanical Engineering",
+   "source": "S2764997914"
+  },
+  "10.1080/02726351.2025.2547238": {
+   "cited_by": 0,
+   "field": "Medicine",
+   "subfield": "Pathology and Forensic Medicine",
+   "source": "S124230369"
+  },
+  "10.1088/2053-1583/ae06b0": {
+   "cited_by": 0,
+   "field": "Materials Science",
+   "subfield": "Materials Chemistry",
+   "source": "S4210229423"
+  },
+  "10.47456/cad.astro.v6n2.49847": {
+   "cited_by": 0,
+   "field": "Physics and Astronomy",
+   "subfield": "Atomic and Molecular Physics, and Optics",
+   "source": "S4210216849"
+  },
+  "10.1039/d5tc02919h": {
+   "cited_by": 0,
+   "field": "Materials Science",
+   "subfield": "Electronic, Optical and Magnetic Materials",
+   "source": "S2500738039"
+  },
+  "10.1021/acsnanomed.5c00118": {
+   "cited_by": 0,
+   "field": "Materials Science",
+   "subfield": "Materials Chemistry",
+   "source": "S5407052143"
+  },
+  "10.4322/2176-1523.20263345": {
+   "cited_by": 0,
+   "field": "Materials Science",
+   "subfield": "Surfaces, Coatings and Films",
+   "source": "S2738867817"
+  },
+  "10.1016/j.physe.2026.116528": {
+   "cited_by": 0,
+   "field": "Materials Science",
+   "subfield": "Materials Chemistry",
+   "source": "S23074404"
+  },
+  "10.3390/met16040393": {
+   "cited_by": 0,
+   "field": "Engineering",
+   "subfield": "Mechanical Engineering",
+   "source": "S4210208383"
+  },
+  "10.1039/d5cp04922a": {
+   "cited_by": 0,
+   "field": "Materials Science",
+   "subfield": "Materials Chemistry",
+   "source": "S181332294"
+  },
+  "10.3389/fimag.2026.1844310": {
+   "cited_by": 0,
+   "field": "Engineering",
+   "subfield": "Biomedical Engineering",
+   "source": "S4387282198"
+  },
+  "10.1021/acsomega.6c04903": {
+   "cited_by": 0,
+   "field": "Pharmacology, Toxicology and Pharmaceutics",
+   "subfield": "Pharmaceutical Science",
+   "source": "S4210239500"
+  },
+  "10.1002/sia.70106": {
+   "cited_by": 0,
+   "field": "Materials Science",
+   "subfield": "Biomaterials",
+   "source": "S114406758"
+  },
+  "10.1007/s10773-026-06414-1": {
+   "cited_by": 0,
+   "field": "Physics and Astronomy",
+   "subfield": "Atomic and Molecular Physics, and Optics",
+   "source": "S194044894"
+  },
+  "10.1007/s10989-026-10851-1": {
+   "cited_by": 0,
+   "field": "Immunology and Microbiology",
+   "subfield": "Microbiology",
+   "source": "S197593595"
+  },
+  "10.1016/j.jmrt.2026.08.174": {
+   "cited_by": 0,
+   "field": "Engineering",
+   "subfield": "Mechanical Engineering",
+   "source": "S2765010971"
+  },
+  "10.1021/acsomega.6c04065": {
+   "cited_by": 0,
+   "field": "Materials Science",
+   "subfield": "Materials Chemistry",
+   "source": "S4210239500"
+  },
+  "10.1021/acsomega.1c06525": {
+   "cited_by": 67,
+   "field": "Engineering",
+   "subfield": "Electrical and Electronic Engineering",
+   "source": "S4210239500"
+  },
+  "10.1063/5.0123283": {
+   "cited_by": 55,
+   "field": "Materials Science",
+   "subfield": "Materials Chemistry",
+   "source": "S4210229136"
+  },
+  "10.1038/s41565-023-01413-3": {
+   "cited_by": 47,
+   "field": "Materials Science",
+   "subfield": "Materials Chemistry",
+   "source": "S7822423"
+  },
+  "10.1021/acsnano.2c01065": {
+   "cited_by": 41,
+   "field": "Materials Science",
+   "subfield": "Materials Chemistry",
+   "source": "S145476921"
+  },
+  "10.1016/j.apsusc.2022.153959": {
+   "cited_by": 34,
+   "field": "Materials Science",
+   "subfield": "Materials Chemistry",
+   "source": "S42323631"
+  },
+  "10.1063/5.0161736": {
+   "cited_by": 26,
+   "field": "Materials Science",
+   "subfield": "Materials Chemistry",
+   "source": "S187991544"
+  },
+  "10.1039/d4nr00837e": {
+   "cited_by": 22,
+   "field": "Materials Science",
+   "subfield": "Materials Chemistry",
+   "source": "S23181512"
+  },
+  "10.1021/acs.jpcc.3c00490": {
+   "cited_by": 25,
+   "field": "Engineering",
+   "subfield": "Biomedical Engineering",
+   "source": "S95739953"
+  },
+  "10.1016/j.ejps.2023.106508": {
+   "cited_by": 24,
+   "field": "Pharmacology, Toxicology and Pharmaceutics",
+   "subfield": "Pharmaceutical Science",
+   "source": "S119477091"
+  },
+  "10.3762/bjnano.16.39": {
+   "cited_by": 8,
+   "field": "Engineering",
+   "subfield": "Biomedical Engineering",
+   "source": "S2504426957"
+  },
+  "10.1016/j.ceramint.2023.03.115": {
+   "cited_by": 21,
+   "field": "Engineering",
+   "subfield": "Biomedical Engineering",
+   "source": "S106928643"
+  },
+  "10.1002/smll.202405434": {
+   "cited_by": 13,
+   "field": "Materials Science",
+   "subfield": "Materials Chemistry",
+   "source": "S94619837"
+  },
+  "10.1021/acs.jpcb.3c02889": {
+   "cited_by": 12,
+   "field": "Engineering",
+   "subfield": "Biomedical Engineering",
+   "source": "S185621672"
+  },
+  "10.1088/1361-648x/ada984": {
+   "cited_by": 3,
+   "field": "Materials Science",
+   "subfield": "Materials Chemistry",
+   "source": "S190924190"
+  },
+  "10.1103/physrevb.106.115301": {
+   "cited_by": 14,
+   "field": "Materials Science",
+   "subfield": "Materials Chemistry",
+   "source": "S4210237713"
+  },
+  "10.1016/j.seppur.2023.124495": {
+   "cited_by": 9,
+   "field": "Environmental Science",
+   "subfield": "Environmental Chemistry",
+   "source": "S69753523"
+  },
+  "10.1016/j.jmrt.2024.08.065": {
+   "cited_by": 7,
+   "field": "Engineering",
+   "subfield": "Mechanical Engineering",
+   "source": "S2765010971"
+  },
+  "10.1016/j.commatsci.2022.111737": {
+   "cited_by": 10,
+   "field": "Materials Science",
+   "subfield": "Materials Chemistry",
+   "source": "S26018076"
+  },
+  "10.3762/bjnano.14.8": {
+   "cited_by": 7,
+   "field": "Materials Science",
+   "subfield": "Polymers and Plastics",
+   "source": "S2504426957"
+  },
+  "10.1016/j.jmbbm.2021.104618": {
+   "cited_by": 8,
+   "field": "Engineering",
+   "subfield": "Biomedical Engineering",
+   "source": "S100249163"
+  },
+  "10.3762/bjnano.14.44": {
+   "cited_by": 5,
+   "field": "Engineering",
+   "subfield": "Electrical and Electronic Engineering",
+   "source": "S2504426957"
+  },
+  "10.1080/17435889.2024.2345044": {
+   "cited_by": 4,
+   "field": "Materials Science",
+   "subfield": "Materials Chemistry",
+   "source": "S4210216406"
+  },
+  "10.1590/1980-5373-mr-2021-0621": {
+   "cited_by": 6,
+   "field": "Engineering",
+   "subfield": "Civil and Structural Engineering",
+   "source": "S204369084"
+  },
+  "10.3390/ijms231810775": {
+   "cited_by": 6,
+   "field": "Pharmacology, Toxicology and Pharmaceutics",
+   "subfield": "Pharmaceutical Science",
+   "source": "S10623703"
+  },
+  "10.1016/j.nano.2024.102756": {
+   "cited_by": 3,
+   "field": "Engineering",
+   "subfield": "Biomedical Engineering",
+   "source": "S80729884"
+  },
+  "10.1016/j.mtcomm.2024.110878": {
+   "cited_by": 3,
+   "field": "Chemistry",
+   "subfield": "Organic Chemistry",
+   "source": "S2765035490"
+  },
+  "10.1016/j.surfcoat.2022.128589": {
+   "cited_by": 5,
+   "field": "Engineering",
+   "subfield": "Biomedical Engineering",
+   "source": "S76010543"
+  },
+  "10.3390/polym15112513": {
+   "cited_by": 3,
+   "field": "Pharmacology, Toxicology and Pharmaceutics",
+   "subfield": "Pharmaceutical Science",
+   "source": "S123288148"
+  },
+  "10.1080/02678292.2022.2122088": {
+   "cited_by": 4,
+   "field": "Materials Science",
+   "subfield": "Electronic, Optical and Magnetic Materials",
+   "source": "S15647332"
+  },
+  "10.1016/j.cplett.2021.139266": {
+   "cited_by": 3,
+   "field": "Materials Science",
+   "subfield": "Materials Chemistry",
+   "source": "S44567922"
+  },
+  "10.1007/s10853-022-07030-0": {
+   "cited_by": 3,
+   "field": "Materials Science",
+   "subfield": "Materials Chemistry",
+   "source": "S26125866"
+  },
+  "10.1088/1361-6528/ad0246": {
+   "cited_by": 2,
+   "field": "Materials Science",
+   "subfield": "Materials Chemistry",
+   "source": "S206811868"
+  },
+  "10.1016/j.ssc.2021.114627": {
+   "cited_by": 2,
+   "field": "Materials Science",
+   "subfield": "Materials Chemistry",
+   "source": "S82088436"
+  },
+  "10.1021/acs.jpcc.2c03608": {
+   "cited_by": 2,
+   "field": "Materials Science",
+   "subfield": "Materials Chemistry",
+   "source": "S95739953"
+  },
+  "10.1016/j.cplett.2024.141262": {
+   "cited_by": 1,
+   "field": "Materials Science",
+   "subfield": "Materials Chemistry",
+   "source": "S44567922"
+  },
+  "10.1088/1361-648x/abd5f5": {
+   "cited_by": 2,
+   "field": "Materials Science",
+   "subfield": "Materials Chemistry",
+   "source": "S190924190"
+  },
+  "10.21577/1984-6835.20220037": {
+   "cited_by": 1,
+   "field": "Pharmacology, Toxicology and Pharmaceutics",
+   "subfield": "Pharmaceutical Science",
+   "source": "S4210226491"
+  },
+  "10.1063/5.0160203": {
+   "cited_by": 0,
+   "field": "Materials Science",
+   "subfield": "Materials Chemistry",
+   "source": "S105243760"
+  },
+  "10.1021/acs.jpcc.3c05344": {
+   "cited_by": 0,
+   "field": "Physics and Astronomy",
+   "subfield": "Condensed Matter Physics",
+   "source": "S95739953"
+  },
+  "10.1016/j.diamond.2025.111963": {
+   "cited_by": 0,
+   "field": "Physics and Astronomy",
+   "subfield": "Radiation",
+   "source": "S124577123"
+  },
+  "10.1016/j.carbon.2019.08.054": {
+   "cited_by": 167,
+   "field": "Materials Science",
+   "subfield": "Materials Chemistry",
+   "source": "S188605413"
+  },
+  "10.1016/j.micromeso.2018.06.035": {
+   "cited_by": 56,
+   "field": "Materials Science",
+   "subfield": "Materials Chemistry",
+   "source": "S52195378"
+  },
+  "10.1016/j.carbon.2020.11.038": {
+   "cited_by": 50,
+   "field": "Materials Science",
+   "subfield": "Materials Chemistry",
+   "source": "S188605413"
+  },
+  "10.1063/1.5129394": {
+   "cited_by": 40,
+   "field": "Engineering",
+   "subfield": "Biomedical Engineering",
+   "source": "S77047749"
+  },
+  "10.1016/j.chemphys.2020.110849": {
+   "cited_by": 34,
+   "field": "Engineering",
+   "subfield": "Biomedical Engineering",
+   "source": "S190037396"
+  },
+  "10.1088/2053-1583/abce07": {
+   "cited_by": 34,
+   "field": "Materials Science",
+   "subfield": "Materials Chemistry",
+   "source": "S4210229423"
+  },
+  "10.1016/j.physa.2018.11.042": {
+   "cited_by": 32,
+   "field": "Engineering",
+   "subfield": "Biomedical Engineering",
+   "source": "S24688465"
+  },
+  "10.1063/5.0031084": {
+   "cited_by": 31,
+   "field": "Engineering",
+   "subfield": "Biomedical Engineering",
+   "source": "S77047749"
+  },
+  "10.1007/s13346-020-00812-6": {
+   "cited_by": 30,
+   "field": "Materials Science",
+   "subfield": "Biomaterials",
+   "source": "S2764352022"
+  },
+  "10.1063/5.0068548": {
+   "cited_by": 25,
+   "field": "Materials Science",
+   "subfield": "Materials Chemistry",
+   "source": "S105243760"
+  },
+  "10.3390/ma13020386": {
+   "cited_by": 25,
+   "field": "Engineering",
+   "subfield": "Electrical and Electronic Engineering",
+   "source": "S18714766"
+  },
+  "10.1016/j.ceramint.2021.05.176": {
+   "cited_by": 22,
+   "field": "Materials Science",
+   "subfield": "Electronic, Optical and Magnetic Materials",
+   "source": "S106928643"
+  },
+  "10.1088/1361-6528/ab3732": {
+   "cited_by": 23,
+   "field": "Materials Science",
+   "subfield": "Materials Chemistry",
+   "source": "S206811868"
+  },
+  "10.1021/acsnano.7b08841": {
+   "cited_by": 20,
+   "field": "Materials Science",
+   "subfield": "Materials Chemistry",
+   "source": "S145476921"
+  },
+  "10.1016/j.cplett.2018.10.080": {
+   "cited_by": 19,
+   "field": "Chemical Engineering",
+   "subfield": "Filtration and Separation",
+   "source": "S44567922"
+  },
+  "10.1021/acs.jpcc.9b02491": {
+   "cited_by": 16,
+   "field": "Materials Science",
+   "subfield": "Materials Chemistry",
+   "source": "S95739953"
+  },
+  "10.1016/j.carbon.2020.05.064": {
+   "cited_by": 16,
+   "field": "Materials Science",
+   "subfield": "Materials Chemistry",
+   "source": "S188605413"
+  },
+  "10.1016/j.matchemphys.2020.123265": {
+   "cited_by": 13,
+   "field": "Medicine",
+   "subfield": "Radiology, Nuclear Medicine and Imaging",
+   "source": "S5707928"
+  },
+  "10.1016/j.surfcoat.2020.126005": {
+   "cited_by": 13,
+   "field": "Engineering",
+   "subfield": "Biomedical Engineering",
+   "source": "S76010543"
+  },
+  "10.1038/s41699-021-00234-z": {
+   "cited_by": 12,
+   "field": "Materials Science",
+   "subfield": "Materials Chemistry",
+   "source": "S4210185653"
+  },
+  "10.1016/j.cplett.2018.10.085": {
+   "cited_by": 11,
+   "field": "Physics and Astronomy",
+   "subfield": "Atomic and Molecular Physics, and Optics",
+   "source": "S44567922"
+  },
+  "10.1039/d0nj03525d": {
+   "cited_by": 11,
+   "field": "Materials Science",
+   "subfield": "Materials Chemistry",
+   "source": "S36793815"
+  },
+  "10.3762/bjnano.11.162": {
+   "cited_by": 10,
+   "field": "Materials Science",
+   "subfield": "Materials Chemistry",
+   "source": "S2504426957"
+  },
+  "10.1016/j.tiv.2020.104970": {
+   "cited_by": 10,
+   "field": "Chemistry",
+   "subfield": "Organic Chemistry",
+   "source": "S39580544"
+  },
+  "10.21577/0103-5053.20210017": {
+   "cited_by": 10,
+   "field": "Pharmacology, Toxicology and Pharmaceutics",
+   "subfield": "Pharmaceutical Science",
+   "source": "S23544583"
+  },
+  "10.1039/c8cp07005a": {
+   "cited_by": 9,
+   "field": "Materials Science",
+   "subfield": "Materials Chemistry",
+   "source": "S181332294"
+  },
+  "10.1002/aelm.201901167": {
+   "cited_by": 9,
+   "field": "Materials Science",
+   "subfield": "Materials Chemistry",
+   "source": "S2765003236"
+  },
+  "10.1088/2057-1976/ab067e": {
+   "cited_by": 8,
+   "field": "Dentistry",
+   "subfield": "General Dentistry",
+   "source": "S2764445381"
+  },
+  "10.1016/j.cplett.2019.04.057": {
+   "cited_by": 8,
+   "field": "Materials Science",
+   "subfield": "Materials Chemistry",
+   "source": "S44567922"
+  },
+  "10.21577/0100-4042.20170537": {
+   "cited_by": 7,
+   "field": "Pharmacology, Toxicology and Pharmaceutics",
+   "subfield": "Pharmaceutical Science",
+   "source": "S5191015"
+  },
+  "10.1039/d1ra05301a": {
+   "cited_by": 7,
+   "field": "Materials Science",
+   "subfield": "Materials Chemistry",
+   "source": "S2481244646"
+  },
+  "10.21926/rpm.1904005": {
+   "cited_by": 6,
+   "field": "Engineering",
+   "subfield": "Electrical and Electronic Engineering",
+   "source": "S4210196564"
+  },
+  "10.1007/s11433-019-9416-3": {
+   "cited_by": 5,
+   "field": "Physics and Astronomy",
+   "subfield": "Condensed Matter Physics",
+   "source": "S4210185936"
+  },
+  "10.1021/acsanm.1c03002": {
+   "cited_by": 5,
+   "field": "Materials Science",
+   "subfield": "Materials Chemistry",
+   "source": "S4210191493"
+  },
+  "10.1007/s13632-021-00780-4": {
+   "cited_by": 4,
+   "field": "Engineering",
+   "subfield": "Mechanical Engineering",
+   "source": "S2764997914"
+  },
+  "10.33263/briac125.59966009": {
+   "cited_by": 4,
+   "field": "Materials Science",
+   "subfield": "Polymers and Plastics",
+   "source": "S4210189125"
+  },
+  "10.1088/1361-648x/ab678b": {
+   "cited_by": 3,
+   "field": "Materials Science",
+   "subfield": "Materials Chemistry",
+   "source": "S190924190"
+  },
+  "10.1007/s13346-020-00826-0": {
+   "cited_by": 3,
+   "field": "Materials Science",
+   "subfield": "Biomaterials",
+   "source": "S2764352022"
+  },
+  "10.1088/1361-6528/ab5ded": {
+   "cited_by": 2,
+   "field": "Physics and Astronomy",
+   "subfield": "Atomic and Molecular Physics, and Optics",
+   "source": "S206811868"
+  },
+  "10.29327/269504.3.1-2": {
+   "cited_by": 0,
+   "field": "Earth and Planetary Sciences",
+   "subfield": "Geochemistry and Petrology",
+   "source": "S4387283133"
+  },
+  "10.1103/physrevlett.113.086602": {
+   "cited_by": 225,
+   "field": "Physics and Astronomy",
+   "subfield": "Condensed Matter Physics",
+   "source": "S24807848"
+  },
+  "10.1038/s41467-017-00149-8": {
+   "cited_by": 180,
+   "field": "Materials Science",
+   "subfield": "Materials Chemistry",
+   "source": "S64187185"
+  },
+  "10.1021/jp5101347": {
+   "cited_by": 72,
+   "field": "Materials Science",
+   "subfield": "Materials Chemistry",
+   "source": "S95739953"
+  },
+  "10.1088/2053-1583/2/1/015004": {
+   "cited_by": 62,
+   "field": "Materials Science",
+   "subfield": "Materials Chemistry",
+   "source": "S4210229423"
+  },
+  "10.1186/s12951-017-0259-4": {
+   "cited_by": 62,
+   "field": "Medicine",
+   "subfield": "Public Health, Environmental and Occupational Health",
+   "source": "S41231013"
+  },
+  "10.1007/s12274-014-0665-y": {
+   "cited_by": 54,
+   "field": "Materials Science",
+   "subfield": "Materials Chemistry",
+   "source": "S173461644"
+  },
+  "10.4155/bio.13.337": {
+   "cited_by": 50,
+   "field": "Biochemistry, Genetics and Molecular Biology",
+   "subfield": "Biophysics",
+   "source": "S159955403"
+  },
+  "10.1088/2053-1583/aab38c": {
+   "cited_by": 41,
+   "field": "Materials Science",
+   "subfield": "Materials Chemistry",
+   "source": "S4210229423"
+  },
+  "10.1038/srep09907": {
+   "cited_by": 41,
+   "field": "Biochemistry, Genetics and Molecular Biology",
+   "subfield": "Biophysics",
+   "source": "S196734849"
+  },
+  "10.1021/acsnano.8b01911": {
+   "cited_by": 37,
+   "field": "Materials Science",
+   "subfield": "Materials Chemistry",
+   "source": "S145476921"
+  },
+  "10.1038/srep33588": {
+   "cited_by": 29,
+   "field": "Biochemistry, Genetics and Molecular Biology",
+   "subfield": "Molecular Biology",
+   "source": "S196734849"
+  },
+  "10.1016/j.molliq.2017.03.120": {
+   "cited_by": 26,
+   "field": "Chemistry",
+   "subfield": "Physical and Theoretical Chemistry",
+   "source": "S189140625"
+  },
+  "10.1088/2057-1976/aaa379": {
+   "cited_by": 26,
+   "field": "Biochemistry, Genetics and Molecular Biology",
+   "subfield": "Biophysics",
+   "source": "S2764445381"
+  },
+  "10.1016/j.corsci.2018.05.026": {
+   "cited_by": 24,
+   "field": "Materials Science",
+   "subfield": "Materials Chemistry",
+   "source": "S96167972"
+  },
+  "10.1016/j.supflu.2016.04.004": {
+   "cited_by": 20,
+   "field": "Chemistry",
+   "subfield": "Physical and Theoretical Chemistry",
+   "source": "S12574399"
+  },
+  "10.1016/j.electacta.2015.03.162": {
+   "cited_by": 18,
+   "field": "Materials Science",
+   "subfield": "Materials Chemistry",
+   "source": "S198339081"
+  },
+  "10.1021/acs.langmuir.8b00506": {
+   "cited_by": 18,
+   "field": "Chemistry",
+   "subfield": "Physical and Theoretical Chemistry",
+   "source": "S75741262"
+  },
+  "10.1088/0957-4484/26/4/045707": {
+   "cited_by": 15,
+   "field": "Materials Science",
+   "subfield": "Materials Chemistry",
+   "source": "S206811868"
+  },
+  "10.1016/j.molstruc.2018.03.009": {
+   "cited_by": 16,
+   "field": "Engineering",
+   "subfield": "Electrical and Electronic Engineering",
+   "source": "S203479135"
+  },
+  "10.1063/1.4918683": {
+   "cited_by": 14,
+   "field": "Materials Science",
+   "subfield": "Materials Chemistry",
+   "source": "S105243760"
+  },
+  "10.1103/physrevb.91.245414": {
+   "cited_by": 12,
+   "field": "Materials Science",
+   "subfield": "Materials Chemistry",
+   "source": "S6791298"
+  },
+  "10.1021/acsomega.7b00061": {
+   "cited_by": 11,
+   "field": "Materials Science",
+   "subfield": "Materials Chemistry",
+   "source": "S4210239500"
+  },
+  "10.1021/acs.jpcc.6b04919": {
+   "cited_by": 10,
+   "field": "Materials Science",
+   "subfield": "Polymers and Plastics",
+   "source": "S95739953"
+  },
+  "10.1088/1361-6528/aaa51e": {
+   "cited_by": 10,
+   "field": "Engineering",
+   "subfield": "Mechanical Engineering",
+   "source": "S206811868"
+  },
+  "10.1088/0957-4484/26/47/475702": {
+   "cited_by": 9,
+   "field": "Materials Science",
+   "subfield": "Materials Chemistry",
+   "source": "S206811868"
+  },
+  "10.1021/acs.jpcc.7b09908": {
+   "cited_by": 9,
+   "field": "Materials Science",
+   "subfield": "Materials Chemistry",
+   "source": "S95739953"
+  },
+  "10.1016/j.carbon.2015.09.099": {
+   "cited_by": 8,
+   "field": "Materials Science",
+   "subfield": "Materials Chemistry",
+   "source": "S188605413"
+  },
+  "10.3762/bjnano.9.90": {
+   "cited_by": 8,
+   "field": "Materials Science",
+   "subfield": "Materials Chemistry",
+   "source": "S2504426957"
+  },
+  "10.1021/acs.jpcc.7b00532": {
+   "cited_by": 7,
+   "field": "Materials Science",
+   "subfield": "Materials Chemistry",
+   "source": "S95739953"
+  },
+  "10.1016/j.physe.2018.02.025": {
+   "cited_by": 7,
+   "field": "Materials Science",
+   "subfield": "Materials Chemistry",
+   "source": "S23074404"
+  },
+  "10.1021/jp503784v": {
+   "cited_by": 6,
+   "field": "Engineering",
+   "subfield": "Electrical and Electronic Engineering",
+   "source": "S185621672"
+  },
+  "10.1021/jp503470r": {
+   "cited_by": 6,
+   "field": "Materials Science",
+   "subfield": "Materials Chemistry",
+   "source": "S95739953"
+  },
+  "10.1002/masy.201800145": {
+   "cited_by": 6,
+   "field": "Pharmacology, Toxicology and Pharmaceutics",
+   "subfield": "Pharmaceutical Science",
+   "source": "S7773033"
+  },
+  "10.1039/c6ra13058e": {
+   "cited_by": 5,
+   "field": "Materials Science",
+   "subfield": "Materials Chemistry",
+   "source": "S2481244646"
+  },
+  "10.1021/jp411676f": {
+   "cited_by": 4,
+   "field": "Materials Science",
+   "subfield": "Materials Chemistry",
+   "source": "S95739953"
+  },
+  "10.1021/acs.nanolett.5b01982": {
+   "cited_by": 4,
+   "field": "Materials Science",
+   "subfield": "Materials Chemistry",
+   "source": "S143846845"
+  },
+  "10.1016/j.susc.2015.10.016": {
+   "cited_by": 3,
+   "field": "Materials Science",
+   "subfield": "Materials Chemistry",
+   "source": "S137865625"
+  },
+  "10.1039/c5nr03547c": {
+   "cited_by": 3,
+   "field": "Materials Science",
+   "subfield": "Materials Chemistry",
+   "source": "S23181512"
+  },
+  "10.1016/j.physa.2016.02.035": {
+   "cited_by": 3,
+   "field": "Engineering",
+   "subfield": "Biomedical Engineering",
+   "source": "S24688465"
+  },
+  "10.1007/s12039-017-1311-5": {
+   "cited_by": 0,
+   "field": "Materials Science",
+   "subfield": "Materials Chemistry",
+   "source": "S185986200"
+  },
+  "10.1103/physrevb.87.201401": {
+   "cited_by": 834,
+   "field": "Materials Science",
+   "subfield": "Materials Chemistry",
+   "source": "S6791298"
+  },
+  "10.1103/physrevlett.104.056801": {
+   "cited_by": 557,
+   "field": "Materials Science",
+   "subfield": "Materials Chemistry",
+   "source": "S24807848"
+  },
+  "10.1063/1.4886096": {
+   "cited_by": 513,
+   "field": "Materials Science",
+   "subfield": "Materials Chemistry",
+   "source": "S105243760"
+  },
+  "10.1016/j.corsci.2011.01.057": {
+   "cited_by": 171,
+   "field": "Materials Science",
+   "subfield": "Materials Chemistry",
+   "source": "S96167972"
+  },
+  "10.1103/physrevb.88.085401": {
+   "cited_by": 167,
+   "field": "Materials Science",
+   "subfield": "Materials Chemistry",
+   "source": "S6791298"
+  },
+  "10.1002/adma.201101061": {
+   "cited_by": 162,
+   "field": "Materials Science",
+   "subfield": "Materials Chemistry",
+   "source": "S99352657"
+  },
+  "10.1021/nl300183e": {
+   "cited_by": 77,
+   "field": "Physics and Astronomy",
+   "subfield": "Atomic and Molecular Physics, and Optics",
+   "source": "S143846845"
+  },
+  "10.1088/0957-4484/23/25/255305": {
+   "cited_by": 67,
+   "field": "Materials Science",
+   "subfield": "Materials Chemistry",
+   "source": "S206811868"
+  },
+  "10.1063/1.3429254": {
+   "cited_by": 62,
+   "field": "Materials Science",
+   "subfield": "Materials Chemistry",
+   "source": "S77047749"
+  },
+  "10.1073/pnas.1215473110": {
+   "cited_by": 61,
+   "field": "Biochemistry, Genetics and Molecular Biology",
+   "subfield": "Biophysics",
+   "source": "S125754415"
+  },
+  "10.1063/1.4746748": {
+   "cited_by": 55,
+   "field": "Engineering",
+   "subfield": "Biomedical Engineering",
+   "source": "S77047749"
+  },
+  "10.1038/srep07013": {
+   "cited_by": 54,
+   "field": "Biochemistry, Genetics and Molecular Biology",
+   "subfield": "Biophysics",
+   "source": "S196734849"
+  },
+  "10.1021/nn102211n": {
+   "cited_by": 56,
+   "field": "Materials Science",
+   "subfield": "Materials Chemistry",
+   "source": "S145476921"
+  },
+  "10.1021/ac301200n": {
+   "cited_by": 48,
+   "field": "Chemistry",
+   "subfield": "Analytical Chemistry",
+   "source": "S191963794"
+  },
+  "10.1021/nn402653b": {
+   "cited_by": 45,
+   "field": "Materials Science",
+   "subfield": "Materials Chemistry",
+   "source": "S145476921"
+  },
+  "10.1063/1.3511704": {
+   "cited_by": 44,
+   "field": "Materials Science",
+   "subfield": "Materials Chemistry",
+   "source": "S77047749"
+  },
+  "10.1063/1.4807425": {
+   "cited_by": 41,
+   "field": "Materials Science",
+   "subfield": "Materials Chemistry",
+   "source": "S105243760"
+  },
+  "10.1016/j.corsci.2014.01.025": {
+   "cited_by": 40,
+   "field": "Engineering",
+   "subfield": "Mechanical Engineering",
+   "source": "S96167972"
+  },
+  "10.1063/1.3613669": {
+   "cited_by": 39,
+   "field": "Materials Science",
+   "subfield": "Materials Chemistry",
+   "source": "S77047749"
+  },
+  "10.1016/j.diamond.2012.11.005": {
+   "cited_by": 32,
+   "field": "Engineering",
+   "subfield": "Mechanics of Materials",
+   "source": "S124577123"
+  },
+  "10.1038/srep02822": {
+   "cited_by": 31,
+   "field": "Physics and Astronomy",
+   "subfield": "Atomic and Molecular Physics, and Optics",
+   "source": "S196734849"
+  },
+  "10.1002/etc.1792": {
+   "cited_by": 30,
+   "field": "Environmental Science",
+   "subfield": "Health, Toxicology and Mutagenesis",
+   "source": "S136710263"
+  },
+  "10.1016/j.corsci.2012.09.015": {
+   "cited_by": 29,
+   "field": "Engineering",
+   "subfield": "Mechanics of Materials",
+   "source": "S96167972"
+  },
+  "10.1021/la303087t": {
+   "cited_by": 27,
+   "field": "Chemistry",
+   "subfield": "Physical and Theoretical Chemistry",
+   "source": "S75741262"
+  },
+  "10.1088/0957-4484/25/16/165705": {
+   "cited_by": 26,
+   "field": "Materials Science",
+   "subfield": "Materials Chemistry",
+   "source": "S206811868"
+  },
+  "10.1088/0957-4484/23/17/175703": {
+   "cited_by": 24,
+   "field": "Physics and Astronomy",
+   "subfield": "Atomic and Molecular Physics, and Optics",
+   "source": "S206811868"
+  },
+  "10.1088/0957-4484/23/47/475602": {
+   "cited_by": 23,
+   "field": "Materials Science",
+   "subfield": "Materials Chemistry",
+   "source": "S206811868"
+  },
+  "10.1116/1.3556978": {
+   "cited_by": 18,
+   "field": "Materials Science",
+   "subfield": "Materials Chemistry",
+   "source": "S4210235835"
+  },
+  "10.1021/nl3016347": {
+   "cited_by": 17,
+   "field": "Materials Science",
+   "subfield": "Materials Chemistry",
+   "source": "S143846845"
+  },
+  "10.1088/0953-8984/24/47/475502": {
+   "cited_by": 13,
+   "field": "Materials Science",
+   "subfield": "Materials Chemistry",
+   "source": "S190924190"
+  },
+  "10.1002/smll.201101285": {
+   "cited_by": 12,
+   "field": "Materials Science",
+   "subfield": "Materials Chemistry",
+   "source": "S94619837"
+  },
+  "10.1103/physrevlett.110.105502": {
+   "cited_by": 10,
+   "field": "Materials Science",
+   "subfield": "Materials Chemistry",
+   "source": "S24807848"
+  },
+  "10.1016/j.synthmet.2011.09.010": {
+   "cited_by": 9,
+   "field": "Physics and Astronomy",
+   "subfield": "Radiation",
+   "source": "S171076697"
+  },
+  "10.1021/ja910335h": {
+   "cited_by": 7,
+   "field": "Materials Science",
+   "subfield": "Electronic, Optical and Magnetic Materials",
+   "source": "S111155417"
+  },
+  "10.4322/polimeros.2013.061": {
+   "cited_by": 7,
+   "field": "Engineering",
+   "subfield": "Electrical and Electronic Engineering",
+   "source": "S27902081"
+  },
+  "10.1002/pssb.201100070": {
+   "cited_by": 6,
+   "field": "Materials Science",
+   "subfield": "Materials Chemistry",
+   "source": "S71689831"
+  },
+  "10.1103/physrevb.83.134101": {
+   "cited_by": 4,
+   "field": "Engineering",
+   "subfield": "Mechanics of Materials",
+   "source": "S6791298"
+  },
+  "10.1088/0953-8984/24/16/165501": {
+   "cited_by": 1,
+   "field": "Materials Science",
+   "subfield": "Materials Chemistry",
+   "source": "S190924190"
+  },
+  "10.1557/opl.2011.220": {
+   "cited_by": 1,
+   "field": "Materials Science",
+   "subfield": "Materials Chemistry",
+   "source": "S2530005873"
+  },
+  "10.1002/jemt.22297": {
+   "cited_by": 0,
+   "field": "Engineering",
+   "subfield": "Biomedical Engineering",
+   "source": "S6191820"
+  },
+  "10.1103/physrevb.76.201401": {
+   "cited_by": 373,
+   "field": "Materials Science",
+   "subfield": "Materials Chemistry",
+   "source": "S6791298"
+  },
+  "10.1103/physrevb.76.233407": {
+   "cited_by": 222,
+   "field": "Materials Science",
+   "subfield": "Materials Chemistry",
+   "source": "S6791298"
+  },
+  "10.1063/1.2168458": {
+   "cited_by": 200,
+   "field": "Materials Science",
+   "subfield": "Materials Chemistry",
+   "source": "S77047749"
+  },
+  "10.1063/1.2830706": {
+   "cited_by": 167,
+   "field": "Materials Science",
+   "subfield": "Materials Chemistry",
+   "source": "S77047749"
+  },
+  "10.1063/1.2357119": {
+   "cited_by": 153,
+   "field": "Materials Science",
+   "subfield": "Materials Chemistry",
+   "source": "S77047749"
+  },
+  "10.1088/0957-4484/21/38/385101": {
+   "cited_by": 103,
+   "field": "Biochemistry, Genetics and Molecular Biology",
+   "subfield": "Molecular Biology",
+   "source": "S206811868"
+  },
+  "10.1209/0295-5075/85/36001": {
+   "cited_by": 92,
+   "field": "Materials Science",
+   "subfield": "Materials Chemistry",
+   "source": "S161185981"
+  },
+  "10.1103/physrevlett.100.256804": {
+   "cited_by": 78,
+   "field": "Materials Science",
+   "subfield": "Materials Chemistry",
+   "source": "S24807848"
+  },
+  "10.1140/epjb/e2008-00101-6": {
+   "cited_by": 65,
+   "field": "Materials Science",
+   "subfield": "Materials Chemistry",
+   "source": "S9051360"
+  },
+  "10.1007/s11249-009-9408-8": {
+   "cited_by": 60,
+   "field": "Engineering",
+   "subfield": "Mechanics of Materials",
+   "source": "S116094739"
+  },
+  "10.1021/nl103245q": {
+   "cited_by": 57,
+   "field": "Materials Science",
+   "subfield": "Materials Chemistry",
+   "source": "S143846845"
+  },
+  "10.1016/j.physa.2007.07.015": {
+   "cited_by": 54,
+   "field": "Materials Science",
+   "subfield": "Materials Chemistry",
+   "source": "S24688465"
+  },
+  "10.1016/j.apsusc.2008.10.087": {
+   "cited_by": 52,
+   "field": "Materials Science",
+   "subfield": "Surfaces, Coatings and Films",
+   "source": "S42323631"
+  },
+  "10.1103/physrevlett.102.025501": {
+   "cited_by": 50,
+   "field": "Materials Science",
+   "subfield": "Materials Chemistry",
+   "source": "S24807848"
+  },
+  "10.1063/1.2835606": {
+   "cited_by": 49,
+   "field": "Engineering",
+   "subfield": "Electrical and Electronic Engineering",
+   "source": "S77047749"
+  },
+  "10.1016/j.surfcoat.2007.12.042": {
+   "cited_by": 43,
+   "field": "Materials Science",
+   "subfield": "Surfaces, Coatings and Films",
+   "source": "S76010543"
+  },
+  "10.1063/1.3386384": {
+   "cited_by": 39,
+   "field": "Materials Science",
+   "subfield": "Materials Chemistry",
+   "source": "S77047749"
+  },
+  "10.1016/j.cplett.2005.12.097": {
+   "cited_by": 38,
+   "field": "Materials Science",
+   "subfield": "Materials Chemistry",
+   "source": "S44567922"
+  },
+  "10.1103/physrevb.75.035417": {
+   "cited_by": 34,
+   "field": "Materials Science",
+   "subfield": "Materials Chemistry",
+   "source": "S6791298"
+  },
+  "10.1002/pssb.201000239": {
+   "cited_by": 27,
+   "field": "Materials Science",
+   "subfield": "Materials Chemistry",
+   "source": "S71689831"
+  },
+  "10.1016/j.ssc.2008.11.011": {
+   "cited_by": 26,
+   "field": "Materials Science",
+   "subfield": "Materials Chemistry",
+   "source": "S82088436"
+  },
+  "10.1063/1.3473815": {
+   "cited_by": 24,
+   "field": "Materials Science",
+   "subfield": "Materials Chemistry",
+   "source": "S105243760"
+  },
+  "10.1016/j.msec.2008.10.006": {
+   "cited_by": 24,
+   "field": "Engineering",
+   "subfield": "Electrical and Electronic Engineering",
+   "source": "S43139658"
+  },
+  "10.1103/physrevb.75.041402": {
+   "cited_by": 24,
+   "field": "Engineering",
+   "subfield": "Electrical and Electronic Engineering",
+   "source": "S6791298"
+  },
+  "10.1088/0957-4484/21/6/065705": {
+   "cited_by": 23,
+   "field": "Physics and Astronomy",
+   "subfield": "Atomic and Molecular Physics, and Optics",
+   "source": "S206811868"
+  },
+  "10.1016/j.carbon.2010.05.028": {
+   "cited_by": 21,
+   "field": "Materials Science",
+   "subfield": "Materials Chemistry",
+   "source": "S188605413"
+  },
+  "10.1103/physrevb.80.115435": {
+   "cited_by": 19,
+   "field": "Materials Science",
+   "subfield": "Materials Chemistry",
+   "source": "S6791298"
+  },
+  "10.1007/s10853-009-3388-9": {
+   "cited_by": 18,
+   "field": "Materials Science",
+   "subfield": "Surfaces, Coatings and Films",
+   "source": "S26125866"
+  },
+  "10.1016/j.cplett.2010.02.033": {
+   "cited_by": 18,
+   "field": "Materials Science",
+   "subfield": "Materials Chemistry",
+   "source": "S44567922"
+  },
+  "10.1002/pssb.200879591": {
+   "cited_by": 18,
+   "field": "Materials Science",
+   "subfield": "Materials Chemistry",
+   "source": "S71689831"
+  },
+  "10.1021/la902240d": {
+   "cited_by": 17,
+   "field": "Engineering",
+   "subfield": "Electrical and Electronic Engineering",
+   "source": "S75741262"
+  },
+  "10.1103/physrevlett.96.116802": {
+   "cited_by": 19,
+   "field": "Physics and Astronomy",
+   "subfield": "Atomic and Molecular Physics, and Optics",
+   "source": "S24807848"
+  },
+  "10.1016/j.surfcoat.2005.06.005": {
+   "cited_by": 18,
+   "field": "Materials Science",
+   "subfield": "Surfaces, Coatings and Films",
+   "source": "S76010543"
+  },
+  "10.1063/1.3007983": {
+   "cited_by": 10,
+   "field": "Engineering",
+   "subfield": "Electrical and Electronic Engineering",
+   "source": "S105243760"
+  },
+  "10.1088/0953-8984/22/35/355302": {
+   "cited_by": 6,
+   "field": "Materials Science",
+   "subfield": "Materials Chemistry",
+   "source": "S190924190"
+  },
+  "10.1590/s0100-40422009000900004": {
+   "cited_by": 6,
+   "field": "Materials Science",
+   "subfield": "Materials Chemistry",
+   "source": "S5191015"
+  },
+  "10.1063/1.3097385": {
+   "cited_by": 3,
+   "field": "Physics and Astronomy",
+   "subfield": "Atomic and Molecular Physics, and Optics",
+   "source": "S105243760"
+  },
+  "10.1016/j.mejo.2005.04.028": {
+   "cited_by": 2,
+   "field": "Physics and Astronomy",
+   "subfield": "Condensed Matter Physics",
+   "source": "S98831239"
+  },
+  "10.1590/s0103-97332006000300017": {
+   "cited_by": 1,
+   "field": "Physics and Astronomy",
+   "subfield": "Condensed Matter Physics",
+   "source": "S139987866"
+  },
+  "10.1590/s0103-97332006000300018": {
+   "cited_by": 0,
+   "field": "Physics and Astronomy",
+   "subfield": "Condensed Matter Physics",
+   "source": "S139987866"
+  },
+  "10.1088/0953-8984/17/3/001": {
+   "cited_by": 49,
+   "field": "Physics and Astronomy",
+   "subfield": "Condensed Matter Physics",
+   "source": "S190924190"
+  },
+  "10.1103/physrevb.72.085447": {
+   "cited_by": 13,
+   "field": "Chemistry",
+   "subfield": "Organic Chemistry",
+   "source": "S6791298"
+  },
+  "10.1016/j.mejo.2005.04.027": {
+   "cited_by": 1,
+   "field": "Engineering",
+   "subfield": "Electrical and Electronic Engineering",
+   "source": "S98831239"
+  }
+ },
+ "fontes": {
+  "S196734849": {
+   "name": "Scientific Reports",
+   "publisher": "Nature Portfolio",
+   "mean_2yr": 6.7,
+   "h_index": 492
+  },
+  "S187991544": {
+   "name": "Journal of Applied Physics",
+   "publisher": "American Institute of Physics",
+   "mean_2yr": 3,
+   "h_index": 577
+  },
+  "S42323631": {
+   "name": "Applied Surface Science",
+   "publisher": "Elsevier BV",
+   "mean_2yr": 6.8,
+   "h_index": 291
+  },
+  "S44567922": {
+   "name": "Chemical Physics Letters",
+   "publisher": "Elsevier BV",
+   "mean_2yr": 2.7,
+   "h_index": 363
+  },
+  "S75741262": {
+   "name": "Langmuir",
+   "publisher": "American Chemical Society",
+   "mean_2yr": 4.7,
+   "h_index": 464
+  },
+  "S95739953": {
+   "name": "The Journal of Physical Chemistry C",
+   "publisher": "American Chemical Society",
+   "mean_2yr": 3.6,
+   "h_index": 395
+  },
+  "S181332294": {
+   "name": "Physical Chemistry Chemical Physics",
+   "publisher": "Royal Society of Chemistry",
+   "mean_2yr": 3.2,
+   "h_index": 349
+  },
+  "S4210237713": {
+   "name": "Physical review. B./Physical review. B",
+   "publisher": "American Physical Society",
+   "mean_2yr": 4.4,
+   "h_index": 242
+  },
+  "S83853393": {
+   "name": "International Journal of Biological Macromolecules",
+   "publisher": "Elsevier BV",
+   "mean_2yr": 9.6,
+   "h_index": 291
+  },
+  "S203479135": {
+   "name": "Journal of Molecular Structure",
+   "publisher": "Elsevier BV",
+   "mean_2yr": 5.4,
+   "h_index": 182
+  },
+  "S154732359": {
+   "name": "Materials Science and Engineering A",
+   "publisher": "Elsevier BV",
+   "mean_2yr": 8.3,
+   "h_index": 343
+  },
+  "S4210239500": {
+   "name": "ACS Omega",
+   "publisher": "American Chemical Society",
+   "mean_2yr": 6.1,
+   "h_index": 191
+  },
+  "S145476921": {
+   "name": "ACS Nano",
+   "publisher": "American Chemical Society",
+   "mean_2yr": 17.9,
+   "h_index": 590
+  },
+  "S2500738039": {
+   "name": "Journal of Materials Chemistry C",
+   "publisher": "Royal Society of Chemistry",
+   "mean_2yr": 5,
+   "h_index": 241
+  },
+  "S2765010971": {
+   "name": "Journal of Materials Research and Technology",
+   "publisher": "Elsevier BV",
+   "mean_2yr": 8.2,
+   "h_index": 173
+  },
+  "S4210208383": {
+   "name": "Metals",
+   "publisher": "Multidisciplinary Digital Publishing Institute",
+   "mean_2yr": 3.9,
+   "h_index": 129
+  },
+  "S30283931": {
+   "name": "Pharmaceutics",
+   "publisher": "Multidisciplinary Digital Publishing Institute",
+   "mean_2yr": 9.1,
+   "h_index": 213
+  },
+  "S194044894": {
+   "name": "International Journal of Theoretical Physics",
+   "publisher": "Springer Science+Business Media",
+   "mean_2yr": 2.7,
+   "h_index": 105
+  },
+  "S23074404": {
+   "name": "Physica E Low-dimensional Systems and Nanostructures",
+   "publisher": "Elsevier BV",
+   "mean_2yr": 2.7,
+   "h_index": 131
+  },
+  "S156255550": {
+   "name": "Advanced Engineering Materials",
+   "publisher": "Wiley",
+   "mean_2yr": 3.7,
+   "h_index": 175
+  },
+  "S114406758": {
+   "name": "Surface and Interface Analysis",
+   "publisher": "Wiley",
+   "mean_2yr": 2.6,
+   "h_index": 153
+  },
+  "S15647332": {
+   "name": "Liquid Crystals",
+   "publisher": "Taylor & Francis",
+   "mean_2yr": 1.8,
+   "h_index": 114
+  },
+  "S113170167": {
+   "name": "Journal of Molecular Modeling",
+   "publisher": "Springer Science+Business Media",
+   "mean_2yr": 3.3,
+   "h_index": 103
+  },
+  "S23544583": {
+   "name": "Journal of the Brazilian Chemical Society",
+   "publisher": "Brazilian Chemical Society",
+   "mean_2yr": 1.6,
+   "h_index": 105
+  },
+  "S2786256796": {
+   "name": "Physical Review Materials",
+   "publisher": "American Physical Society",
+   "mean_2yr": 3.9,
+   "h_index": 109
+  },
+  "S7822423": {
+   "name": "Nature Nanotechnology",
+   "publisher": "Nature Portfolio",
+   "mean_2yr": 29.2,
+   "h_index": 529
+  },
+  "S1234972": {
+   "name": "AAPS PharmSciTech",
+   "publisher": "Springer Science+Business Media",
+   "mean_2yr": 6.4,
+   "h_index": 153
+  },
+  "S4210232622": {
+   "name": "Small Methods",
+   "publisher": "Wiley",
+   "mean_2yr": 8.3,
+   "h_index": 154
+  },
+  "S4210198591": {
+   "name": "physica status solidi (RRL) - Rapid Research Letters",
+   "publisher": "Wiley",
+   "mean_2yr": 1.9,
+   "h_index": 96
+  },
+  "S110088896": {
+   "name": "Biomedical Materials",
+   "publisher": "IOP Publishing",
+   "mean_2yr": 4.1,
+   "h_index": 115
+  },
+  "S124230369": {
+   "name": "Particulate Science And Technology",
+   "publisher": "Taylor & Francis",
+   "mean_2yr": 2.4,
+   "h_index": 66
+  },
+  "S4210229423": {
+   "name": "2D Materials",
+   "publisher": "IOP Publishing",
+   "mean_2yr": 4.4,
+   "h_index": 133
+  },
+  "S197593595": {
+   "name": "International Journal of Peptide Research and Therapeutics",
+   "publisher": "Springer Science+Business Media",
+   "mean_2yr": 3.1,
+   "h_index": 63
+  },
+  "S4210229136": {
+   "name": "Applied Physics Reviews",
+   "publisher": "American Institute of Physics",
+   "mean_2yr": 12.4,
+   "h_index": 159
+  },
+  "S2764997914": {
+   "name": "Metallography Microstructure and Analysis",
+   "publisher": "Springer Science+Business Media",
+   "mean_2yr": 1.7,
+   "h_index": 43
+  },
+  "S2898583927": {
+   "name": "Computational Condensed Matter",
+   "publisher": "Elsevier BV",
+   "mean_2yr": 4.3,
+   "h_index": 45
+  },
+  "S2738867817": {
+   "name": "Tecnologia em Metalurgia Materiais e Mineração",
+   "publisher": "Brazilian Association of Metallurgy, Materials and Mining",
+   "mean_2yr": 0.6,
+   "h_index": 16
+  },
+  "S4210216849": {
+   "name": "Cadernos de Astronomia",
+   "publisher": "Federal University of Espírito Santo",
+   "mean_2yr": 0.2,
+   "h_index": 6
+  },
+  "S5407052143": {
+   "name": "ACS Nano Medicine",
+   "publisher": "American Chemical Society",
+   "mean_2yr": 0,
+   "h_index": 8
+  },
+  "S4387282198": {
+   "name": "Frontiers in Imaging",
+   "publisher": "Frontiers Media",
+   "mean_2yr": 1.8,
+   "h_index": 8
+  },
+  "S77047749": {
+   "name": "The Journal of Chemical Physics",
+   "publisher": "American Institute of Physics",
+   "mean_2yr": 4.2,
+   "h_index": 751
+  },
+  "S105243760": {
+   "name": "Applied Physics Letters",
+   "publisher": "American Institute of Physics",
+   "mean_2yr": 4.2,
+   "h_index": 597
+  },
+  "S10623703": {
+   "name": "International Journal of Molecular Sciences",
+   "publisher": "Multidisciplinary Digital Publishing Institute",
+   "mean_2yr": 7.1,
+   "h_index": 480
+  },
+  "S2481244646": {
+   "name": "RSC Advances",
+   "publisher": "Royal Society of Chemistry",
+   "mean_2yr": 7.1,
+   "h_index": 308
+  },
+  "S18714766": {
+   "name": "Materials",
+   "publisher": "Multidisciplinary Digital Publishing Institute",
+   "mean_2yr": 4.6,
+   "h_index": 279
+  },
+  "S106928643": {
+   "name": "Ceramics International",
+   "publisher": "Elsevier BV",
+   "mean_2yr": 6.2,
+   "h_index": 214
+  },
+  "S185621672": {
+   "name": "The Journal of Physical Chemistry B",
+   "publisher": "American Chemical Society",
+   "mean_2yr": 3.4,
+   "h_index": 481
+  },
+  "S26125866": {
+   "name": "Journal of Materials Science",
+   "publisher": "Springer Science+Business Media",
+   "mean_2yr": 4.9,
+   "h_index": 334
+  },
+  "S82088436": {
+   "name": "Solid State Communications",
+   "publisher": "Elsevier BV",
+   "mean_2yr": 3.1,
+   "h_index": 242
+  },
+  "S190924190": {
+   "name": "Journal of Physics Condensed Matter",
+   "publisher": "IOP Publishing",
+   "mean_2yr": 3.1,
+   "h_index": 314
+  },
+  "S94619837": {
+   "name": "Small",
+   "publisher": "Wiley",
+   "mean_2yr": 11.1,
+   "h_index": 365
+  },
+  "S24688465": {
+   "name": "Physica A Statistical Mechanics and its Applications",
+   "publisher": "Elsevier BV",
+   "mean_2yr": 4.2,
+   "h_index": 254
+  },
+  "S23181512": {
+   "name": "Nanoscale",
+   "publisher": "Royal Society of Chemistry",
+   "mean_2yr": 5.4,
+   "h_index": 344
+  },
+  "S123288148": {
+   "name": "Polymers",
+   "publisher": "Multidisciplinary Digital Publishing Institute",
+   "mean_2yr": 7.4,
+   "h_index": 267
+  },
+  "S69753523": {
+   "name": "Separation and Purification Technology",
+   "publisher": "Elsevier BV",
+   "mean_2yr": 9.7,
+   "h_index": 256
+  },
+  "S76010543": {
+   "name": "Surface and Coatings Technology",
+   "publisher": "Elsevier BV",
+   "mean_2yr": 7.3,
+   "h_index": 244
+  },
+  "S36793815": {
+   "name": "New Journal of Chemistry",
+   "publisher": "Royal Society of Chemistry",
+   "mean_2yr": 2.6,
+   "h_index": 170
+  },
+  "S188605413": {
+   "name": "Carbon",
+   "publisher": "Elsevier BV",
+   "mean_2yr": 11.6,
+   "h_index": 408
+  },
+  "S5707928": {
+   "name": "Materials Chemistry and Physics",
+   "publisher": "Elsevier BV",
+   "mean_2yr": 5.8,
+   "h_index": 210
+  },
+  "S206811868": {
+   "name": "Nanotechnology",
+   "publisher": "IOP Publishing",
+   "mean_2yr": 3.1,
+   "h_index": 267
+  },
+  "S190037396": {
+   "name": "Chemical Physics",
+   "publisher": "Elsevier BV",
+   "mean_2yr": 2.6,
+   "h_index": 190
+  },
+  "S2765035490": {
+   "name": "Materials Today Communications",
+   "publisher": "Elsevier BV",
+   "mean_2yr": 5.3,
+   "h_index": 105
+  },
+  "S124577123": {
+   "name": "Diamond and Related Materials",
+   "publisher": "Elsevier BV",
+   "mean_2yr": 5.7,
+   "h_index": 155
+  },
+  "S26018076": {
+   "name": "Computational Materials Science",
+   "publisher": "Elsevier BV",
+   "mean_2yr": 4.1,
+   "h_index": 184
+  },
+  "S52195378": {
+   "name": "Microporous and Mesoporous Materials",
+   "publisher": "Elsevier BV",
+   "mean_2yr": 4.8,
+   "h_index": 228
+  },
+  "S119477091": {
+   "name": "European Journal of Pharmaceutical Sciences",
+   "publisher": "Elsevier BV",
+   "mean_2yr": 5.9,
+   "h_index": 204
+  },
+  "S5191015": {
+   "name": "Química Nova",
+   "publisher": "Brazilian Chemical Society",
+   "mean_2yr": 1.8,
+   "h_index": 189
+  },
+  "S100249163": {
+   "name": "Journal of the Mechanical Behavior of Biomedical Materials",
+   "publisher": "Elsevier BV",
+   "mean_2yr": 5,
+   "h_index": 165
+  },
+  "S39580544": {
+   "name": "Toxicology in Vitro",
+   "publisher": "Elsevier BV",
+   "mean_2yr": 3.2,
+   "h_index": 163
+  },
+  "S2765003236": {
+   "name": "Advanced Electronic Materials",
+   "publisher": "Wiley",
+   "mean_2yr": 5.7,
+   "h_index": 134
+  },
+  "S204369084": {
+   "name": "Materials Research",
+   "publisher": "Associação Brasileira de Metalurgia e Materiais (ABM); Associação Brasileira de Cerâmica (ABC); Associação Brasileira de Polímer",
+   "mean_2yr": 1.8,
+   "h_index": 105
+  },
+  "S4210185936": {
+   "name": "Science China Physics Mechanics and Astronomy",
+   "publisher": "Springer Science+Business Media",
+   "mean_2yr": 6.4,
+   "h_index": 97
+  },
+  "S80729884": {
+   "name": "Nanomedicine Nanotechnology Biology and Medicine",
+   "publisher": "Elsevier BV",
+   "mean_2yr": 4.7,
+   "h_index": 184
+  },
+  "S4210216406": {
+   "name": "Nanomedicine",
+   "publisher": "Future Medicine",
+   "mean_2yr": 4.7,
+   "h_index": 172
+  },
+  "S2504426957": {
+   "name": "Beilstein Journal of Nanotechnology",
+   "publisher": "Beilstein Institute for the Advancement of Chemical Sciences",
+   "mean_2yr": 4.2,
+   "h_index": 103
+  },
+  "S2764445381": {
+   "name": "Biomedical Physics & Engineering Express",
+   "publisher": "IOP Publishing",
+   "mean_2yr": 2.5,
+   "h_index": 47
+  },
+  "S2764352022": {
+   "name": "Drug Delivery and Translational Research",
+   "publisher": "Springer Science+Business Media",
+   "mean_2yr": 7.9,
+   "h_index": 102
+  },
+  "S4210226491": {
+   "name": "Revista Virtual de Química",
+   "publisher": "Brazilian Chemical Society",
+   "mean_2yr": 1.1,
+   "h_index": 56
+  },
+  "S4210185653": {
+   "name": "npj 2D Materials and Applications",
+   "publisher": "Nature Portfolio",
+   "mean_2yr": 10.4,
+   "h_index": 89
+  },
+  "S4210196564": {
+   "name": "Recent Progress in Materials",
+   "publisher": "LIDSEN Publishing Inc. (United States)",
+   "mean_2yr": 3.3,
+   "h_index": 22
+  },
+  "S111155417": {
+   "name": "Journal of the American Chemical Society",
+   "publisher": "American Chemical Society",
+   "mean_2yr": 17.9,
+   "h_index": 950
+  },
+  "S125754415": {
+   "name": "Proceedings of the National Academy of Sciences",
+   "publisher": "National Academy of Sciences",
+   "mean_2yr": 10.7,
+   "h_index": 1281
+  },
+  "S24807848": {
+   "name": "Physical Review Letters",
+   "publisher": "American Physical Society",
+   "mean_2yr": 11.9,
+   "h_index": 1086
+  },
+  "S191963794": {
+   "name": "Analytical Chemistry",
+   "publisher": "American Chemical Society",
+   "mean_2yr": 7.5,
+   "h_index": 513
+  },
+  "S64187185": {
+   "name": "Nature Communications",
+   "publisher": "Nature Portfolio",
+   "mean_2yr": 20.8,
+   "h_index": 790
+  },
+  "S2530005873": {
+   "name": "MRS Proceedings",
+   "publisher": "Cambridge University Press",
+   "mean_2yr": 0,
+   "h_index": 91
+  },
+  "S6791298": {
+   "name": "Physical Review B",
+   "publisher": "American Physical Society",
+   "mean_2yr": 0,
+   "h_index": 483
+  },
+  "S198339081": {
+   "name": "Electrochimica Acta",
+   "publisher": "Elsevier BV",
+   "mean_2yr": 5.7,
+   "h_index": 353
+  },
+  "S99352657": {
+   "name": "Advanced Materials",
+   "publisher": "Wiley",
+   "mean_2yr": 26.8,
+   "h_index": 777
+  },
+  "S137865625": {
+   "name": "Surface Science",
+   "publisher": "Elsevier BV",
+   "mean_2yr": 2.3,
+   "h_index": 292
+  },
+  "S71689831": {
+   "name": "physica status solidi (b)",
+   "publisher": "Wiley",
+   "mean_2yr": 1.7,
+   "h_index": 188
+  },
+  "S189140625": {
+   "name": "Journal of Molecular Liquids",
+   "publisher": "Elsevier BV",
+   "mean_2yr": 5.9,
+   "h_index": 225
+  },
+  "S143846845": {
+   "name": "Nano Letters",
+   "publisher": "American Chemical Society",
+   "mean_2yr": 9.5,
+   "h_index": 636
+  },
+  "S161185981": {
+   "name": "Europhysics Letters (EPL)",
+   "publisher": "Institute of Physics",
+   "mean_2yr": 2.4,
+   "h_index": 252
+  },
+  "S171076697": {
+   "name": "Synthetic Metals",
+   "publisher": "Elsevier BV",
+   "mean_2yr": 4.9,
+   "h_index": 206
+  },
+  "S96167972": {
+   "name": "Corrosion Science",
+   "publisher": "Elsevier BV",
+   "mean_2yr": 10.7,
+   "h_index": 313
+  },
+  "S4210191493": {
+   "name": "ACS Applied Nano Materials",
+   "publisher": "American Chemical Society",
+   "mean_2yr": 6.2,
+   "h_index": 131
+  },
+  "S9051360": {
+   "name": "The European Physical Journal B",
+   "publisher": "Springer Science+Business Media",
+   "mean_2yr": 2.2,
+   "h_index": 210
+  },
+  "S136710263": {
+   "name": "Environmental Toxicology and Chemistry",
+   "publisher": "Oxford University Press",
+   "mean_2yr": 4.1,
+   "h_index": 261
+  },
+  "S43139658": {
+   "name": "Materials Science and Engineering C",
+   "publisher": "Elsevier BV",
+   "mean_2yr": 0,
+   "h_index": 242
+  },
+  "S7773033": {
+   "name": "Macromolecular Symposia",
+   "publisher": "Wiley",
+   "mean_2yr": 1.4,
+   "h_index": 107
+  },
+  "S98831239": {
+   "name": "Microelectronics Journal",
+   "publisher": "Elsevier BV",
+   "mean_2yr": 2.8,
+   "h_index": 95
+  },
+  "S173461644": {
+   "name": "Nano Research",
+   "publisher": "Springer Science+Business Media",
+   "mean_2yr": 8.9,
+   "h_index": 206
+  },
+  "S12574399": {
+   "name": "The Journal of Supercritical Fluids",
+   "publisher": "Elsevier BV",
+   "mean_2yr": 4.1,
+   "h_index": 170
+  },
+  "S6191820": {
+   "name": "Microscopy Research and Technique",
+   "publisher": "Wiley",
+   "mean_2yr": 2.6,
+   "h_index": 171
+  },
+  "S41231013": {
+   "name": "Journal of Nanobiotechnology",
+   "publisher": "BioMed Central",
+   "mean_2yr": 16.6,
+   "h_index": 185
+  },
+  "S139987866": {
+   "name": "Brazilian Journal of Physics",
+   "publisher": "Springer Science+Business Media",
+   "mean_2yr": 2,
+   "h_index": 67
+  },
+  "S185986200": {
+   "name": "Journal of Chemical Sciences",
+   "publisher": "Springer Science+Business Media",
+   "mean_2yr": 2,
+   "h_index": 77
+  },
+  "S4210235835": {
+   "name": "Journal of Vacuum Science & Technology B Nanotechnology and Microelectronics Materials Processing Measurement and Phenomena",
+   "publisher": null,
+   "mean_2yr": 1.9,
+   "h_index": 68
+  },
+  "S116094739": {
+   "name": "Tribology Letters",
+   "publisher": "Springer Science+Business Media",
+   "mean_2yr": 4.1,
+   "h_index": 132
+  },
+  "S159955403": {
+   "name": "Bioanalysis",
+   "publisher": "Future Science Ltd",
+   "mean_2yr": 2.1,
+   "h_index": 92
+  },
+  "S4210189125": {
+   "name": "Biointerface Research in Applied Chemistry",
+   "publisher": "AMG Transcend Association",
+   "mean_2yr": 1.7,
+   "h_index": 61
+  },
+  "S27902081": {
+   "name": "Polímeros",
+   "publisher": "Associação Brasileira de Polímeros",
+   "mean_2yr": 2.2,
+   "h_index": 78
+  },
+  "S4387283133": {
+   "name": "Scientia Naturalis",
+   "publisher": "Universidade Federal do Acre",
+   "mean_2yr": 0.7,
+   "h_index": 17
+  }
+ }
+}

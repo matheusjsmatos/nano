@@ -1,4 +1,5 @@
 ---
+import AreaIcon from '../../components/AreaIcon.astro';
 import Base from '../../layouts/Base.astro';
 import areas from '../../data/areas.json';
 import people from '../../data/people.json';
@@ -22,7 +23,7 @@ const name = (id) => people.faculty.find(f => f.id === id)?.name ?? id;
       <div class="areas" style="margin-top:3rem">
         {areas.areas.map(a => (
           <a class="area" href={p(`research/${a.id}/`)} style={`--wl:var(--nm-${a.laser_nm})`}>
-            <span class="area__nm">{a.laser_nm} nm</span>
+            <span class="area__nm">{a.laser_nm} nm<AreaIcon id={a.id} /></span>
             <span><span class="area__name">{L(a, 'name')}</span><span class="area__q">{L(a, 'question')}</span></span>
             <span class="area__heads">{a.heads.map(name).join(' · ')}</span>
           </a>

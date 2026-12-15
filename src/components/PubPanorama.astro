@@ -1,0 +1,200 @@
+---
+// Panorama das publicações (antes da lista): números gerais, artigos por ano,
+// Qualis, áreas e editoras, artigos mais citados e periódicos de alto impacto.
+// Citações, áreas e citação média dos periódicos vêm do OpenAlex
+// (src/data/publications-metrics.json, gerado por importar-citacoes.mjs).
+import metrics from '../data/publications-metrics.json';
+import { useLang } from '../i18n.js';
+import { tituloHtml } from '../lib/titulo.js';
+
+const { lang = 'pt', pubs } = Astro.props;
+const { num } = useLang(lang);
+const en = lang === 'en';
+const ALTO = 10; // citação média em 2 anos do periódico (OpenAlex) a partir da qual chamamos de "alto impacto"
+
+const T = en ? {
+  h: 'Overview', arts: 'journal articles', cits: 'citations', h_i: 'h-index of these articles',
+  a1a2: 'in Qualis A1–A2', alto: 'in high-impact journals',
+  perYear: 'Articles per year', qualis: 'Qualis (CAPES)', noQ: 'no Qualis', fields: 'Research fields', pubs: 'Publishers',
+  others: 'Others', top: 'Most cited articles', cit: (n) => `${num(n)} citations`,
+  hi: 'High-impact journals', hiNote: `Journals whose articles receive, on average, ${ALTO} or more citations within two years (OpenAlex indicator, similar to — but not the same as — the JCR impact factor).`,
+  nArt: (n) => (n === 1 ? '1 article' : `${n} articles`), mean: 'mean citations (2 yr)',
+  src: (d, f, t) => `Citations, fields and journal indicators: OpenAlex (openalex.org), retrieved on ${d}; ${f} of ${t} DOIs found. Citation counts change over time and differ between databases (Web of Science, Scopus, Google Scholar). Fields follow OpenAlex's automatic classification of each article.`,
+} : {
+  h: 'Panorama', arts: 'artigos em periódicos', cits: 'citações', h_i: 'índice h destes artigos',
+  a1a2: 'em Qualis A1–A2', alto: 'em periódicos de alto impacto',
+  perYear: 'Artigos por ano', qualis: 'Qualis (CAPES)', noQ: 'sem Qualis', fields: 'Áreas de publicação', pubs: 'Editoras',
+  others: 'Outras', top: 'Artigos mais citados', cit: (n) => `${num(n)} citações`,
+  hi: 'Periódicos de alto impacto', hiNote: `Periódicos cujos artigos recebem, em média, ${ALTO} ou mais citações em dois anos (indicador do OpenAlex, parecido com o fator de impacto do JCR, mas não igual).`,
+  nArt: (n) => (n === 1 ? '1 artigo' : `${n} artigos`), mean: 'citações médias (2 anos)',
+  src: (d, f, t) => `Citações, áreas e indicadores dos periódicos: OpenAlex (openalex.org), consultado em ${d.split('-').reverse().join('/')}; ${f} de ${t} DOIs encontrados. O número de citações muda com o tempo e varia entre bases (Web of Science, Scopus, Google Scholar). As áreas seguem a classificação automática que o OpenAlex faz de cada artigo.`,
+};
+
+const SUB_PT = {
+  'Materials Chemistry': 'Química de materiais', 'Biomedical Engineering': 'Engenharia biomédica',
+  'Electrical and Electronic Engineering': 'Engenharia elétrica e eletrônica',
+  'Atomic and Molecular Physics, and Optics': 'Física atômica e molecular, e óptica',
+  'Pharmaceutical Science': 'Ciências farmacêuticas', 'Condensed Matter Physics': 'Física da matéria condensada',
+  'Electronic, Optical and Magnetic Materials': 'Materiais eletrônicos, ópticos e magnéticos',
+  'Mechanical Engineering': 'Engenharia mecânica', 'Biomaterials': 'Biomateriais',
+  'Surfaces, Coatings and Films': 'Superfícies, revestimentos e filmes',
+  'Physical and Theoretical Chemistry': 'Físico-química e química teórica', 'Biophysics': 'Biofísica',
+  'Polymers and Plastics': 'Polímeros e plásticos', 'Mechanics of Materials': 'Mecânica dos materiais',
+  'Metals and Alloys': 'Metais e ligas', 'Spectroscopy': 'Espectroscopia',
+};
+const EDITORA = {
+  'Elsevier BV': 'Elsevier', 'Springer Science+Business Media': 'Springer', 'Multidisciplinary Digital Publishing Institute': 'MDPI',
+  'Beilstein Institute for the Advancement of Chemical Sciences': 'Beilstein', 'Brazilian Chemical Society': 'Sociedade Brasileira de Química',
+  'American Institute of Physics': 'AIP Publishing', 'Royal Society of Chemistry': 'Royal Society of Chemistry',
+};
+
+const A = metrics.artigos, F = metrics.fontes;
+const m = (x) => (x.doi ? A[x.doi.toLowerCase()] : null);
+const fonte = (x) => { const k = m(x)?.source; return k ? F[k] : null; };
+
+// números gerais
+const cits = pubs.map((x) => m(x)?.cited_by ?? 0);
+const totalCit = cits.reduce((s, c) => s + c, 0);
+const ord = [...cits].sort((a, b) => b - a);
+const hIndex = ord.filter((c, i) => c >= i + 1).length;
+const nA1A2 = pubs.filter((x) => x.qualis === 'A1' || x.qualis === 'A2').length;
+const altos = pubs.filter((x) => (fonte(x)?.mean_2yr ?? 0) >= ALTO);
+
+// por ano (todos os anos do intervalo, inclusive os sem artigo)
+const anos = pubs.map((x) => x.year).filter(Boolean);
+const ano0 = Math.min(...anos), ano1 = Math.max(...anos);
+const porAno = Array.from({ length: ano1 - ano0 + 1 }, (_, i) => {
+  const a = ano0 + i; return { a, n: pubs.filter((x) => x.year === a).length };
+});
+const maxAno = Math.max(...porAno.map((x) => x.n));
+
+// contagem genérica com "Outras"
+const contar = (chave, top) => {
+  const c = new Map();
+  for (const x of pubs) { const k = chave(x); if (k) c.set(k, (c.get(k) ?? 0) + 1); }
+  const lista = [...c].sort((a, b) => b[1] - a[1]);
+  const resto = lista.slice(top).reduce((s, [, n]) => s + n, 0);
+  return [...lista.slice(0, top), ...(resto ? [[T.others, resto]] : [])];
+};
+const ESTR = ['A1', 'A2', 'A3', 'A4', 'B1', 'B2', 'B3', 'B4', 'B5', 'C'];
+const qualis = [...ESTR.map((e) => [e, pubs.filter((x) => x.qualis === e).length]).filter(([, n]) => n),
+  [T.noQ, pubs.filter((x) => !x.qualis).length]];
+const areas = contar((x) => { const s = m(x)?.subfield; return s && (en ? s : SUB_PT[s] ?? s); }, 7);
+const editoras = contar((x) => { const p = fonte(x)?.publisher; return p && (EDITORA[p] ?? p); }, 8);
+
+// mais citados
+const top = pubs.filter((x) => m(x)?.cited_by).sort((a, b) => m(b).cited_by - m(a).cited_by).slice(0, 10);
+
+// periódicos de alto impacto
+const porFonte = new Map();
+for (const x of altos) {
+  const f = fonte(x); const k = m(x).source;
+  porFonte.set(k, { ...f, n: (porFonte.get(k)?.n ?? 0) + 1 });
+}
+const listaAltos = [...porFonte.values()].sort((a, b) => b.mean_2yr - a.mean_2yr);
+
+const pct = (n, t) => Math.round((100 * n) / t);
+const barras = (lista) => { const mx = Math.max(...lista.map(([, n]) => n)); return lista.map(([k, n]) => ({ k, n, w: (100 * n) / mx })); };
+---
+<div class="pano">
+  <h2 class="pano__h">{T.h}</h2>
+
+  <dl class="pano__kpis">
+    <div><dt>{T.arts}</dt><dd>{num(pubs.length)}</dd></div>
+    <div><dt>{T.cits}</dt><dd>{num(totalCit)}</dd></div>
+    <div><dt>{T.h_i}</dt><dd>{hIndex}</dd></div>
+    <div><dt>{T.a1a2}</dt><dd>{pct(nA1A2, pubs.length)}%<span class="pano__sub"> · {num(nA1A2)}</span></dd></div>
+    <div><dt>{T.alto}</dt><dd>{num(altos.length)}</dd></div>
+  </dl>
+
+  <h3 class="pano__t">{T.perYear}</h3>
+  <ol class="anos" style={`--n:${porAno.length}`}>
+    {porAno.map(({ a, n }) => (
+      <li data-tip={`${a}: ${T.nArt(n)}`} tabindex="0">
+        <span class="anos__bar" style={`height:${(100 * n) / maxAno}%`}></span>
+        <span class="sr">{a}: {T.nArt(n)}</span>
+        <span class="anos__a" aria-hidden="true">{a % 5 === 0 || a === ano1 ? a : ''}</span>
+      </li>))}
+  </ol>
+
+  <div class="pano__g3">
+    {[[T.qualis, barras(qualis)], [T.fields, barras(areas)], [T.pubs, barras(editoras)]].map(([titulo, lista]) => (
+      <div>
+        <h3 class="pano__t">{titulo}</h3>
+        <ul class="hb">
+          {lista.map(({ k, n, w }) => (
+            <li><span class="hb__k">{k}</span><span class="hb__track"><span class="hb__bar" style={`width:${w}%`}></span></span><span class="hb__n">{n}</span></li>))}
+        </ul>
+      </div>))}
+  </div>
+
+  <div class="pano__g2">
+    <div>
+      <h3 class="pano__t">{T.top}</h3>
+      <ol class="top">
+        {top.map((x) => (
+          <li>
+            <a href={x.url} rel="noopener" set:html={tituloHtml(x.title)} />
+            <span class="top__m">{fonte(x)?.name ?? x.venue} · {x.year} · <strong>{T.cit(m(x).cited_by)}</strong></span>
+          </li>))}
+      </ol>
+    </div>
+    <div>
+      <h3 class="pano__t">{T.hi}</h3>
+      <p class="small muted">{T.hiNote}</p>
+      <table class="tbl hi">
+        <thead><tr><th scope="col">{en ? 'Journal' : 'Periódico'}</th><th scope="col">{T.mean}</th><th scope="col">{en ? 'Articles' : 'Artigos'}</th></tr></thead>
+        <tbody>{listaAltos.map((f) => <tr><td>{f.name}</td><td class="mono">{num(f.mean_2yr)}</td><td class="mono">{f.n}</td></tr>)}</tbody>
+      </table>
+    </div>
+  </div>
+
+  <p class="small muted pano__src">{T.src(metrics._gerado_em, metrics._encontrados, metrics._total_dois)}</p>
+</div>
+
+<style>
+  .pano { margin-top: 2.5rem; }
+  .pano__h { margin-bottom: 1.2rem; }
+  .pano__t { font-family: var(--sans); font-size: var(--t-s); font-weight: 600; margin: 2.2rem 0 .9rem; }
+  .pano__kpis { display: grid; grid-template-columns: repeat(auto-fit, minmax(9.5rem, 1fr)); gap: 1px; background: var(--line);
+    border: 1px solid var(--line); margin: 0; }
+  .pano__kpis > div { background: var(--paper); padding: 1rem 1.1rem; display: flex; flex-direction: column-reverse; gap: .3rem; }
+  .pano__kpis dt { font-family: var(--sans); font-size: var(--t-xs); color: var(--slate); }
+  .pano__kpis dd { margin: 0; font-family: var(--mono); font-size: var(--t-2xl, 2rem); line-height: 1; color: var(--graphite); }
+  .pano__sub { font-size: var(--t-xs); color: var(--slate); }
+
+  /* artigos por ano: colunas finas, uma cor só (magnitude) */
+  .anos { list-style: none; margin: 0; padding: 0 0 1.4rem; display: grid; grid-template-columns: repeat(var(--n), minmax(0, 1fr));
+    gap: 2px; height: 160px; align-items: end; border-bottom: 1px solid var(--line-firm); position: relative; }
+  .anos li { position: relative; height: 100%; display: flex; align-items: flex-end; outline-offset: 2px; }
+  .anos__bar { display: block; width: 100%; background: var(--accent); border-radius: 2px 2px 0 0; min-height: 0; }
+  .anos li:hover .anos__bar, .anos li:focus-visible .anos__bar { background: color-mix(in srgb, var(--accent) 70%, var(--graphite)); }
+  .anos__a { position: absolute; top: calc(100% + .35rem); left: 50%; transform: translateX(-50%);
+    font-family: var(--mono); font-size: .7rem; color: var(--slate); white-space: nowrap; }
+  .anos li:hover::after, .anos li:focus-visible::after { content: attr(data-tip); position: absolute; bottom: calc(100% + 6px); left: 50%;
+    transform: translateX(-50%); white-space: nowrap; background: var(--graphite); color: var(--paper); font-family: var(--sans);
+    font-size: var(--t-xs); padding: .25rem .5rem; border-radius: 3px; z-index: 2; pointer-events: none; }
+
+  .pano__g3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(17rem, 1fr)); gap: 0 2.5rem; }
+  .pano__g2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(22rem, 1fr)); gap: 0 3rem; }
+  @media (max-width: 520px) { .pano__g2 { grid-template-columns: minmax(0, 1fr); } }
+
+  /* barras horizontais: rótulo · trilho · valor */
+  .hb { list-style: none; margin: 0; padding: 0; display: grid; gap: .45rem; }
+  .hb li { display: grid; grid-template-columns: minmax(0, 11rem) minmax(0, 1fr) 2.2rem; gap: .6rem; align-items: center;
+    font-family: var(--sans); font-size: var(--t-xs); }
+  .hb__k { overflow-wrap: anywhere; }
+  .hb__track { height: 10px; }
+  .hb__bar { display: block; height: 100%; background: var(--accent); border-radius: 0 2px 2px 0; }
+  .hb__n { font-family: var(--mono); text-align: right; color: var(--slate); }
+
+  .top { margin: 0; padding-left: 1.4rem; display: grid; gap: .8rem; }
+  .top li { font-size: var(--t-s); line-height: 1.35; }
+  .top a { text-decoration: none; }
+  .top a:hover { text-decoration: underline; }
+  .top__m { display: block; font-family: var(--sans); font-size: var(--t-xs); color: var(--slate); margin-top: .15rem; }
+  .top__m strong { color: var(--graphite); font-weight: 600; }
+  .hi { width: 100%; font-size: var(--t-xs); }
+  .hi td.mono, .hi th:not(:first-child) { text-align: right; }
+  .pano__src { margin-top: 2rem; max-width: 80ch; }
+</style>
