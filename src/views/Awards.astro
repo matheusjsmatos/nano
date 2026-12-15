@@ -1,0 +1,50 @@
+---
+import Base from '../layouts/Base.astro';
+import awards from '../data/awards.json';
+import { useLang } from '../i18n.js';
+
+const { lang = 'pt' } = Astro.props;
+const { L, t } = useLang(lang);
+const en = lang === 'en';
+const years = [...new Set(awards.awards.map(a => a.year))].sort((a,b) => b-a);
+const T = en ? {
+  title: 'Awards', lede: 'Recognition received by the group’s faculty and students.',
+  emptyH: 'No awards catalogued yet',
+  emptyP: ['The old website did not record awards. scriptLattes extracts the', 'section of each CV — the quickest way to populate this page without relying on memory. Fields per entry:'],
+} : {
+  title: 'Prêmios', lede: 'Reconhecimentos recebidos por docentes e estudantes do grupo.',
+  emptyH: 'Nenhum prêmio catalogado ainda',
+  emptyP: ['O site antigo não registrava prêmios. O scriptLattes extrai a seção', 'de cada currículo — é a forma mais rápida de popular esta página sem depender de memória. Campos por entrada:'],
+};
+const ptLang = (a) => en && !a.title_en ? 'pt' : undefined;
+---
+<Base title={T.title} lang={lang}>
+  <section class="stratum">
+    <div class="wrap">
+      <h1>{T.title}</h1>
+      <p class="lede">{T.lede}</p>
+    </div>
+  </section>
+  <section class="stratum stratum--sunk">
+    <div class="wrap">
+      {awards.awards.length === 0 ? (
+        <div class="empty">
+          <h3>{T.emptyH}</h3>
+          <p>{T.emptyP[0]}
+          <span class="mono"> Prêmios e títulos </span> {T.emptyP[1]}
+          <span class="mono"> year, title_pt, person, role, awarding_body, context</span>.</p>
+        </div>
+      ) : (<>
+        {en && awards.awards.some((a) => !a.title_en) && <p class="muted small">{t('pt.only')}</p>}
+        {years.map(y => (
+        <div style="margin-top:2rem">
+          <h2 class="mono">{y}</h2>
+          <table class="tbl">
+            {awards.awards.filter(a => a.year === y).map(a => (
+              <tr><td><strong lang={ptLang(a)}>{L(a, 'title')}</strong><br /><span class="muted small">{a.awarding_body}</span></td><td>{a.person}</td></tr>))}
+          </table>
+        </div>))}
+      </>)}
+    </div>
+  </section>
+</Base>

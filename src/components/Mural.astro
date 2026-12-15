@@ -1,0 +1,99 @@
+---
+// Mural do grupo: todos os membros ativos, com foto quando existe.
+// Fotos de estudantes: public/media/students/<nome-sem-acento-com-hifens>.jpg (ou .jpeg/.png/.webp),
+// detectadas automaticamente no build. Sem foto, aparecem as iniciais na cor da área do orientador.
+import fs from 'node:fs';
+import path from 'node:path';
+import people from '../data/people.json';
+import areas from '../data/areas.json';
+import active from '../data/students-active.json';
+import { useLang } from '../i18n.js';
+
+const { lang = 'pt' } = Astro.props;
+const { href: p, asset } = useLang(lang);
+const en = lang === 'en';
+const T = en
+  ? { all: 'Everyone', faculty: 'Faculty', postdocs: 'Postdocs', phd: 'PhD', msc: "Master's", ic: 'Undergraduate',
+      lvl: { faculty: 'Faculty', collab: 'Collaborating professor', postdocs: 'Postdoc', phd: 'PhD student', msc: "Master's student", ic: 'Undergraduate researcher' },
+      count: (n, f) => `${n} people · ${f} with photo` }
+  : { all: 'Todos', faculty: 'Docentes', postdocs: 'Pós-docs', phd: 'Doutorado', msc: 'Mestrado', ic: 'IC',
+      lvl: { faculty: 'Docente', collab: 'Professor colaborador', postdocs: 'Pós-doutorado', phd: 'Doutorado', msc: 'Mestrado', ic: 'Iniciação científica' },
+      count: (n, f) => `${n} pessoas · ${f} com foto` };
+
+const slug = (s) => s.normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
+const PASTA = path.join(process.cwd(), 'public', 'media', 'students');
+const fotoAluno = (nome) => {
+  for (const ext of ['jpg', 'jpeg', 'png', 'webp']) {
+    const f = `${slug(nome)}.${ext}`;
+    if (fs.existsSync(path.join(PASTA, f))) return `media/students/${f}`;
+  }
+  return null;
+};
+const fac = (id) => people.faculty.find((f) => f.id === id);
+const corDe = (id) => areas.areas.find((a) => a.id === fac(id)?.head_of?.[0])?.laser_nm ?? 488;
+const iniciais = (n) => {
+  const w = n.split(/\s+/).filter((x) => !/^(de|da|do|dos|das|e)$/i.test(x));
+  return (w[0][0] + (w.length > 1 ? w[w.length - 1][0] : '')).toUpperCase();
+};
+
+const membros = [
+  ...people.faculty.map((f) => ({ nome: f.name, nivel: f.collaborator ? 'collab' : 'faculty', grupo: 'faculty',
+    foto: f.photo, cor: areas.areas.find((a) => a.id === f.head_of[0])?.laser_nm ?? 488, href: p(`people/${f.slug}/`) })),
+  ...['postdocs', 'phd', 'msc', 'ic'].flatMap((g) => (active[g] ?? []).map((s) => ({
+    nome: s.name, nivel: g, grupo: g, foto: fotoAluno(s.name),
+    cor: corDe(s.advisor ?? s.co_advisor), orient: fac(s.advisor ?? s.co_advisor)?.name, href: null }))),
+];
+const grupos = ['faculty', 'postdocs', 'phd', 'msc', 'ic'].filter((g) => membros.some((m) => m.grupo === g));
+const comFoto = membros.filter((m) => m.foto).length;
+---
+<div class="mural" data-fmt-all={T.all}>
+  <div class="chips mural__f" role="group">
+    <button class="chip chip--on" data-g="all">{T.all}</button>
+    {grupos.map((g) => <button class="chip" data-g={g}>{T[g]}</button>)}
+  </div>
+  <p class="muted small mural__n">{T.count(membros.length, comFoto)}</p>
+  <ul class="mural__grid">
+    {membros.map((m) => {
+      const inner = (<>
+        <span class="mural__img" style={`--c:var(--nm-${m.cor})`}>
+          {m.foto ? <img src={asset(m.foto)} alt="" loading="lazy" />
+                  : <span class="mural__ini" aria-hidden="true">{iniciais(m.nome)}</span>}
+        </span>
+        <span class="mural__nome">{m.nome}</span>
+        <span class="mural__lvl">{T.lvl[m.nivel]}</span>
+      </>);
+      return (
+        <li data-g={m.grupo} title={m.orient ? `${T.lvl[m.nivel]} · ${m.orient}` : undefined}>
+          {m.href ? <a href={m.href}>{inner}</a> : <div>{inner}</div>}
+        </li>);
+    })}
+  </ul>
+</div>
+
+<script>
+  document.querySelectorAll<HTMLElement>('.mural').forEach((mu) => {
+    const bts = [...mu.querySelectorAll<HTMLElement>('.mural__f .chip')];
+    const its = [...mu.querySelectorAll<HTMLElement>('.mural__grid li')];
+    bts.forEach((b) => b.addEventListener('click', () => {
+      bts.forEach((x) => x.classList.toggle('chip--on', x === b));
+      its.forEach((li) => { li.hidden = b.dataset.g !== 'all' && li.dataset.g !== b.dataset.g; });
+    }));
+  });
+</script>
+
+<style>
+  .mural__f { margin-bottom: .6rem; }
+  .mural__f .chip { cursor: pointer; }
+  .mural__n { margin: 0 0 1.4rem; }
+  .mural__grid { list-style: none; padding: 0; margin: 0; display: grid; gap: 1.6rem 1.2rem;
+    grid-template-columns: repeat(auto-fill, minmax(118px, 1fr)); }
+  .mural__grid a, .mural__grid li > div { display: flex; flex-direction: column; align-items: center; text-align: center; text-decoration: none; gap: .15rem; }
+  .mural__img { width: 96px; height: 96px; border-radius: 50%; overflow: hidden; position: relative; margin-bottom: .45rem;
+    background: color-mix(in srgb, var(--c) 18%, var(--paper-lift)); box-shadow: 0 0 0 2px color-mix(in srgb, var(--c) 55%, transparent); }
+  .mural__img img { width: 100%; height: 100%; object-fit: cover; object-position: center 25%; display: block; }
+  .mural__ini { position: absolute; inset: 0; display: grid; place-items: center; font-family: var(--sans); font-weight: 600;
+    font-size: 1.6rem; letter-spacing: .02em; color: color-mix(in srgb, var(--c) 80%, var(--graphite)); }
+  .mural__nome { font-family: var(--sans); font-weight: 600; font-size: var(--t-xs); line-height: 1.25; }
+  .mural__lvl { font-family: var(--sans); font-size: .72rem; color: var(--slate); }
+  .mural__grid a:hover .mural__img { box-shadow: 0 0 0 3px var(--c); }
+</style>

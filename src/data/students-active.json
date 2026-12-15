@@ -1,0 +1,537 @@
+{
+  "_doc": "Orientacoes em andamento — membros ATIVOS do grupo. Importado de OA-0.html (scriptLattes, 10/09/2026): 44 registros brutos -> 41 apos deduplicacao.",
+  "_convencao": "No Lattes, 'Supervisor' designa supervisao de pos-doutorado. Nos registros de POSDOC o supervisor e o orientador principal. Nos registros de mestrado e doutorado em que o scriptLattes escreveu 'Supervisor', mantive como coorientacao, porque supervisao de pos-doc nao se aplica a uma tese ou dissertacao — vale conferir esses casos no Lattes.",
+  "postdocs": [
+    {
+      "name": "Gustavo Henrique Silvestre",
+      "slug": "gustavo-henrique-silvestre",
+      "start_year": 2025,
+      "title": "Descrição de propriedades eletrônicas e ópticas de moléculas e materiais magnéticos",
+      "advisor": "matos-matheus",
+      "funding": "FAPEMIG",
+      "terms": [
+        "dft",
+        "electronic-properties",
+        "optical-properties",
+        "magnetic-properties"
+      ]
+    },
+    {
+      "name": "Leonardo Villegas Lelovsky",
+      "slug": "leonardo-villegas-lelovsky",
+      "start_year": 2023,
+      "title": "Aplicação de algoritmo evolutivo para descoberta de novos materiais",
+      "advisor": "matos-matheus",
+      "funding": null,
+      "terms": [
+        "dft",
+        "structural-properties"
+      ]
+    }
+  ],
+  "phd": [
+    {
+      "name": "Gabriel Leandro Alves da Silva",
+      "start_year": 2026,
+      "title": "Dinâmica molecular de moléculas aromáticas suspensas em cachaça brasileira: interfaces, volatilização e percepção sensorial",
+      "program": "Engenharia de Materiais — UFOP",
+      "advisor": "oliveira-alan",
+      "terms": [
+        "molecular-dynamics",
+        "interfaces"
+      ]
+    },
+    {
+      "name": "Hamilton Portela",
+      "start_year": 2026,
+      "title": "Análise da adição de elementos de liga no aço manganês austenítico usado em mandíbulas de britador primário",
+      "program": "Engenharia de Materiais — UFOP",
+      "advisor": "manhabosco-taise",
+      "terms": [
+        "mechanical-properties",
+        "corrosion",
+        "mining"
+      ]
+    },
+    {
+      "name": "Igor Ferreira Curvelo",
+      "start_year": 2026,
+      "title": "Uso de simulação computacional para análise de problemas práticos ligados à indústria de mineração",
+      "program": "Engenharia de Materiais — UFOP",
+      "advisor": "matos-matheus",
+      "funding": "Fundação Gorceix",
+      "terms": [
+        "dft",
+        "molecular-dynamics",
+        "mining"
+      ]
+    },
+    {
+      "name": "Rafaela Pereira Alvarenga",
+      "start_year": 2026,
+      "title": "Desenvolvimento de membranas baseadas em MOFs para processos sustentáveis de purificação de água: um estudo teórico-computacional",
+      "program": "Engenharia de Materiais — UFOP",
+      "advisor": "oliveira-alan",
+      "terms": [
+        "molecular-dynamics",
+        "diffusion",
+        "energy"
+      ]
+    },
+    {
+      "name": "Thiago Rodrigo Gomes da Silva",
+      "start_year": 2026,
+      "title": "Produção e caracterização de nanocompósitos para aglomeração a frio de finos de minério de ferro",
+      "program": "Engenharia de Materiais — UFOP",
+      "advisor": "barboza-ana-paula",
+      "co_advisor": "matos-matheus",
+      "funding": "CAPES",
+      "terms": [
+        "2d-materials",
+        "mechanical-properties",
+        "mining"
+      ]
+    },
+    {
+      "name": "Andreza de Jesus Siqueira",
+      "start_year": 2025,
+      "title": "Estudo de sensores à base de nanocelulose e nanotubos de carbono: mecanismos de transporte e aplicações",
+      "program": "Engenharia de Materiais — UFOP",
+      "advisor": "barboza-ana-paula",
+      "co_advisor": "almeida-ive",
+      "funding": "FAPEMIG",
+      "terms": [
+        "nanocellulose",
+        "nanowires",
+        "sensors"
+      ]
+    },
+    {
+      "name": "Eric Bartulici",
+      "start_year": 2025,
+      "title": "Análise da evolução microestrutural, comportamento mecânico e resistência ao desgaste abrasivo de um aço microligado ao Nb processado por deformação plástica severa",
+      "program": "Engenharia de Materiais — UFOP",
+      "advisor": "manhabosco-taise",
+      "terms": [
+        "mechanical-properties",
+        "corrosion"
+      ]
+    },
+    {
+      "name": "Luiz Henrique Frass Gouvêa",
+      "start_year": 2025,
+      "title": "Estudo de forças de longo alcance",
+      "program": "Física — UFES",
+      "co_advisor": "batista-ronaldo",
+      "terms": [
+        "dft",
+        "molecular-dynamics"
+      ]
+    },
+    {
+      "name": "Marcelo Henrique Tavares Gomes",
+      "start_year": 2025,
+      "title": "Materiais bidimensionais sob pressão na presença de defeitos substitucionais por primeiros princípios",
+      "program": "Engenharia de Materiais — UFOP",
+      "advisor": "matos-matheus",
+      "terms": [
+        "dft",
+        "2d-materials",
+        "strain",
+        "defects"
+      ]
+    },
+    {
+      "name": "Matheus dos Santos Barbosa",
+      "start_year": 2025,
+      "title": "Aplicação da teoria do funcional da densidade para a análise de problemas práticos ligados à indústria de mineração",
+      "program": "Engenharia de Materiais — UFOP",
+      "advisor": "matos-matheus",
+      "terms": [
+        "dft",
+        "magnetic-properties",
+        "mining"
+      ]
+    },
+    {
+      "name": "Paulo André Morais Portilho",
+      "start_year": 2019,
+      "title": "Efeitos da topologia nas propriedades de nanoestruturas de grafeno e de diamantes bidimensionais",
+      "program": "Engenharia de Materiais — UFOP",
+      "advisor": "batista-ronaldo",
+      "co_advisor": "oliveira-alan",
+      "terms": [
+        "dft",
+        "graphene",
+        "defects"
+      ]
+    },
+    {
+      "name": "Juliana Maria Silva Teles",
+      "start_year": 2024,
+      "title": "Deposição e caracterização de revestimentos compósitos de hidroxiapatita e nanominerais inéditos",
+      "program": "Engenharia de Materiais — UFOP",
+      "advisor": "manhabosco-taise",
+      "funding": "FAPEMIG",
+      "terms": [
+        "electrodeposition",
+        "hydroxyapatite",
+        "biophysics"
+      ]
+    },
+    {
+      "name": "Renato Alves Pereira",
+      "start_year": 2024,
+      "title": "Estudo computacional da estrutura de nanopartículas de fosfeto de cobre",
+      "program": "Modelagem Matemática e Computacional — CEFET-MG",
+      "co_advisor": "matos-matheus",
+      "terms": [
+        "dft",
+        "quantum-dots"
+      ]
+    },
+    {
+      "name": "Cristopher Antonio Martins de Moura",
+      "start_year": 2023,
+      "title": "Propriedades de cimentos LC3 produzidos com argilas cauliníticas calcinadas, resíduos de cerâmica vermelha e de pedra-sabão obtidos em Ouro Preto",
+      "program": "Engenharia Civil — UFOP",
+      "co_advisor": "manhabosco-taise",
+      "terms": [
+        "talc",
+        "mechanical-properties",
+        "mining"
+      ]
+    },
+    {
+      "name": "Hiago Maurílio Lopes Carvalho",
+      "start_year": 2023,
+      "title": "Estados eletrônicos topológicos gerados por defeitos topológicos da rede em isolantes topológicos 2D e 3D",
+      "program": "Física — UFMG",
+      "co_advisor": "matos-matheus",
+      "terms": [
+        "dft",
+        "defects",
+        "electronic-properties",
+        "2d-materials"
+      ]
+    },
+    {
+      "name": "Wflander Martins de Souza",
+      "start_year": 2021,
+      "title": "Utilização de uma plataforma microfluídica para estudo de propriedades de filmes de nanocelulose",
+      "program": "Engenharia de Materiais — UFOP",
+      "advisor": "barboza-ana-paula",
+      "co_advisor": "almeida-ive",
+      "funding": "CAPES",
+      "terms": [
+        "nanocellulose",
+        "thin-films",
+        "interfaces"
+      ]
+    }
+  ],
+  "msc": [
+    {
+      "name": "Amine Viana Omar",
+      "start_year": 2026,
+      "title": "Propriedades mecânicas e vibracionais de TMDs 2D com vacâncias e dopagem via potenciais de aprendizado de máquina",
+      "program": "Ciências — UFOP",
+      "advisor": "matos-matheus",
+      "terms": [
+        "molecular-dynamics",
+        "tmd",
+        "defects",
+        "doping",
+        "phonons"
+      ]
+    },
+    {
+      "name": "Mariana Luiza Souza da Silva Guimarães",
+      "start_year": 2026,
+      "title": "Análise da adição de elementos de liga no aço manganês austenítico usado em mandíbulas de britador primário",
+      "program": "Engenharia de Materiais — UFOP",
+      "advisor": "manhabosco-taise",
+      "terms": [
+        "mechanical-properties",
+        "mining"
+      ]
+    },
+    {
+      "name": "Rafael Antônio Ferreira Martins",
+      "start_year": 2026,
+      "title": "Microscopia de força lateral como ferramenta para investigação tribológica em nanomateriais",
+      "program": "FIMAT — UFOP",
+      "advisor": "barboza-ana-paula",
+      "co_advisor": "almeida-ive",
+      "funding": "CNPq",
+      "terms": [
+        "afm",
+        "spm",
+        "mechanical-properties"
+      ]
+    },
+    {
+      "name": "Rubem Francisco Silva Bezerra",
+      "start_year": 2026,
+      "title": null,
+      "program": "Química — UFOP",
+      "co_advisor": "matos-matheus",
+      "funding": "CAPES",
+      "terms": []
+    },
+    {
+      "name": "Bethina Ribeiro Ruas",
+      "start_year": 2025,
+      "title": "Previsão teórica de cristais moleculares orgânicos com algoritmos evolutivos",
+      "program": "Ciências — UFOP",
+      "advisor": "matos-matheus",
+      "terms": [
+        "dft",
+        "structural-properties",
+        "organic-electronics"
+      ]
+    },
+    {
+      "name": "Esneider Enrique Cabrera Díaz",
+      "start_year": 2025,
+      "title": "Estudo de moléculas auto-organizadas em materiais bidimensionais magnéticos",
+      "program": "Ciências — UFOP",
+      "advisor": "matos-matheus",
+      "terms": [
+        "dft",
+        "self-assembly",
+        "2d-materials",
+        "magnetic-properties"
+      ]
+    },
+    {
+      "name": "Fellipe Augusto Santiago da Silva",
+      "start_year": 2025,
+      "title": "Estudo de moléculas auto-organizadas em materiais bidimensionais",
+      "program": "Ciências — UFOP",
+      "advisor": "matos-matheus",
+      "funding": "CAPES",
+      "terms": [
+        "dft",
+        "self-assembly",
+        "2d-materials"
+      ]
+    },
+    {
+      "name": "Gisele Almeida Silva",
+      "start_year": 2025,
+      "title": "Estudo de superfícies super-hidrofóbicas com microscopia de varredura por sonda",
+      "program": "Ciências — UFOP",
+      "advisor": "prado-mariana",
+      "terms": [
+        "spm",
+        "afm",
+        "interfaces"
+      ]
+    },
+    {
+      "name": "Laura Ferreira e Silva",
+      "start_year": 2025,
+      "title": "Caracterização espectral do soro de pacientes com transtorno neurocognitivo maior utilizando espectroscopia Raman",
+      "program": "Biotecnologia — UFOP",
+      "co_advisor": "soares-jaqueline",
+      "funding": "CAPES",
+      "terms": [
+        "raman",
+        "biological-systems",
+        "cancer-diagnosis"
+      ]
+    },
+    {
+      "name": "Leonardo da Silva Araújo",
+      "start_year": 2025,
+      "title": "Estudo de dissulfeto de molibdênio utilizando espectroscopia Raman",
+      "program": "FIMAT — UFOP",
+      "advisor": "almeida-ive",
+      "co_advisor": "soares-jaqueline",
+      "funding": "CAPES",
+      "terms": [
+        "raman",
+        "tmd",
+        "cvd"
+      ]
+    },
+    {
+      "name": "Luis Antônio Gómez Ojeda",
+      "start_year": 2025,
+      "title": "Propriedades eletrônicas de nanofitas",
+      "program": "Ciências — UFOP",
+      "advisor": "batista-ronaldo",
+      "terms": [
+        "dft",
+        "electronic-properties",
+        "graphene"
+      ]
+    },
+    {
+      "name": "Vitória Dias Alexandrino",
+      "start_year": 2025,
+      "title": "Aplicação de catalisadores à base de biomassa em síntese orgânica",
+      "program": "Química — UFOP",
+      "co_advisor": "prado-mariana",
+      "funding": "CNPq",
+      "terms": [
+        "energy"
+      ]
+    }
+  ],
+  "ic": [
+    {
+      "name": "Felipe Souza de Oliveira",
+      "start_year": 2026,
+      "title": "Fronteiras da tribologia: ciência, tecnologia e divulgação",
+      "course": "Engenharia Metalúrgica — UFOP",
+      "advisor": "manhabosco-taise",
+      "funding": "FAPEMIG",
+      "terms": [
+        "mechanical-properties"
+      ]
+    },
+    {
+      "name": "Kauan Coelho Fernandes",
+      "start_year": 2026,
+      "title": "Caracterização de um novo material bidimensional produzido a partir de sulfeto de mercúrio",
+      "course": "Engenharia Geológica — UFOP",
+      "advisor": "prado-mariana",
+      "terms": [
+        "2d-materials",
+        "exfoliation",
+        "mining"
+      ]
+    },
+    {
+      "name": "Luana Gabriela Ferreira",
+      "start_year": 2026,
+      "title": "Implementação da técnica de microscopia de força lateral no estudo de nanomateriais",
+      "course": "Engenharia Civil — UFOP",
+      "advisor": "barboza-ana-paula",
+      "funding": "FAPEMIG",
+      "terms": [
+        "afm",
+        "spm"
+      ]
+    },
+    {
+      "name": "Rayane Ventura de Paula",
+      "start_year": 2026,
+      "title": "Investigação das interações entre compostos bioativos e materiais 2D por microscopia de varredura por sonda",
+      "course": "Engenharia Civil — UFOP",
+      "advisor": "barboza-ana-paula",
+      "funding": "CNPq",
+      "terms": [
+        "spm",
+        "afm",
+        "2d-materials",
+        "biological-systems"
+      ]
+    },
+    {
+      "name": "Victor Hugo Batoni",
+      "start_year": 2026,
+      "title": "Uso de potenciais interatômicos com aprendizado de máquina para descrição de propriedades mecânicas e vibracionais de materiais",
+      "course": "Física — UFOP",
+      "advisor": "matos-matheus",
+      "funding": "CNPq",
+      "terms": [
+        "molecular-dynamics",
+        "mechanical-properties",
+        "phonons"
+      ]
+    },
+    {
+      "name": "Allan Emanuel das Dores Teixeira Santos",
+      "start_year": 2025,
+      "title": "Modulação do transporte eletrônico por contraíons em tintas de nanotubos de carbono e nanocelulose oxidada visando o desenvolvimento de sensores de salinidade",
+      "course": "Engenharia Mecânica — UFOP",
+      "advisor": "almeida-ive",
+      "funding": "UFOP",
+      "terms": [
+        "nanocellulose",
+        "nanowires",
+        "sensors"
+      ]
+    },
+    {
+      "name": "Ana Clara Paula Gomes Moreira",
+      "start_year": 2025,
+      "title": "Estudo de nanotubos de carbono dopados utilizando espectroscopia Raman e microscopia de varredura por sonda",
+      "course": "Física — UFOP",
+      "advisor": "soares-jaqueline",
+      "co_advisor": "prado-mariana",
+      "funding": "CNPq",
+      "terms": [
+        "raman",
+        "nanowires",
+        "doping",
+        "spm"
+      ]
+    },
+    {
+      "name": "Elaine Cristina Amâncio Moreira",
+      "start_year": 2025,
+      "title": "Tribologia: estudo e divulgação",
+      "course": "Engenharia Metalúrgica — UFOP",
+      "advisor": "manhabosco-taise",
+      "terms": [
+        "mechanical-properties"
+      ]
+    },
+    {
+      "name": "Gabriel Hideki Nakano Pereira da Silva",
+      "start_year": 2025,
+      "title": "Síntese e caracterização de nanomateriais para integração em compósitos poliméricos e em revestimentos metálicos obtidos por eletrodeposição",
+      "course": "Química — UFOP",
+      "advisor": "manhabosco-taise",
+      "funding": "CNPq",
+      "terms": [
+        "electrodeposition",
+        "thin-films"
+      ]
+    },
+    {
+      "name": "João Victor de Almeida Figueiredo",
+      "start_year": 2025,
+      "title": "Modelagem por dinâmica molecular de azul da Prússia para avanços em dessalinização sustentável",
+      "course": "Física — UFOP",
+      "advisor": "oliveira-alan",
+      "funding": "CNPq",
+      "terms": [
+        "molecular-dynamics",
+        "diffusion",
+        "energy"
+      ]
+    },
+    {
+      "name": "Railson Ferreira de Souza",
+      "start_year": 2025,
+      "title": "Estudos de fotoluminescência e espectroscopia Raman de heterobicamadas de dicalcogenetos de metais de transição",
+      "course": "Física — UFOP",
+      "advisor": "soares-jaqueline",
+      "co_advisor": "brant-juliana",
+      "terms": [
+        "raman",
+        "photoluminescence",
+        "tmd",
+        "heterostructures"
+      ]
+    },
+    {
+      "name": "Ramon de Freitas Brum",
+      "start_year": 2025,
+      "title": "Influência das propriedades térmicas de substratos de suporte na síntese CVD de MoS₂ monocamada",
+      "course": "Engenharia Mecânica — UFOP",
+      "advisor": "almeida-ive",
+      "funding": "UFOP",
+      "terms": [
+        "cvd",
+        "tmd",
+        "interfaces"
+      ]
+    }
+  ]
+}

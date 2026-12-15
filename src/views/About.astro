@@ -1,0 +1,88 @@
+---
+import Base from '../layouts/Base.astro';
+import areas from '../data/areas.json';
+import people from '../data/people.json';
+import { useLang } from '../i18n.js';
+
+const { lang = 'pt' } = Astro.props;
+const { href: p, L, asset } = useLang(lang);
+const en = lang === 'en';
+const name = (id) => people.faculty.find(f => f.id === id)?.name ?? id;
+const T = en ? {
+  title: 'About', h1: 'About the group',
+  lede: 'NANO brings together experimental and computational research in condensed matter physics and nanoscience at the Department of Physics of the Federal University of Ouro Preto.',
+  body: 'The group comprises five laboratories — computational physics, Raman and photoluminescence spectroscopy, scanning probe microscopy, films and surfaces, and nanomaterials growth and synthesis. Nine faculty members and one collaborating professor lead these lines, and several of them work in more than one: atomistic simulation speaks directly to experimental measurement, and most of what we publish comes from that exchange.',
+  labs: 'Laboratories and leads', lab: 'Laboratory', abbr: 'Acronym', heads: 'Leads',
+  where: 'Where we are',
+  addr: ['Department of Physics — DEFIS', 'Institute of Exact and Biological Sciences — ICEB', 'Federal University of Ouro Preto', 'Morro do Cruzeiro University Campus', 'Ouro Preto — MG — 35400-000 — Brazil'],
+  links: 'Institutional links', dgp: 'CNPq Directory of Research Groups',
+  fimat: 'FIMAT — Materials Physics', redemat: 'REDEMAT — Materials Engineering',
+} : {
+  title: 'Sobre', h1: 'Sobre o grupo',
+  lede: 'O NANO reúne pesquisa experimental e computacional em física da matéria condensada e nanociência no Departamento de Física da Universidade Federal de Ouro Preto.',
+  body: 'O grupo é formado por cinco laboratórios — física computacional, espectroscopia Raman e fotoluminescência, microscopia de varredura por sonda, filmes e superfícies, e crescimento e síntese de nanomateriais. Nove docentes e um professor colaborador respondem por essas linhas, e vários deles atuam em mais de uma: a simulação atomística conversa diretamente com a medida experimental, e é dessa troca que sai a maior parte do que publicamos.',
+  labs: 'Laboratórios e responsáveis', lab: 'Laboratório', abbr: 'Sigla', heads: 'Responsáveis',
+  where: 'Onde estamos',
+  addr: ['Departamento de Física — DEFIS', 'Instituto de Ciências Exatas e Biológicas — ICEB', 'Universidade Federal de Ouro Preto', 'Campus Universitário Morro do Cruzeiro', 'Ouro Preto — MG — CEP 35400-000'],
+  links: 'Links institucionais', dgp: 'Diretório de Grupos de Pesquisa do CNPq',
+  fimat: 'FIMAT — Física de Materiais', redemat: 'REDEMAT — Engenharia de Materiais',
+};
+---
+<Base title={T.title} lang={lang}>
+  <section class="stratum">
+    <div class="wrap">
+      <h1>{T.h1}</h1>
+      <video class="abertura" src={asset('media/brand/abertura-nano.mp4')} poster={asset('media/brand/abertura-nano-final.jpg')}
+             autoplay muted playsinline preload="auto"
+             aria-label={en ? 'NANO opening animation' : 'Animação de abertura do NANO'}></video>
+      <script is:inline>
+        // quem pediu menos movimento vê só o quadro final
+        if (matchMedia('(prefers-reduced-motion: reduce)').matches)
+          document.querySelectorAll('video.abertura').forEach((v) => { v.removeAttribute('autoplay'); v.pause(); });
+      </script>
+      <p class="lede">{T.lede}</p>
+      <p style="margin-top:2rem">{T.body}</p>
+    </div>
+  </section>
+
+  <section class="stratum stratum--sunk">
+    <div class="wrap">
+      <h2>{T.labs}</h2>
+      <table class="tbl" style="margin-top:1.5rem">
+        <thead><tr><th>{T.lab}</th><th>{T.abbr}</th><th>{T.heads}</th></tr></thead>
+        <tbody>{areas.areas.map(a => (
+          <tr><td><a href={p(`research/${a.id}/`)}>{L(a, 'name')}</a></td>
+              <td class="mono">{a.abbr}</td>
+              <td>{a.heads.map(name).join(' · ')}</td></tr>))}
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section class="stratum">
+    <div class="wrap grid g-2">
+      <div>
+        <h2>{T.where}</h2>
+        <p>{T.addr.map((l, i) => (<>{i > 0 && <br />}{l}</>))}</p>
+      </div>
+      <div>
+        <h2>{T.links}</h2>
+        <ul class="small">
+          <li><a href="http://dgp.cnpq.br/dgp/espelhogrupo/479477">{T.dgp}</a></li>
+          <li><a href="https://fimat.ufop.br/">{T.fimat}</a></li>
+          <li><a href="https://redemat.ufop.br/">{T.redemat}</a></li>
+          <li><a href="https://www.ufop.br/">UFOP</a></li>
+        </ul>
+      </div>
+    </div>
+  </section>
+</Base>
+
+<style>
+  /* o fundo do vídeo é um tom mais claro que o papel da página; com "darken"
+     ele some e só o logo aparece */
+  .abertura { display: block; width: 100%; max-width: 560px; aspect-ratio: 3 / 2; margin: .5rem 0 1.5rem;
+    mix-blend-mode: darken; }
+  /* no escuro, o logo (texto grafite) precisa de placa clara, como os logos de financiadores */
+  [data-theme='dark'] .abertura { mix-blend-mode: normal; border-radius: 4px; }
+</style>

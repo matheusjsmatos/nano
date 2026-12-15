@@ -1,0 +1,150 @@
+---
+// Cooperação internacional (pt e en).
+//  - parcerias formais: src/data/international.json (manual)
+//  - coautorias: src/data/international-auto.json (gerado por importar-internacional.mjs)
+import Base from '../layouts/Base.astro';
+import manual from '../data/international.json';
+import auto from '../data/international-auto.json';
+import people from '../data/people.json';
+import { useLang } from '../i18n.js';
+
+const { lang = 'pt' } = Astro.props;
+const { href: p, country, num } = useLang(lang);
+const en = lang === 'en';
+const T = en ? {
+  title: 'International cooperation',
+  lede: 'Foreign institutions that NANO works with — in joint projects and, above all, in co-authored research articles.',
+  formal: 'Formal partnerships', where: 'Co-authorship by country', main: 'Main partner institutions',
+  others: 'Other institutions (one article)', inst: 'Institution', ctry: 'Country', arts: 'Articles',
+  period: 'Period', who: 'NANO faculty', since: 'since',
+  stats: ['articles with foreign co-authors', 'institutions', 'countries'],
+  method: 'How this list is built',
+  methodTxt: (a) => `Starting from the ${a.articles_with_doi} journal articles with DOI in the faculty's Lattes CVs (scriptLattes), the affiliations of every co-author were retrieved from OpenAlex (${a.articles_resolved} articles resolved). An institution is counted once per article; research institutes are merged into their parent institution when both appear. Co-authorship is evidence of collaboration, not a formal agreement. Last update: ${a._gerado_em}.`,
+} : {
+  title: 'Cooperação internacional',
+  lede: 'Instituições estrangeiras com que o NANO trabalha — em projetos conjuntos e, sobretudo, em artigos de pesquisa em coautoria.',
+  formal: 'Parcerias formais', where: 'Coautoria por país', main: 'Principais instituições parceiras',
+  others: 'Outras instituições (um artigo)', inst: 'Instituição', ctry: 'País', arts: 'Artigos',
+  period: 'Período', who: 'Docentes do NANO', since: 'desde',
+  stats: ['artigos com coautor estrangeiro', 'instituições', 'países'],
+  method: 'Como esta lista é feita',
+  methodTxt: (a) => `A partir dos ${a.articles_with_doi} artigos com DOI registrados nos currículos Lattes dos docentes (scriptLattes), as afiliações de todos os coautores foram consultadas no OpenAlex (${a.articles_resolved} artigos resolvidos). Cada instituição conta uma vez por artigo; institutos são somados à instituição-mãe quando as duas aparecem. Coautoria indica colaboração, não acordo formal. Última atualização: ${a._gerado_em}.`,
+};
+
+const doc = (id) => people.faculty.find((f) => f.id === id);
+const flag = (cc) => cc && cc.length === 2
+  ? String.fromCodePoint(...[...cc.toUpperCase()].map((c) => 0x1f1a5 + c.charCodeAt(0))) : '';
+const periodo = (i) => i.first_year === i.last_year ? `${i.first_year}` : `${i.first_year}–${i.last_year}`;
+
+const principais = auto.institutions.filter((i) => i.papers >= 2);
+const outras = auto.institutions.filter((i) => i.papers < 2);
+const outrasPorPais = [...new Set(outras.map((i) => i.country_code))]
+  .map((cc) => [cc, outras.filter((i) => i.country_code === cc)])
+  .sort((a, b) => b[1].length - a[1].length || country(a[0]).localeCompare(country(b[0])));
+const maxPais = auto.countries[0]?.papers ?? 1;
+const formais = manual.partners ?? [];
+---
+<Base title={T.title} lang={lang}>
+  <section class="stratum">
+    <div class="wrap">
+      <h1>{T.title}</h1>
+      <p class="lede">{T.lede}</p>
+      <div class="kpis">
+        <div><span class="kpi__n">{num(auto.articles_international)}</span><span class="kpi__l">{T.stats[0]}</span></div>
+        <div><span class="kpi__n">{num(auto.institutions.length)}</span><span class="kpi__l">{T.stats[1]}</span></div>
+        <div><span class="kpi__n">{num(auto.countries.length)}</span><span class="kpi__l">{T.stats[2]}</span></div>
+      </div>
+    </div>
+  </section>
+
+  {formais.length > 0 && (
+  <section class="stratum stratum--sunk">
+    <div class="wrap">
+      <h2>{T.formal}</h2>
+      <ul class="formal">
+        {formais.map((x) => (
+          <li>
+            <strong>{flag(x.country_code)} {x.url ? <a href={x.url} rel="noopener">{x.institution}</a> : x.institution}</strong>
+            <span class="muted"> · {x.country_code ? country(x.country_code) : x.country}</span>
+            {(en ? x.topic_en ?? x.topic : x.topic) && <div class="small">{en ? x.topic_en ?? x.topic : x.topic}</div>}
+            <div class="muted small">{[x.partners?.join(', '), x.funding, x.since && `${T.since} ${x.since}`].filter(Boolean).join(' · ')}</div>
+          </li>))}
+      </ul>
+    </div>
+  </section>)}
+
+  <section class="stratum">
+    <div class="wrap">
+      <h2>{T.where}</h2>
+      <ul class="paises">
+        {auto.countries.map((c) => (
+          <li>
+            <span class="paises__nome"><span aria-hidden="true">{flag(c.country_code)}</span> {country(c.country_code)}</span>
+            <span class="paises__bar"><span style={`width:${Math.max(4, Math.round(100 * c.papers / maxPais))}%`}></span></span>
+            <span class="mono paises__n">{c.papers}</span>
+          </li>))}
+      </ul>
+    </div>
+  </section>
+
+  <section class="stratum stratum--sunk">
+    <div class="wrap">
+      <h2>{T.main}</h2>
+      <div class="tblwrap">
+        <table class="tbl" style="margin-top:1rem">
+          <thead><tr>
+            <th>{T.inst}</th><th>{T.ctry}</th><th style="text-align:right">{T.arts}</th><th>{T.period}</th><th>{T.who}</th>
+          </tr></thead>
+          <tbody>
+            {principais.map((i) => (
+              <tr>
+                <td><strong>{i.ror ? <a href={i.ror} rel="noopener">{i.name}</a> : i.name}</strong></td>
+                <td class="nowrap"><span aria-hidden="true">{flag(i.country_code)}</span> {country(i.country_code)}</td>
+                <td class="mono" style="text-align:right">{i.papers}</td>
+                <td class="mono nowrap">{periodo(i)}</td>
+                <td class="small">{i.faculty.map((id, k) => { const f = doc(id); return f && (<>
+                  {k > 0 && ', '}<a href={p(`people/${f.slug}/`)}>{f.name}</a></>); })}</td>
+              </tr>))}
+          </tbody>
+        </table>
+      </div>
+
+      {outras.length > 0 && (<>
+        <h3 style="margin-top:3rem">{T.others}</h3>
+        <div class="outras">
+          {outrasPorPais.map(([cc, list]) => (
+            <div>
+              <h4 class="outras__h"><span aria-hidden="true">{flag(cc)}</span> {country(cc)}</h4>
+              <ul>{list.map((i) => <li>{i.name} <span class="muted mono">{i.first_year}</span></li>)}</ul>
+            </div>))}
+        </div>
+      </>)}
+    </div>
+  </section>
+
+  <section class="stratum">
+    <div class="wrap">
+      <h2 class="small" style="font-size:var(--t-m)">{T.method}</h2>
+      <p class="small muted" style="max-width:75ch">{T.methodTxt(auto)}</p>
+    </div>
+  </section>
+</Base>
+
+<style>
+  .kpis { display: flex; flex-wrap: wrap; gap: 2.5rem; margin-top: 2rem; font-family: var(--sans); }
+  .kpis div { display: flex; flex-direction: column; }
+  .kpi__n { font-family: var(--mono); font-size: var(--t-3xl); color: var(--accent); line-height: 1; }
+  .kpi__l { font-size: var(--t-xs); color: var(--slate); margin-top: .4rem; max-width: 14ch; }
+  .paises { list-style: none; padding: 0; margin: 1.2rem 0 0; display: grid; gap: .45rem; max-width: 760px; font-family: var(--sans); font-size: var(--t-s); }
+  .paises li { display: grid; grid-template-columns: 13rem 1fr 2.5rem; align-items: center; gap: 1rem; }
+  .paises__bar { height: 8px; background: var(--paper-sunk); border-radius: 1px; overflow: hidden; }
+  .paises__bar span { display: block; height: 100%; background: var(--accent); }
+  .paises__n { text-align: right; }
+  @media (max-width: 560px) { .paises li { grid-template-columns: 8.5rem 1fr 2rem; } }
+  .tblwrap { overflow-x: auto; }
+  .nowrap { white-space: nowrap; }
+  .outras { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 1.5rem 2.5rem; margin-top: 1rem; }
+  .outras__h { font-family: var(--sans); font-size: var(--t-xs); font-weight: 600; letter-spacing: .06em; text-transform: uppercase; margin: 0 0 .5rem; }
+  .outras ul { list-style: none; padding: 0; margin: 0; font-family: var(--sans); font-size: var(--t-s); display: grid; gap: .3rem; }
+  .formal { list-style: none; padding: 0; margin: 1rem 0 0; display: grid; gap: 1rem; font-family: var(--sans); }
+</style>

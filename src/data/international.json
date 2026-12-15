@@ -1,0 +1,12 @@
+{
+  "_doc": "Cooperação internacional. Uma entrada por instituição parceira; a página agrupa por país (ordem alfabética do nome em português). Campos: institution (obrigatório), country (obrigatório, em português), country_code (ISO 3166 de 2 letras, opcional, para a bandeira), city, partners (pesquisadores do outro lado), nano (ids de docentes em people.json), topic, funding, since, url. Só incluir cooperação confirmada (projeto, missão, co-orientação ou publicação conjunta recorrente) — coautoria isolada não conta.",
+
+  "_exemplo": { "institution": "Nome da Instituição", "country": "País", "country_code": "XX", "city": "Cidade",
+                "partners": ["Prof. Nome Sobrenome"], "nano": ["matos-matheus"],
+                "topic": "Tema da cooperação", "funding": "Agência / edital", "since": 2020, "url": "https://..." },
+
+  "intro_pt": null,
+  "_nota_partners": "Parcerias FORMAIS (projeto, convenio, missao). As coautorias vem automaticamente de international-auto.json. Campos opcionais em ingles: topic_en.",
+
+  "partners": []
+}

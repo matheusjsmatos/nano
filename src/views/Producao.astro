@@ -1,0 +1,268 @@
+---
+import Base from '../layouts/Base.astro';
+import pubsData from '../data/publications.json';
+import people from '../data/people.json';
+import tax from '../data/taxonomy.json';
+import areas from '../data/areas.json';
+import active from '../data/students-active.json';
+import fs0 from '../data/former-students.json';
+import fsM from '../data/former-students-msc.json';
+import fsI from '../data/former-students-ic.json';
+import projects from '../data/projects.json';
+import awards from '../data/awards.json';
+import { useLang } from '../i18n.js';
+
+const { lang = 'pt' } = Astro.props;
+const { href: p } = useLang(lang);
+const en = lang === 'en';
+const term = (id) => tax.terms.find((t) => t.id === id);
+const tl = (t) => (en ? t.en : t.pt);
+const TIPO_EN = {
+  'Artigo em periódico': 'Journal article', 'Trabalho completo em congresso': 'Full conference paper',
+  'Resumo expandido': 'Extended abstract', 'Artigo aceito para publicação': 'Article accepted for publication',
+};
+const T = en ? {
+  tab: 'Production', title: 'Group output',
+  lede: 'Journal article indicators, computed from the Lattes CVs and the site databases. No number is typed by hand — all are recomputed whenever the data are re-imported.',
+  last: 'Last import:',
+  nums: ['journal articles', 'period covered', 'in the last 5 years', 'with DOI', 'in stratum A', 'with a group student', 'completed degrees', 'in training today'],
+  perYear: 'Articles per year',
+  peak: (y, n, s) => `Peak in ${y} with ${n} articles. The last two years add up to ${s}.`,
+  perFac: 'By professor',
+  facNote: 'A co-authored article counts for each professor. The sum exceeds the total, and that is the correct behavior.',
+  training: 'Training', other: 'Other output', otherNote: 'Besides articles, the group records in Lattes:',
+  qualis: 'Qualis stratum', qualisNote: (t, a) => `${t} articles with an assigned stratum, of which ${a} in A1–A4.`,
+  topics: 'Most frequent topics',
+  topicsNote: (n) => `Automatic indexing: the title of each article is matched against the ${n} taxonomy terms and their synonyms.`,
+  projects: 'projects with group participation', awards: 'awards and honors', areas: 'research areas',
+  seeAll: 'see all',
+  levels: { IC: 'Undergraduate research', TCC: 'Undergraduate thesis', MSC: "Master's", PHD: 'PhD', POSDOC: 'Postdoc' },
+  tipo: (k) => TIPO_EN[k] ?? k,
+} : {
+  tab: 'Produção', title: 'Produção do grupo',
+  lede: 'Indicadores de artigos em periódicos, calculados a partir dos currículos Lattes e das bases do site. Nenhum número é digitado à mão — todos se refazem quando os dados são reimportados.',
+  last: 'Última importação:',
+  nums: ['artigos em periódicos', 'período coberto', 'nos últimos 5 anos', 'com DOI', 'em estrato A', 'com aluno do grupo', 'formações concluídas', 'em formação hoje'],
+  perYear: 'Artigos por ano',
+  peak: (y, n, s) => `Pico em ${y} com ${n} artigos. Os dois últimos anos somam ${s}.`,
+  perFac: 'Por docente',
+  facNote: 'Um artigo coassinado conta para cada docente. A soma ultrapassa o total, e é esse o comportamento correto.',
+  training: 'Formação', other: 'Outra produção', otherNote: 'Fora dos artigos, o grupo registra no Lattes:',
+  qualis: 'Estrato Qualis', qualisNote: (t, a) => `${t} artigos com estrato atribuído, dos quais ${a} em A1–A4.`,
+  topics: 'Temas mais frequentes',
+  topicsNote: (n) => `Indexação automática: o título de cada artigo é cruzado com os ${n} termos da taxonomia e seus sinônimos.`,
+  projects: 'projetos com participação do grupo', awards: 'prêmios e títulos', areas: 'áreas de pesquisa',
+  seeAll: 'ver todos', seeAllF: 'ver todas',
+  levels: { IC: 'Iniciação científica', TCC: 'TCC', MSC: 'Mestrado', PHD: 'Doutorado', POSDOC: 'Pós-doutorado' },
+  tipo: (k) => k,
+};
+
+// Indicadores contam apenas ARTIGOS EM PERIÓDICO.
+const ARTIGO = new Set(['artigoEmPeriodico', 'artigoAceito']);
+const ESTRATO = /^(A[1-4]|B[1-5]|C|NP)$/;
+
+const todos = pubsData.publications;
+const pubs = todos.filter((x) => ARTIGO.has(x.type))
+  .map((x) => ({ ...x, qualis: x.qualis && ESTRATO.test(x.qualis.trim()) ? x.qualis.trim() : null }));
+
+const outrosTipos = [...new Set(todos.filter((x) => !ARTIGO.has(x.type)).map((x) => x.type_label))]
+  .map((t) => ({ k: T.tipo(t), n: todos.filter((x) => x.type_label === t).length }))
+  .sort((a, b) => b.n - a.n);
+const nOutros = outrosTipos.reduce((s, x) => s + x.n, 0);
+
+const anos = [...new Set(pubs.map((x) => x.year))].sort((a, b) => a - b);
+const porAno = anos.map((a) => ({ k: a, n: pubs.filter((x) => x.year === a).length }));
+const maxAno = Math.max(...porAno.map((x) => x.n));
+
+const ESTRATOS = ['A1','A2','A3','A4','B1','B2','B3','B4','B5','C'];
+const porQualis = ESTRATOS.map((e) => ({ k: e, n: pubs.filter((x) => x.qualis === e).length }))
+  .filter((x) => x.n > 0);
+const totalQualis = porQualis.reduce((s, x) => s + x.n, 0);
+const estratoA = porQualis.filter((x) => x.k.startsWith('A')).reduce((s, x) => s + x.n, 0);
+
+const porDocente = people.faculty
+  .map((f) => ({ f, n: pubs.filter((x) => x.faculty.includes(f.id)).length }))
+  .filter((x) => x.n > 0).sort((a, b) => b.n - a.n);
+const maxDoc = Math.max(...porDocente.map((x) => x.n));
+
+const porTema = [...new Set(pubs.flatMap((x) => x.terms))]
+  .map((id) => ({ t: term(id), n: pubs.filter((x) => x.terms.includes(id)).length }))
+  .filter((x) => x.t).sort((a, b) => b.n - a.n).slice(0, 16);
+const maxTema = porTema.length ? Math.max(...porTema.map((x) => x.n)) : 1;
+
+const toIc = (x) => ({ ...x, level: 'IC' });
+const formados = [
+  ...(fs0.former ?? []),
+  ...(fsM.msc ?? []).map((x) => ({ ...x, level: 'MSC' })),
+  ...(fsI.ic ?? []).map(toIc),
+  ...(fsI.outras_areas ?? fsI.fora_do_escopo ?? []).map(toIc),
+];
+const NIVEIS = ['IC', 'TCC', 'MSC', 'PHD', 'POSDOC'];
+const porNivel = NIVEIS.map((id) => ({ k: T.levels[id], n: formados.filter((x) => x.level === id).length }));
+const maxNivel = Math.max(...porNivel.map((x) => x.n));
+const ativos = ['postdocs','phd','msc','ic'].reduce((n, k) => n + (active[k]?.length ?? 0), 0);
+
+const comAluno = pubs.filter((x) => x.students.length > 0).length;
+const comDoi = pubs.filter((x) => x.doi).length;
+const ultimos5 = pubs.filter((x) => x.year >= Math.max(...anos) - 4).length;
+const W = 560;
+---
+
+<Base title={T.tab} lang={lang}>
+  <section class="stratum">
+    <div class="wrap">
+      <h1>{T.title}</h1>
+      <p class="lede">{T.lede}</p>
+      <p class="small muted">{T.last} {pubsData._gerado_em}.</p>
+    </div>
+  </section>
+
+  <section class="stratum stratum--sunk">
+    <div class="wrap">
+      <div class="grid g-4 nums">
+        <div><b>{pubs.length}</b><span>{T.nums[0]}</span></div>
+        <div><b>{Math.min(...anos)}–{Math.max(...anos)}</b><span>{T.nums[1]}</span></div>
+        <div><b>{ultimos5}</b><span>{T.nums[2]}</span></div>
+        <div><b>{Math.round(100 * comDoi / pubs.length)}%</b><span>{T.nums[3]}</span></div>
+        <div><b>{estratoA}</b><span>{T.nums[4]}</span></div>
+        <div><b>{comAluno}</b><span>{T.nums[5]}</span></div>
+        <div><b>{formados.length}</b><span>{T.nums[6]}</span></div>
+        <div><b>{ativos}</b><span>{T.nums[7]}</span></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="stratum">
+    <div class="wrap">
+      <h2>{T.perYear}</h2>
+      <svg class="chart" viewBox={`0 0 ${W} 190`} role="img" aria-label={T.perYear}>
+        {porAno.map((d, i) => {
+          const bw = W / porAno.length;
+          const h = (d.n / maxAno) * 140;
+          return (<>
+            <rect x={i * bw + 1.5} y={160 - h} width={bw - 3} height={h}
+                  fill="var(--accent)" opacity={d.k >= 2022 ? .95 : .45}><title>{d.k}: {d.n}</title></rect>
+            {(d.k % 5 === 0 || d.k === Math.max(...anos)) && (
+              <text x={i * bw + bw / 2} y={176} text-anchor="middle"
+                    font-size="9" font-family="var(--mono)" fill="var(--slate)">{d.k}</text>)}
+          </>);
+        })}
+      </svg>
+      <p class="small muted">{T.peak(porAno.reduce((a, b) => (b.n > a.n ? b : a)).k, maxAno, porAno.slice(-2).reduce((s, x) => s + x.n, 0))}</p>
+    </div>
+  </section>
+
+  <section class="stratum stratum--sunk">
+    <div class="wrap grid g-2">
+      <div>
+        <h2>{T.perFac}</h2>
+        <ul class="barras">
+          {porDocente.map(({ f, n }) => (
+            <li>
+              <a href={p(`publications/?doc=${f.id}`)}>
+                <span class="barras__k">{f.name}</span>
+                <span class="barras__b"><i style={`width:${(n / maxDoc) * 100}%`}></i></span>
+                <span class="barras__n mono">{n}</span>
+              </a>
+            </li>))}
+        </ul>
+        <p class="small muted">{T.facNote}</p>
+      </div>
+
+      <div>
+        <h2>{T.training}</h2>
+        <ul class="barras">
+          {porNivel.map(({ k, n }) => (
+            <li><a href={p('people/former-students/')}>
+              <span class="barras__k">{k}</span>
+              <span class="barras__b"><i style={`width:${(n / maxNivel) * 100}%`}></i></span>
+              <span class="barras__n mono">{n}</span>
+            </a></li>))}
+        </ul>
+
+        <h2 style="margin-top:2.5rem">{T.other}</h2>
+        <p class="small muted">{T.otherNote}</p>
+        <ul class="barras">
+          {outrosTipos.map(({ k, n }) => (
+            <li><span>
+              <span class="barras__k">{k}</span>
+              <span class="barras__b"><i style={`width:${(n / nOutros) * 100}%`}></i></span>
+              <span class="barras__n mono">{n}</span>
+            </span></li>))}
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="stratum">
+    <div class="wrap">
+      <h2>{T.qualis}</h2>
+      <p class="muted small">{T.qualisNote(totalQualis, estratoA)}</p>
+      <div class="qbar" style="margin-top:1.5rem">
+        {porQualis.map(({ k, n }) => (
+          <a class="qbar__seg" href={p(`publications/?qualis=${k}`)}
+             style={`flex:${n};--t:${k.startsWith('A') ? 'var(--accent)' : 'var(--slate)'}`}>
+            <span>{k}</span><b>{n}</b>
+          </a>))}
+      </div>
+    </div>
+  </section>
+
+  <section class="stratum stratum--sunk">
+    <div class="wrap">
+      <h2>{T.topics}</h2>
+      <p class="muted small">{T.topicsNote(tax.terms.length)}</p>
+      <ul class="barras duas" style="margin-top:1.5rem">
+        {porTema.map(({ t, n }) => (
+          <li><a href={p(`publications/?tema=${t.id}`)}>
+            <span class="barras__k">{tl(t)}</span>
+            <span class="barras__b"><i style={`width:${(n / maxTema) * 100}%`}></i></span>
+            <span class="barras__n mono">{n}</span>
+          </a></li>))}
+      </ul>
+    </div>
+  </section>
+
+  <section class="stratum">
+    <div class="wrap grid g-3">
+      <div><h2>{projects.projects.length}</h2><p class="small">{T.projects}<br />
+        <a href={p('projects/')}>{T.seeAll}</a></p></div>
+      <div><h2>{awards.awards.length}</h2><p class="small">{T.awards}<br />
+        <a href={p('awards/')}>{T.seeAll}</a></p></div>
+      <div><h2>{areas.areas.length}</h2><p class="small">{T.areas}<br />
+        <a href={p('research/')}>{T.seeAllF ?? T.seeAll}</a></p></div>
+    </div>
+  </section>
+</Base>
+
+<style>
+  .nums { row-gap: 2rem; }
+  .nums b { display: block; font-family: var(--sans); font-size: var(--t-2xl); font-weight: 600; line-height: 1; }
+  .nums span { display: block; font-size: var(--t-xs); color: var(--slate); margin-top: .3rem; font-family: var(--sans); }
+
+  .chart { width: 100%; height: auto; margin: 1.5rem 0 1rem; }
+
+  .barras { list-style: none; padding: 0; margin: 1.25rem 0 0; }
+  .barras.duas { column-count: 2; column-gap: 3rem; }
+  .barras li { margin-bottom: .55rem; break-inside: avoid; }
+  .barras a, .barras > li > span {
+    display: grid; grid-template-columns: 1fr 7rem 2.2rem; gap: .75rem; align-items: center;
+    text-decoration: none; padding: .15rem 0;
+  }
+  .barras a:hover .barras__b i { opacity: 1; }
+  .barras__k { font-family: var(--sans); font-size: var(--t-s); }
+  .barras__b { background: var(--line); height: 7px; border-radius: 100px; overflow: hidden; }
+  .barras__b i { display: block; height: 100%; background: var(--accent); opacity: .8; transition: opacity .2s; }
+  .barras__n { font-size: var(--t-xs); text-align: right; color: var(--slate); }
+
+  .qbar { display: flex; gap: 3px; align-items: stretch; min-height: 62px; }
+  .qbar__seg {
+    background: var(--t); color: var(--paper); text-decoration: none;
+    display: flex; flex-direction: column; justify-content: center; align-items: center;
+    padding: .5rem .2rem; border-radius: 2px; min-width: 2.2rem;
+    font-family: var(--sans); font-size: var(--t-xs); opacity: .85; transition: opacity .2s;
+  }
+  .qbar__seg:hover { opacity: 1; }
+  .qbar__seg b { font-size: var(--t-m); }
+  @media (max-width: 640px) { .barras.duas { column-count: 1; } }
+</style>

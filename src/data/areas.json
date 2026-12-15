@@ -1,0 +1,305 @@
+{
+  "_doc": "As 5 areas de pesquisa. Head-labs validados contra as paginas do site atual: somam exatamente os 10 professores do facet. laser_nm define o acento visual da area.",
+  "areas": [
+    {
+      "id": "computational-physics",
+      "order": 1,
+      "laser_nm": 488,
+      "name_pt": "Física Computacional",
+      "name_en": "Computational Physics",
+      "abbr": "CP",
+      "question_pt": "O que a estrutura atômica de um material determina sobre o que ele é capaz de fazer?",
+      "question_en": "What does a material's atomic structure determine about what it can do?",
+      "heads": [
+        "batista-ronaldo",
+        "oliveira-alan",
+        "matos-matheus"
+      ],
+      "collaborators": [],
+      "lines_pt": [
+        "Estrutura eletrônica",
+        "Dinâmica molecular"
+      ],
+      "lines_en": [
+        "Electronic structure",
+        "Molecular dynamics"
+      ],
+      "what_pt": "Simulamos materiais a partir dos primeiros princípios, sem parâmetros ajustados a experimentos. Usamos teoria do funcional da densidade para obter estrutura eletrônica, e dinâmica molecular para acompanhar como átomos se movem e se organizam ao longo do tempo.",
+      "what_en": "We simulate materials from first principles, with no parameters fitted to experiments. We use density functional theory to obtain electronic structure, and molecular dynamics to follow how atoms move and organize over time.",
+      "applications_pt": [
+        "Materiais bidimensionais — grafeno, dicalcogenetos, materiais magnéticos",
+        "Sistemas auto-organizados",
+        "Nanotecnologia",
+        "Ciência de materiais",
+        "Biofísica",
+        "Eletrônica orgânica e células solares"
+      ],
+      "applications_en": [
+        "Two-dimensional materials — graphene, dichalcogenides, magnetic materials",
+        "Self-organized systems",
+        "Nanotechnology",
+        "Materials science",
+        "Biophysics",
+        "Organic electronics and solar cells"
+      ],
+      "terms": [
+        "dft",
+        "molecular-dynamics",
+        "hpc",
+        "2d-materials",
+        "electronic-properties",
+        "phonons",
+        "minibands",
+        "moire",
+        "self-assembly",
+        "organic-electronics",
+        "magnetic-properties"
+      ],
+      "facilities": [
+        "dinamo"
+      ],
+      "image": null
+    },
+    {
+      "id": "raman-spectroscopy",
+      "order": 2,
+      "laser_nm": 532,
+      "name_pt": "Espectroscopia Raman e Fotoluminescência",
+      "name_en": "Raman Spectroscopy and Photoluminescence",
+      "abbr": "RS",
+      "question_pt": "O que a luz espalhada por um material revela sobre suas vibrações, seus defeitos e seus elétrons?",
+      "question_en": "What does scattered light reveal about a material's vibrations, defects and electrons?",
+      "heads": [
+        "pimenta-marcos",
+        "soares-jaqueline",
+        "brant-juliana"
+      ],
+      "collaborators": [
+        "batista-ronaldo",
+        "oliveira-alan",
+        "matos-matheus"
+      ],
+      "lines_pt": [
+        "Espalhamento Raman",
+        "Fotoluminescência"
+      ],
+      "lines_en": [
+        "Raman scattering",
+        "Photoluminescence"
+      ],
+      "what_pt": "O espalhamento Raman é uma técnica não destrutiva que devolve a impressão digital vibracional de um material. A fotoluminescência mede a luz que o material emite depois de absorver fótons, revelando estrutura de bandas, estados de defeito e propriedades excitônicas.",
+      "what_en": "Raman scattering is a non-destructive technique that returns the vibrational fingerprint of a material. Photoluminescence measures the light a material emits after absorbing photons, revealing band structure, defect states and excitonic properties.",
+      "applications_pt": [
+        "Caracterização de nanomateriais — grafeno, nanotubos, nanoestruturas",
+        "Transições de fase e deformação em cristais",
+        "Sistemas biológicos, biomoléculas e marcadores de doença",
+        "Física de semicondutores",
+        "Pontos quânticos e nanofios",
+        "Bioimagem e sensoriamento"
+      ],
+      "applications_en": [
+        "Characterization of nanomaterials — graphene, nanotubes, nanostructures",
+        "Phase transitions and strain in crystals",
+        "Biological systems, biomolecules and disease markers",
+        "Semiconductor physics",
+        "Quantum dots and nanowires",
+        "Bioimaging and sensing"
+      ],
+      "terms": [
+        "raman",
+        "photoluminescence",
+        "2d-materials",
+        "tmd",
+        "excitons",
+        "phonons",
+        "defects",
+        "strain",
+        "optical-properties",
+        "nanowires",
+        "photonics",
+        "sensors"
+      ],
+      "facilities": [],
+      "image": null
+    },
+    {
+      "id": "scanning-probe-microscopy",
+      "order": 3,
+      "laser_nm": 633,
+      "name_pt": "Microscopia de Varredura por Sonda",
+      "name_en": "Scanning Probe Microscopy",
+      "abbr": "SPM",
+      "question_pt": "O que se aprende ao tocar uma superfície com uma ponta de poucos átomos?",
+      "question_en": "What can you learn by touching a surface with a tip a few atoms wide?",
+      "heads": [
+        "barboza-ana-paula",
+        "prado-mariana"
+      ],
+      "collaborators": [
+        "batista-ronaldo",
+        "oliveira-alan",
+        "matos-matheus"
+      ],
+      "lines_pt": [
+        "Caracterização de materiais 2D por SPM",
+        "Caracterização de células e tecidos cancerosos por SPM"
+      ],
+      "lines_en": [
+        "SPM characterization of 2D materials",
+        "SPM characterization of cancer cells and tissues"
+      ],
+      "what_pt": "SPM é o nome genérico de uma família de técnicas que usam uma sonda mecânica para medir grandezas físicas em uma superfície. Além da morfologia em alta resolução, a técnica dá acesso a dureza, viscoelasticidade e propriedades magnéticas e elétricas — e permite modificar a amostra com a própria ponta.",
+      "what_en": "SPM is the generic name for a family of techniques that use a mechanical probe to measure physical quantities on a surface. Beyond high-resolution morphology, it gives access to hardness, viscoelasticity and magnetic and electrical properties — and allows the sample to be modified with the tip itself.",
+      "applications_pt": [
+        "Propriedades eletromecânicas e magnéticas de materiais esfoliáveis — grafeno, MoS₂, nitreto de boro e talco",
+        "Otimização de materiais 2D para dispositivos eletrônicos",
+        "Propriedades mecânicas de tecidos saudáveis e doentes",
+        "Câncer de mama e de próstata; células tumorais de bexiga"
+      ],
+      "applications_en": [
+        "Electromechanical and magnetic properties of exfoliable materials — graphene, MoS₂, boron nitride and talc",
+        "Optimization of 2D materials for electronic devices",
+        "Mechanical properties of healthy and diseased tissues",
+        "Breast and prostate cancer; bladder tumor cells"
+      ],
+      "terms": [
+        "spm",
+        "afm",
+        "2d-materials",
+        "talc",
+        "hbn",
+        "tmd",
+        "exfoliation",
+        "mechanical-properties",
+        "electromechanical",
+        "defects",
+        "interfaces",
+        "cancer-diagnosis",
+        "biological-systems"
+      ],
+      "facilities": [],
+      "image": null
+    },
+    {
+      "id": "films-and-surfaces",
+      "order": 4,
+      "laser_nm": 785,
+      "name_pt": "Filmes e Superfícies",
+      "name_en": "Films and Surfaces",
+      "abbr": "FS",
+      "lab": "LED — Laboratório de Eletroquímica e Difusão",
+      "lab_en": "LED — Electrochemistry and Diffusion Laboratory",
+      "question_pt": "Como controlar as propriedades de um material atuando apenas na sua superfície?",
+      "question_en": "How do you control a material's properties by acting only on its surface?",
+      "heads": [
+        "manhabosco-taise",
+        "batista-ronaldo",
+        "oliveira-alan"
+      ],
+      "collaborators": [
+        "matos-matheus"
+      ],
+      "lines_pt": [
+        "Filmes finos e ultrafinos cerâmicos, poliméricos e metálicos",
+        "Cerâmicas para aplicações magnéticas"
+      ],
+      "lines_en": [
+        "Ceramic, polymeric and metallic thin and ultrathin films",
+        "Ceramics for magnetic applications"
+      ],
+      "what_pt": "O Laboratório de Eletroquímica e Difusão trabalha com deposição e caracterização de filmes finos. As técnicas incluem eletrodeposição, espectroscopia de impedância eletroquímica, evaporação por feixe de elétrons e estudos de difusão.",
+      "what_en": "The Electrochemistry and Diffusion Laboratory works on the deposition and characterization of thin films. Techniques include electrodeposition, electrochemical impedance spectroscopy, electron-beam evaporation and diffusion studies.",
+      "applications_pt": [
+        "Eletrodeposição de hidroxiapatita com incorporação de nanoestruturas",
+        "Deposição de carbono tipo diamante (DLC)",
+        "Polianilina com incorporação de nanoestruturas",
+        "Produção e caracterização de cerâmicas de BiFeO₃ dopadas"
+      ],
+      "applications_en": [
+        "Electrodeposition of hydroxyapatite incorporating nanostructures",
+        "Deposition of diamond-like carbon (DLC)",
+        "Polyaniline incorporating nanostructures",
+        "Production and characterization of doped BiFeO₃ ceramics"
+      ],
+      "terms": [
+        "thin-films",
+        "electrodeposition",
+        "eis",
+        "ebeam",
+        "diffusion",
+        "interfaces",
+        "dlc",
+        "hydroxyapatite",
+        "polyaniline",
+        "bifeo3",
+        "corrosion",
+        "biophysics",
+        "magnetic-properties"
+      ],
+      "facilities": [
+        "led"
+      ],
+      "image": null
+    },
+    {
+      "id": "nanomaterials",
+      "order": 5,
+      "laser_nm": 405,
+      "name_pt": "Crescimento e Síntese de Nanomateriais",
+      "name_en": "Nanomaterials Growth and Synthesis",
+      "abbr": "NGS",
+      "question_pt": "Como crescer um material com a estrutura exata que a aplicação exige?",
+      "question_en": "How do you grow a material with exactly the structure the application needs?",
+      "heads": [
+        "almeida-ive"
+      ],
+      "collaborators": [
+        "batista-ronaldo",
+        "oliveira-alan",
+        "matos-matheus"
+      ],
+      "lines_pt": [
+        "Crescimento por CVD",
+        "Síntese de nanoestruturas"
+      ],
+      "lines_en": [
+        "CVD growth",
+        "Synthesis of nanostructures"
+      ],
+      "what_pt": "O crescimento controlado é o que permite criar materiais com estrutura e propriedades sob medida. A deposição química em fase vapor é o método principal do laboratório, com controle preciso de espessura e composição a partir da decomposição de precursores gasosos sobre um substrato.",
+      "what_en": "Controlled growth is what makes it possible to create materials with tailored structure and properties. Chemical vapor deposition is the laboratory's main method, with precise control of thickness and composition through the decomposition of gaseous precursors on a substrate.",
+      "applications_pt": [
+        "Materiais 2D — dicalcogenetos, grafeno e outros esfoliáveis",
+        "Nanofios e nanotubos para sensores, transistores e armazenamento de energia",
+        "Nanopartículas e pontos quânticos para catálise",
+        "Nanodispositivos e nanomembranas suspensas em contato com líquidos",
+        "Nanocelulose para eletrônica flexível, energia e compósitos"
+      ],
+      "applications_en": [
+        "2D materials — dichalcogenides, graphene and other exfoliable materials",
+        "Nanowires and nanotubes for sensors, transistors and energy storage",
+        "Nanoparticles and quantum dots for catalysis",
+        "Nanodevices and suspended nanomembranes in contact with liquids",
+        "Nanocellulose for flexible electronics, energy and composites"
+      ],
+      "terms": [
+        "cvd",
+        "2d-materials",
+        "tmd",
+        "graphene",
+        "nanocellulose",
+        "nanowires",
+        "quantum-dots",
+        "doping",
+        "sensors",
+        "energy",
+        "nanoelectronics",
+        "photonics"
+      ],
+      "facilities": [
+        "cvd-lab"
+      ],
+      "image": null
+    }
+  ]
+}

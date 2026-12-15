@@ -1,0 +1,48 @@
+{
+  "_doc": "Carrossel da página inicial. As IMAGENS são lidas automaticamente de public/media/carrossel/ (jpg, jpeg, png, webp, gif): basta colocar o arquivo lá. Ordem: nome do arquivo, do maior para o menor — comece o nome com a data (ex.: 2025-05-...) e as mais novas aparecem primeiro. Legenda e link são OPCIONAIS: acrescente uma entrada em 'itens' com o nome exato do arquivo. Sem entrada, a imagem passa sem legenda. Para tirar uma imagem, apague o arquivo da pasta.",
+  "intervalo_s": 4,
+  "itens": {
+    "2025-05-pssrrl-capa-ouro-prata.jpg": {
+      "rotulo_pt": "Capa · physica status solidi (RRL) · 2025",
+      "rotulo_en": "Cover · physica status solidi (RRL) · 2025",
+      "legenda_pt": "Anisotropic Optical Response of Gold–Silver Alloys — H. M. L. Carvalho, R. W. Nunes, M. J. S. Matos, M. R. S. Dias, A. T. Bezerra. Capa do vol. 19, n. 5.",
+      "legenda_en": "Anisotropic Optical Response of Gold–Silver Alloys — H. M. L. Carvalho, R. W. Nunes, M. J. S. Matos, M. R. S. Dias, A. T. Bezerra. Cover of vol. 19, issue 5.",
+      "link": null
+    },
+    "2024-07-nanoscale-capa-mos2.jpg": {
+      "rotulo_pt": "Capa · Nanoscale · 2024",
+      "rotulo_en": "Cover · Nanoscale · 2024",
+      "legenda_pt": "Disentangling doping and strain effects at defects of grown MoS₂ monolayers with nano-optical spectroscopy — L. M. Malard et al. Capa do vol. 16, n. 27.",
+      "legenda_en": "Disentangling doping and strain effects at defects of grown MoS₂ monolayers with nano-optical spectroscopy — L. M. Malard et al. Cover of vol. 16, issue 27.",
+      "link": "https://doi.org/10.1039/d4nr00837e"
+    },
+    "itacolumi.jpg": {
+      "rotulo_pt": "Subida do Itacolumi",
+      "rotulo_en": "UFOP · Ouro Preto · 2026",
+      "legenda_pt": "Estudantes e professores do grupo Nano subiram o pico do Itacolumi em uma atividade de integração e exercícios.",
+      "legenda_en": "Students and professors from the Nano group climbed Itacolumi Peak as part of a team-building and exercise activity.",
+      "link": null
+    },
+    "2024-10-small-wse2-vanadio.jpg": {
+      "rotulo_pt": "Artigo · Small · 2024",
+      "rotulo_en": "Article · Small · 2024",
+      "legenda_pt": "Giant Valley Zeeman Splitting in Vanadium-Doped WSe₂ Monolayers — fator g gigante em monocamadas de WSe₂ dopadas com vanádio, com cálculos ab initio do NANO.",
+      "legenda_en": "Giant Valley Zeeman Splitting in Vanadium-Doped WSe₂ Monolayers — giant g-factors in vanadium-doped WSe₂ monolayers, with ab initio calculations from NANO.",
+      "link": "https://doi.org/10.1002/smll.202405434"
+    },
+    "2024-04-cpl-n6-gaiolas.jpg": {
+      "rotulo_pt": "Artigo · Chemical Physics Letters · 2024",
+      "rotulo_en": "Article · Chemical Physics Letters · 2024",
+      "legenda_pt": "Predicting molecular crystals of polynitrogen (N₆) structures with cage-like geometries using ab initio evolutionary algorithm — W. D. Freitas, M. S. C. Mazzoni, M. J. S. Matos, B. R. L. Galvão.",
+      "legenda_en": "Predicting molecular crystals of polynitrogen (N₆) structures with cage-like geometries using ab initio evolutionary algorithm — W. D. Freitas, M. S. C. Mazzoni, M. J. S. Matos, B. R. L. Galvão.",
+      "link": "https://doi.org/10.1016/j.cplett.2024.141262"
+    },
+    "2025-11-livro-minas-bahia-poesia.jpg": {
+      "rotulo_pt": "Livro · Poesia · 2025",
+      "rotulo_en": "Book · Poetry · 2025",
+      "legenda_pt": "“Minas, Bahia & Poesia”, de Mário Mazzoni e Matheus Matos: poemas sobre amor, memória, tempo e território. A arrecadação vai para uma ONG de resgate animal — à venda na Amazon.",
+      "legenda_en": "“Minas, Bahia & Poesia” by Mário Mazzoni and Matheus Matos: poems about love, memory, time and place (in Portuguese). Proceeds go to an animal rescue NGO — available on Amazon.",
+      "link": "https://www.amazon.com.br/dp/B0G1L4MLLC"
+    }
+  }
+}

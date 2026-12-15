@@ -1,0 +1,8 @@
+---
+import V from '../../views/research/Area.astro';
+import areas from '../../data/areas.json';
+export function getStaticPaths() {
+  return areas.areas.map((a) => ({ params: { area: a.id }, props: { a } }));
+}
+---
+<V a={Astro.props.a} lang="pt" />

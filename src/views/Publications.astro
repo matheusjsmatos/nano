@@ -1,0 +1,234 @@
+---
+import Base from '../layouts/Base.astro';
+import pubsData from '../data/publications.json';
+import people from '../data/people.json';
+import tax from '../data/taxonomy.json';
+import { useLang } from '../i18n.js';
+
+const { lang = 'pt' } = Astro.props;
+const { href: p } = useLang(lang);
+const en = lang === 'en';
+const term = (id) => tax.terms.find((t) => t.id === id);
+const tl = (t) => (en ? t.en : t.pt);
+const T = en ? {
+  title: 'Publications',
+  lede: (n, a, b, d, s) => `${n} journal articles between ${a} and ${b}, extracted from the group's Lattes CVs. ${d} have a DOI and ${s} were co-authored by current or former NANO students.`,
+  search: 'Search by title, author, journal or topic', searchAria: 'Search',
+  fac: 'Professor', year: 'Year', topic: 'Topic', all: 'all', student: 'only with group students', clear: 'Clear',
+  badge: 'current or former group student', empty: 'No article matches the filters.',
+  note: (o) => `This list includes journal articles only. The group's database also holds ${o} full conference papers and extended abstracts, not shown here. Data generated from the Lattes CVs via scriptLattes and deduplicated by DOI. Marcos Pimenta, collaborating professor, is not indexed by the group's scriptLattes, but appears among the authors of the papers he co-signs.`,
+  prod: 'See production indicators',
+  cAll: '{n} articles', cSome: '{n} of {t} articles',
+} : {
+  title: 'Publicações',
+  lede: (n, a, b, d, s) => `${n} artigos em periódicos entre ${a} e ${b}, extraídos dos currículos Lattes do grupo. ${d} têm DOI e ${s} foram assinados por estudantes ou ex-alunos do NANO.`,
+  search: 'Buscar por título, autor, periódico ou tema', searchAria: 'Buscar',
+  fac: 'Docente', year: 'Ano', topic: 'Tema', all: 'todos', student: 'só com aluno do grupo', clear: 'Limpar',
+  badge: 'estudante ou ex-aluno do grupo', empty: 'Nenhum artigo corresponde aos filtros.',
+  note: (o) => `Esta lista traz apenas artigos em periódicos. A base do grupo contém ainda ${o} trabalhos completos em congressos e resumos expandidos, que não entram aqui. Dados gerados a partir dos currículos Lattes via scriptLattes e deduplicados por DOI. Marcos Pimenta, professor colaborador, não é indexado pelo scriptLattes do grupo, mas aparece entre os autores dos trabalhos que coassina.`,
+  prod: 'Ver indicadores de produção',
+  cAll: '{n} artigos', cSome: '{n} de {t} artigos',
+};
+
+// Esta seção considera apenas ARTIGOS EM PERIÓDICO. Trabalhos de congresso e
+// resumos expandidos existem na base e podem ganhar seção própria depois.
+const ARTIGO = new Set(['artigoEmPeriodico', 'artigoAceito']);
+const ESTRATO = /^(A[1-4]|B[1-5]|C|NP)$/;
+
+const todos = pubsData.publications;
+const pubs = todos
+  .filter((x) => ARTIGO.has(x.type))
+  .map((x) => ({ ...x, qualis: x.qualis && ESTRATO.test(x.qualis.trim()) ? x.qualis.trim() : null }));
+
+const outros = todos.length - pubs.length;
+
+const anos = [...new Set(pubs.map((x) => x.year))].sort((a, b) => b - a);
+const estratos = ['A1','A2','A3','A4','B1','B2','B3','B4','B5','C']
+  .filter((e) => pubs.some((x) => x.qualis === e));
+
+const docentes = people.faculty
+  .map((f) => ({ ...f, n: pubs.filter((x) => x.faculty.includes(f.id)).length }))
+  .filter((f) => f.n > 0).sort((a, b) => b.n - a.n);
+
+const termosUsados = [...new Set(pubs.flatMap((x) => x.terms))]
+  .map((id) => ({ t: term(id), n: pubs.filter((x) => x.terms.includes(id)).length }))
+  .filter((x) => x.t).sort((a, b) => b.n - a.n);
+
+const comDoi = pubs.filter((x) => x.doi).length;
+const comAluno = pubs.filter((x) => x.students.length > 0).length;
+
+const idx = (x) =>
+  [x.title, x.venue, x.authors.join(' '), x.year,
+   x.terms.map((t) => [term(t)?.pt, term(t)?.en].filter(Boolean).join(' ')).join(' '),
+   x.students.map((s) => s.name).join(' ')].join(' ').toLowerCase();
+---
+
+<Base title={T.title} lang={lang}>
+  <section class="stratum">
+    <div class="wrap">
+      <h1>{T.title}</h1>
+      <p class="lede">{T.lede(pubs.length, Math.min(...anos), Math.max(...anos), comDoi, comAluno)}</p>
+
+      <div class="filtros">
+        <input type="search" id="q" placeholder={T.search} aria-label={T.searchAria} />
+
+        <div class="fgrupo">
+          <label for="fdoc">{T.fac}</label>
+          <select id="fdoc">
+            <option value="">{T.all}</option>
+            {docentes.map((f) => <option value={f.id}>{f.name} ({f.n})</option>)}
+          </select>
+        </div>
+
+        <div class="fgrupo">
+          <label for="fano">{T.year}</label>
+          <select id="fano"><option value="">{T.all}</option>{anos.map((a) => <option value={a}>{a}</option>)}</select>
+        </div>
+
+        <div class="fgrupo">
+          <label for="fqualis">Qualis</label>
+          <select id="fqualis"><option value="">{T.all}</option>{estratos.map((e) => <option value={e}>{e}</option>)}</select>
+        </div>
+
+        <div class="fgrupo">
+          <label for="ftema">{T.topic}</label>
+          <select id="ftema">
+            <option value="">{T.all}</option>
+            {termosUsados.map(({ t, n }) => <option value={t.id}>{tl(t)} ({n})</option>)}
+          </select>
+        </div>
+
+        <label class="fcheck"><input type="checkbox" id="faluno" /> {T.student}</label>
+        <button class="iconbtn" id="limpar">{T.clear}</button>
+      </div>
+
+      <p class="muted small" id="contagem" aria-live="polite" style="margin-top:1rem" data-all={T.cAll} data-some={T.cSome}></p>
+    </div>
+  </section>
+
+  <section class="stratum stratum--sunk">
+    <div class="wrap">
+      <ol class="pubs" id="lista">
+        {pubs.map((x) => (
+          <li class="pub"
+              data-ano={x.year}
+              data-doc={x.faculty.join(' ')}
+              data-qualis={x.qualis ?? ''}
+              data-tema={x.terms.join(' ')}
+              data-aluno={x.students.length > 0 ? '1' : '0'}
+              data-idx={idx(x)}>
+            <div class="pub__meta">
+              <span class="mono">{x.year}</span>
+              {x.qualis && <span class="q">Qualis {x.qualis}</span>}
+            </div>
+            <h3 class="pub__title">
+              {x.url ? <a href={x.url} rel="noopener">{x.title}</a> : x.title}
+            </h3>
+            <p class="pub__aut">{x.authors.join(' · ')}</p>
+            {x.venue && <p class="pub__ven">{x.venue}</p>}
+            <div class="pub__foot">
+              {x.doi && <a class="mono doi" href={x.url} rel="noopener">{x.doi}</a>}
+              {x.students.map((s) => <span class="badge" title={T.badge}>{s.name}</span>)}
+              {x.terms.slice(0, 3).map((id) => {
+                const t = term(id);
+                return t && <a class="chip" href={p(`topics/${t.id}/`)}>{tl(t)}</a>;
+              })}
+            </div>
+          </li>
+        ))}
+      </ol>
+      <p class="empty" id="vazio" style="display:none">{T.empty}</p>
+    </div>
+  </section>
+
+  <section class="stratum">
+    <div class="wrap">
+      <p class="small muted" style="max-width:70ch">{T.note(outros)}</p>
+      <p style="margin-top:1rem"><a href={p('producao/')}>{T.prod}</a></p>
+    </div>
+  </section>
+</Base>
+
+<script is:inline>
+  const $ = (s) => document.querySelector(s);
+  const itens = [...document.querySelectorAll('.pub')];
+  const ctrl = ['#q', '#fdoc', '#fano', '#fqualis', '#ftema', '#faluno'].map($);
+
+  function aplicar() {
+    const q = $('#q').value.trim().toLowerCase();
+    const doc = $('#fdoc').value, ano = $('#fano').value;
+    const qual = $('#fqualis').value, tema = $('#ftema').value, aluno = $('#faluno').checked;
+    let n = 0;
+    for (const el of itens) {
+      const d = el.dataset;
+      const ok =
+        (!q || d.idx.includes(q)) &&
+        (!doc || d.doc.split(' ').includes(doc)) &&
+        (!ano || d.ano === ano) &&
+        (!qual || d.qualis === qual) &&
+        (!tema || d.tema.split(' ').includes(tema)) &&
+        (!aluno || d.aluno === '1');
+      el.style.display = ok ? '' : 'none';
+      if (ok) n++;
+    }
+    const c = $('#contagem');
+    c.textContent = (n === itens.length ? c.dataset.all : c.dataset.some)
+      .replace('{n}', n).replace('{t}', itens.length);
+    $('#vazio').style.display = n ? 'none' : '';
+  }
+
+  ctrl.forEach((c) => { c.addEventListener('input', aplicar); c.addEventListener('change', aplicar); });
+  $('#limpar').addEventListener('click', () => {
+    $('#q').value = ''; $('#faluno').checked = false;
+    ['#fdoc', '#fano', '#fqualis', '#ftema'].forEach((s) => ($(s).value = ''));
+    aplicar();
+  });
+
+  const u = new URLSearchParams(location.search);
+  for (const [k, sel] of [['doc', '#fdoc'], ['ano', '#fano'], ['tema', '#ftema'], ['qualis', '#fqualis']])
+    if (u.get(k)) $(sel).value = u.get(k);
+  aplicar();
+</script>
+
+<style>
+  .filtros {
+    display: flex; flex-wrap: wrap; gap: .75rem 1rem; align-items: flex-end;
+    margin-top: 2rem; padding-bottom: 1.25rem; border-bottom: 1px solid var(--line);
+  }
+  .filtros input[type='search'] {
+    flex: 1 1 22rem; font-family: var(--sans); font-size: var(--t-s);
+    padding: .6rem .8rem; border: 1px solid var(--line-firm); border-radius: 2px;
+    background: var(--paper-lift); color: var(--graphite);
+  }
+  .fgrupo { display: flex; flex-direction: column; gap: .25rem; }
+  .fgrupo label { font-family: var(--sans); font-size: var(--t-xs); color: var(--slate); }
+  .fgrupo select {
+    font-family: var(--sans); font-size: var(--t-s); padding: .5rem .6rem;
+    border: 1px solid var(--line); border-radius: 2px;
+    background: var(--paper-lift); color: var(--graphite); max-width: 15rem;
+  }
+  .fcheck { font-family: var(--sans); font-size: var(--t-s); display: flex; align-items: center; gap: .4rem; }
+
+  .pubs { list-style: none; padding: 0; margin: 0; }
+  .pub { padding: 1.4rem 0; border-bottom: 1px solid var(--line); }
+  .pub__meta {
+    display: flex; gap: .9rem; align-items: center; flex-wrap: wrap;
+    font-family: var(--sans); font-size: var(--t-xs); color: var(--slate);
+  }
+  .pub__meta .q {
+    border: 1px solid var(--line-firm); border-radius: 100px; padding: .1rem .5rem;
+    font-weight: 600; color: var(--graphite);
+  }
+  .pub__title { font-size: var(--t-m); margin: .35rem 0 .3rem; line-height: 1.3; }
+  .pub__title a { text-decoration: none; }
+  .pub__title a:hover { text-decoration: underline; }
+  .pub__aut { font-size: var(--t-xs); color: var(--slate); margin: 0 0 .2rem; max-width: none; }
+  .pub__ven { font-family: var(--sans); font-size: var(--t-xs); margin: 0; max-width: none; }
+  .pub__foot { display: flex; flex-wrap: wrap; gap: .4rem; align-items: center; margin-top: .6rem; }
+  .doi { font-size: var(--t-xs); color: var(--slate); text-decoration: none; }
+  .doi:hover { color: var(--graphite); }
+  .badge {
+    font-family: var(--sans); font-size: var(--t-xs); padding: .25rem .55rem;
+    border-radius: 100px; background: var(--accent); color: var(--paper); line-height: 1;
+  }
+</style>

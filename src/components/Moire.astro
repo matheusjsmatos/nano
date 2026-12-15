@@ -1,0 +1,36 @@
+---
+// Duas redes hexagonais sobrepostas com pequeno ângulo de torção.
+// É o padrão de moiré real: o mesmo fenômeno que o grupo estuda em heteroestruturas.
+const { twist = 6.2 } = Astro.props;
+---
+<div class="hero__art" aria-hidden="true">
+  <svg viewBox="0 0 1200 700" preserveAspectRatio="xMidYMid slice" role="presentation">
+    <defs>
+      <pattern id="lat" width="34" height="58.89" patternUnits="userSpaceOnUse">
+        <path d="M17 0 L34 9.81 L34 29.44 L17 39.26 L0 29.44 L0 9.81 Z" fill="none"
+              stroke="currentColor" stroke-width="1"/>
+        <path d="M17 39.26 L34 49.07 L34 68.7 M17 39.26 L0 49.07 L0 68.7" fill="none"
+              stroke="currentColor" stroke-width="1"/>
+      </pattern>
+      <radialGradient id="vig" cx="28%" cy="62%" r="82%">
+        <stop offset="0%" stop-color="#fff" stop-opacity="1"/>
+        <stop offset="100%" stop-color="#fff" stop-opacity="0"/>
+      </radialGradient>
+      <mask id="fade"><rect width="1200" height="700" fill="url(#vig)"/></mask>
+    </defs>
+    <g mask="url(#fade)" class="moire">
+      <rect width="1600" height="1000" x="-200" y="-150" fill="url(#lat)" class="l1"/>
+      <rect width="1600" height="1000" x="-200" y="-150" fill="url(#lat)" class="l2"
+            style={`transform-origin:600px 350px; transform:rotate(${twist}deg)`}/>
+    </g>
+  </svg>
+</div>
+<style>
+  .hero__art { color: var(--graphite); opacity: .17; pointer-events: none; }
+  .l2 { animation: twist 46s ease-in-out infinite alternate; }
+  @keyframes twist {
+    from { transform: rotate(4.4deg); }
+    to   { transform: rotate(8.6deg); }
+  }
+  @media (prefers-reduced-motion: reduce) { .l2 { animation: none; } }
+</style>

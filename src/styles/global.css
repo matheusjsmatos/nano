@@ -1,0 +1,268 @@
+/* ==========================================================================
+   NANO — sistema visual
+   Cores de acento = linhas de laser de excitação Raman (405/488/532/633/785 nm).
+   Cada área de pesquisa recebe o comprimento de onda correspondente.
+   Estrutura = estratos de heteroestrutura: camadas com deslocamento visível.
+   ========================================================================== */
+
+@import url('https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600;700&family=IBM+Plex+Serif:ital,wght@0,400;0,600;1,400&display=swap');
+
+:root {
+  /* superfícies */
+  --paper:      #EDEBE6;
+  --paper-sunk: #E4E1DA;
+  --paper-lift: #F5F3EF;
+  --graphite:   #1A1C1B;
+  --slate:      #5C6260;
+  --line:       rgba(26, 28, 27, 0.14);
+  --line-firm:  rgba(26, 28, 27, 0.30);
+
+  /* linhas de laser */
+  --nm-405: #6B4FD6;
+  --nm-488: #2D6EE8;
+  --nm-532: #1F9D55;
+  --nm-633: #D93A28;
+  --nm-785: #8E1B12;
+
+  --accent: var(--nm-488);
+
+  /* tipografia */
+  --sans:  'IBM Plex Sans', system-ui, sans-serif;
+  --serif: 'IBM Plex Serif', Georgia, serif;
+  --mono:  'IBM Plex Mono', ui-monospace, monospace;
+
+  /* escala: 1.25 (terça maior) */
+  --t-xs: 0.8rem;
+  --t-s:  0.9rem;
+  --t-m:  1rem;
+  --t-l:  1.25rem;
+  --t-xl: 1.563rem;
+  --t-2xl: 1.953rem;
+  --t-3xl: 2.441rem;
+  --t-4xl: 3.815rem;
+
+  --gut: clamp(1.25rem, 4vw, 3.5rem);
+  --stack: clamp(3.5rem, 8vw, 7rem);
+  --measure: 64ch;
+}
+
+[data-theme='dark'] {
+  --paper:      #161817;
+  --paper-sunk: #101211;
+  --paper-lift: #1F2220;
+  --graphite:   #E8E6E1;
+  --slate:      #9AA09D;
+  --line:       rgba(232, 230, 225, 0.16);
+  --line-firm:  rgba(232, 230, 225, 0.34);
+  --nm-633: #FF6A58;
+  --nm-785: #E2564A;
+  --nm-488: #6FA0FF;
+  --nm-532: #4FC47F;
+  --nm-405: #A78FFF;
+}
+
+* { box-sizing: border-box; }
+
+html { -webkit-text-size-adjust: 100%; scroll-behavior: smooth; }
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after { animation-duration: .001ms !important; animation-iteration-count: 1 !important; transition-duration: .001ms !important; }
+}
+
+body {
+  margin: 0;
+  background: var(--paper);
+  color: var(--graphite);
+  font-family: var(--serif);
+  font-size: var(--t-m);
+  line-height: 1.65;
+  font-feature-settings: 'kern', 'liga';
+  -webkit-font-smoothing: antialiased;
+}
+
+h1, h2, h3, h4, .sans { font-family: var(--sans); font-weight: 600; line-height: 1.12; letter-spacing: -0.02em; }
+h1 { font-size: var(--t-3xl); margin: 0 0 .5em; }
+h2 { font-size: var(--t-2xl); margin: 0 0 .6em; }
+h3 { font-size: var(--t-l); margin: 0 0 .5em; }
+p  { max-width: var(--measure); margin: 0 0 1em; }
+
+a { color: inherit; text-decoration-color: var(--line-firm); text-underline-offset: .2em; }
+a:hover { text-decoration-color: currentColor; }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: 2px; }
+
+.mono { font-family: var(--mono); font-size: .85em; font-variant-numeric: tabular-nums; }
+
+/* ---- layout ---- */
+.wrap { width: min(100% - calc(var(--gut) * 2), 1240px); margin-inline: auto; }
+.stratum { padding-block: var(--stack); border-top: 1px solid var(--line); position: relative; }
+.stratum--sunk { background: var(--paper-sunk); }
+.stratum:first-of-type { border-top: 0; }
+
+/* deslocamento de registro: a marca de camada da heteroestrutura */
+.stratum > .wrap > .offset { margin-left: clamp(0px, 4vw, 72px); }
+
+.grid { display: grid; gap: clamp(1.5rem, 3vw, 2.5rem); }
+.g-2 { grid-template-columns: repeat(auto-fit, minmax(min(100%, 22rem), 1fr)); }
+.g-3 { grid-template-columns: repeat(auto-fill, minmax(min(100%, 17rem), 1fr)); }
+.g-4 { grid-template-columns: repeat(auto-fill, minmax(min(100%, 13rem), 1fr)); }
+
+.lede { font-size: var(--t-l); line-height: 1.5; max-width: 54ch; }
+.muted { color: var(--slate); }
+.small { font-size: var(--t-s); }
+
+/* ---- skip link ---- */
+.skip { position: absolute; left: -9999px; }
+.skip:focus { left: var(--gut); top: .5rem; z-index: 99; background: var(--graphite); color: var(--paper); padding: .6rem 1rem; }
+
+/* ---- header ---- */
+.hdr { position: sticky; top: 0; z-index: 40; background: color-mix(in srgb, var(--paper) 88%, transparent); backdrop-filter: blur(10px); border-bottom: 1px solid var(--line); }
+.hdr__in { display: flex; align-items: center; gap: 1.5rem; min-height: 62px; }
+.wordmark { font-family: var(--sans); font-weight: 700; font-size: 1.15rem; letter-spacing: .06em; text-decoration: none; display: flex; align-items: baseline; gap: .55rem; }
+.wordmark small { font-weight: 400; font-size: .68rem; letter-spacing: .02em; color: var(--slate); }
+.nav { margin-left: auto; display: flex; gap: 1.35rem; font-family: var(--sans); font-size: var(--t-s); }
+.nav a { text-decoration: none; padding: .3rem 0; border-bottom: 2px solid transparent; }
+.nav a[aria-current='page'], .nav a:hover { border-bottom-color: var(--accent); }
+.hdr__tools { display: flex; gap: .5rem; align-items: center; }
+.iconbtn { background: none; border: 1px solid var(--line); color: inherit; font-family: var(--sans); font-size: var(--t-xs); padding: .3rem .6rem; cursor: pointer; border-radius: 2px; }
+.iconbtn:hover { border-color: var(--line-firm); }
+
+.burger { display: none; }
+@media (max-width: 900px) {
+  .nav { display: none; }
+  .burger { display: block; margin-left: auto; }
+  .nav--open {
+    display: flex; position: fixed; inset: 62px 0 0; background: var(--paper);
+    flex-direction: column; gap: 0; padding: var(--gut); font-size: var(--t-xl); overflow-y: auto;
+  }
+  .nav--open a { padding: .7rem 0; border-bottom: 1px solid var(--line); }
+}
+
+/* ---- hero ---- */
+.hero { position: relative; min-height: min(76vh, 640px); display: grid; align-items: end; overflow: hidden; border-bottom: 1px solid var(--line); }
+.hero__art { position: absolute; inset: 0; z-index: 0; }
+.hero__art svg { width: 100%; height: 100%; display: block; }
+.hero__in { position: relative; z-index: 1; padding-block: clamp(3rem, 9vw, 6rem); }
+.hero h1 { font-size: clamp(2.6rem, 9vw, var(--t-4xl)); letter-spacing: -0.04em; margin-bottom: .15em; }
+.hero__sub { font-family: var(--sans); font-size: var(--t-l); color: var(--slate); margin-bottom: 1.2rem; }
+.hero__line { font-family: var(--serif); font-size: var(--t-l); max-width: 40ch; margin-bottom: 2rem; }
+
+.cta { display: inline-flex; align-items: center; font-family: var(--sans); font-weight: 500; font-size: var(--t-s); padding: .7rem 1.3rem; text-decoration: none; border-radius: 2px; }
+.cta--solid { background: var(--graphite); color: var(--paper); }
+.cta--solid:hover { background: var(--accent); }
+.cta--ghost { border: 1px solid var(--line-firm); }
+.cta--ghost:hover { border-color: var(--graphite); }
+.ctas { display: flex; gap: .75rem; flex-wrap: wrap; }
+
+/* ---- áreas ---- */
+.areas { display: grid; gap: 0; border-top: 1px solid var(--line); }
+.area {
+  display: grid; grid-template-columns: 5.5rem 1fr auto; gap: clamp(1rem, 3vw, 2.5rem);
+  align-items: baseline; padding: clamp(1.4rem, 3vw, 2.1rem) 0;
+  border-bottom: 1px solid var(--line); text-decoration: none;
+  transition: background .18s ease, padding-left .18s ease;
+}
+.area:hover, .area:focus-visible { background: var(--paper-lift); padding-left: 1rem; }
+.area__nm { font-family: var(--mono); font-size: var(--t-s); color: var(--wl); }
+.area__name { font-family: var(--sans); font-weight: 600; font-size: var(--t-xl); letter-spacing: -.02em; }
+.area__q { font-family: var(--serif); color: var(--slate); font-size: var(--t-s); max-width: 46ch; margin-top: .35rem; }
+.area__heads { font-family: var(--sans); font-size: var(--t-xs); color: var(--slate); text-align: right; }
+@media (max-width: 760px) {
+  .area { grid-template-columns: 4rem 1fr; }
+  .area__heads { grid-column: 2; text-align: left; }
+}
+
+/* ---- cards ---- */
+.card { border: 1px solid var(--line); background: var(--paper-lift); padding: 1.15rem; border-radius: 2px; }
+.card h3 { font-size: var(--t-m); margin-bottom: .3rem; }
+.card__meta { font-family: var(--sans); font-size: var(--t-xs); color: var(--slate); }
+
+.person { text-decoration: none; display: block; }
+.person__img { aspect-ratio: 4 / 5; background: var(--paper-sunk); border: 1px solid var(--line); position: relative; overflow: hidden; margin-bottom: .6rem; }
+.person__img img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.person__ph { position: absolute; inset: 0; opacity: .5; }
+.person__name { font-family: var(--sans); font-weight: 600; font-size: var(--t-s); }
+.person__role { font-family: var(--sans); font-size: var(--t-xs); color: var(--slate); }
+
+/* ---- chips de taxonomia ---- */
+.chips { display: flex; flex-wrap: wrap; gap: .4rem; }
+.chip {
+  font-family: var(--sans); font-size: var(--t-xs); line-height: 1;
+  padding: .38rem .6rem; border: 1px solid var(--line); border-radius: 100px;
+  text-decoration: none; color: var(--slate); background: var(--paper-lift);
+}
+.chip:hover { border-color: var(--line-firm); color: var(--graphite); }
+.chip--on { background: var(--graphite); color: var(--paper); border-color: var(--graphite); }
+
+/* ---- tabelas de dados ---- */
+.tbl { width: 100%; border-collapse: collapse; font-family: var(--sans); font-size: var(--t-s); }
+.tbl th { text-align: left; font-weight: 600; padding: .6rem .8rem .6rem 0; border-bottom: 1px solid var(--line-firm); }
+.tbl td { padding: .6rem .8rem .6rem 0; border-bottom: 1px solid var(--line); vertical-align: top; }
+
+/* ---- estado vazio: convite, não desculpa ---- */
+.empty { border: 1px dashed var(--line-firm); padding: 1.5rem; border-radius: 2px; background: var(--paper-lift); }
+.empty h3 { font-size: var(--t-m); }
+.empty p { font-size: var(--t-s); color: var(--slate); margin-bottom: 0; }
+
+/* ---- logos ---- */
+.logos { display: flex; flex-wrap: wrap; gap: 2rem 2.75rem; align-items: center; }
+.logos img { height: 42px; width: auto; opacity: .72; filter: grayscale(1); transition: opacity .2s, filter .2s; }
+.logos a:hover img { opacity: 1; filter: none; }
+.logo-fallback { font-family: var(--sans); font-weight: 600; font-size: var(--t-s); color: var(--slate); border: 1px solid var(--line); padding: .55rem .9rem; border-radius: 2px; }
+
+/* ---- rodapé ---- */
+.ftr { background: var(--graphite); color: var(--paper); padding-block: var(--stack) 2rem; }
+.ftr a { color: var(--paper); text-decoration-color: rgba(237,235,230,.35); }
+.ftr h4 { font-family: var(--sans); font-size: var(--t-xs); font-weight: 600; letter-spacing: .04em; margin: 0 0 .8rem; opacity: .6; }
+.ftr ul { list-style: none; padding: 0; margin: 0; font-family: var(--sans); font-size: var(--t-s); display: grid; gap: .45rem; }
+.ftr__base { margin-top: 3rem; padding-top: 1.5rem; border-top: 1px solid rgba(237,235,230,.18); font-size: var(--t-xs); opacity: .65; display: flex; gap: 1.5rem; flex-wrap: wrap; }
+
+.sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+
+/* ==========================================================================
+   Cores de destaque — linhas de laser (aprovado em 14/12/2026)
+   ========================================================================== */
+:root {
+  /* espectro das cinco linhas, na ordem física (405 → 785 nm) */
+  --spectrum: linear-gradient(90deg,
+    var(--nm-405) 0%, var(--nm-488) 25%, var(--nm-532) 50%, var(--nm-633) 75%, var(--nm-785) 100%);
+  /* acentos para o rodapé: ele é escuro no tema claro e claro no tema escuro */
+  --ftr-accent: #6FA0FF;
+}
+[data-theme='dark'] { --ftr-accent: #2D6EE8; }
+
+/* 1. Faixa de espectro no topo do cabeçalho e do rodapé ------------------ */
+.hdr::before,
+.ftr::before {
+  content: ''; position: absolute; left: 0; right: 0; top: 0; height: 3px;
+  background: var(--spectrum);
+}
+.ftr { position: relative; }
+
+/* 2. Cor por área, de forma consistente --------------------------------- */
+/* lista de áreas (home e /research): barra lateral na cor do laser */
+.area { border-left: 4px solid var(--wl); padding-left: 1.1rem; }
+.area:hover, .area:focus-visible {
+  background: color-mix(in srgb, var(--wl) 7%, var(--paper-lift));
+  padding-left: 1.6rem;
+}
+.area:hover .area__name { color: var(--wl); }
+
+/* títulos de página: fio curto na cor de acento da página
+   (área → cor da área; perfil → área do docente; demais → azul 488) */
+main h1::after {
+  content: ''; display: block; width: 3.2rem; height: 4px; margin-top: .4em;
+  background: var(--accent); border-radius: 1px;
+}
+.hero h1::after { display: none; }
+
+/* links no corpo do texto: sublinhado na cor de acento (o texto segue grafite,
+   para não perder contraste) */
+main p a, main td a { text-decoration-color: color-mix(in srgb, var(--accent) 70%, transparent); text-decoration-thickness: 1.5px; }
+main p a:hover, main td a:hover { text-decoration-color: var(--accent); }
+
+/* 5. Rodapé -------------------------------------------------------------- */
+.ftr h4 { color: var(--ftr-accent); opacity: 1; letter-spacing: .08em; text-transform: uppercase; }
+.ftr a:hover { text-decoration-color: var(--ftr-accent); }
+
+/* faixa de financiamento: título na cor de acento */
+.funding__h { color: var(--accent) !important; }

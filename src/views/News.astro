@@ -1,0 +1,83 @@
+---
+import Base from '../layouts/Base.astro';
+import news from '../data/news.json';
+import { useLang } from '../i18n.js';
+
+const { lang = 'pt' } = Astro.props;
+const { L, t, asset } = useLang(lang);
+const en = lang === 'en';
+const CATS = en ? {
+  research: 'Research', publication: 'Publication', thesis: 'Defense', award: 'Award',
+  opportunity: 'Opportunity', people: 'People', outreach: 'Outreach', event: 'Event',
+} : {
+  research: 'Pesquisa', publication: 'Publicação', thesis: 'Defesa', award: 'Prêmio',
+  opportunity: 'Oportunidade', people: 'Pessoas', outreach: 'Divulgação', event: 'Evento',
+};
+const T = en ? {
+  title: 'News', h1: 'News board', lede: 'Published articles, defenses, opportunities and life in the group.',
+  all: 'All', closed: 'closed', histH: 'History to be recovered',
+  histP: ['The old website has seven pages of news. Import from', 'preserving the original date and URL — the URLs feed the 301 redirect map for the migration.'],
+} : {
+  title: 'Notícias', h1: 'Mural', lede: 'Artigos publicados, defesas, oportunidades e a vida do grupo.',
+  all: 'Tudo', closed: 'encerrada', histH: 'Histórico a recuperar',
+  histP: ['O site antigo tem sete páginas de notícias. Importar de', 'preservando data e URL original — as URLs alimentam o mapa de redirecionamentos 301 da migração.'],
+};
+const items = [...news.news].sort((a,b) => (b.date ?? '').localeCompare(a.date ?? ''));
+const cats = [...new Set(items.map(i => i.category))];
+const ptLang = (n, f) => en && !n[`${f}_en`] ? 'pt' : undefined;
+---
+<Base title={T.title} lang={lang}>
+  <section class="stratum">
+    <div class="wrap">
+      <h1>{T.h1}</h1>
+      <p class="lede">{T.lede}</p>
+      {en && items.some((n) => !n.title_en) && <p class="muted small">{t('pt.only')}</p>}
+      <div class="chips" style="margin-top:1.5rem">
+        <button class="chip chip--on" data-cat="all">{T.all}</button>
+        {cats.map(c => <button class="chip" data-cat={c}>{CATS[c] ?? c}</button>)}
+      </div>
+    </div>
+  </section>
+  <section class="stratum stratum--sunk">
+    <div class="wrap">
+      <div class="grid g-3" id="feed">
+        {items.map(n => (
+          <article class="card" data-cat={n.category}>
+            {n.image && <img class={`card__img${n.image_fit === 'contain' ? ' card__img--contain' : ''}`} src={asset(n.image)} alt="" loading="lazy" />}
+            <div class="card__meta">
+              {CATS[n.category] ?? n.category}{n.date ? ` · ${n.date}` : ''}
+              {n.expired && ` · ${T.closed}`}
+            </div>
+            <h3 style="margin-top:.4rem" lang={ptLang(n, 'title')}>{L(n, 'title')}</h3>
+            {L(n, 'summary') && <p class="small" lang={ptLang(n, 'summary')}>{L(n, 'summary')}</p>}
+            {n.link && <p class="small" style="margin:0"><a href={n.link} rel="noopener">{(en ? n.link_label_en : n.link_label_pt) ?? (en ? 'Read the article' : 'Ler o artigo')} →</a></p>}
+          </article>))}
+      </div>
+      <div class="empty" style="margin-top:2.5rem">
+        <h3>{T.histH}</h3>
+        <p>{T.histP[0]}
+        <span class="mono"> backup-site-antigo/news/ </span> {T.histP[1]}</p>
+      </div>
+    </div>
+  </section>
+  <script is:inline>
+    document.querySelectorAll('[data-cat]').forEach(b => {
+      if (b.tagName !== 'BUTTON') return;
+      b.addEventListener('click', () => {
+        document.querySelectorAll('button[data-cat]').forEach(x => x.classList.remove('chip--on'));
+        b.classList.add('chip--on');
+        const c = b.dataset.cat;
+        document.querySelectorAll('#feed article').forEach(a => {
+          a.style.display = (c === 'all' || a.dataset.cat === c) ? '' : 'none';
+        });
+      });
+    });
+  </script>
+</Base>
+
+<style>
+  .card__img { display: block; width: calc(100% + 2.3rem); max-width: none; margin: -1.15rem -1.15rem 1rem;
+    aspect-ratio: 3 / 1; object-fit: cover; border-bottom: 1px solid var(--line); }
+  /* capas de livro e revista: inteiras, sem corte */
+  .card__img--contain { aspect-ratio: 4 / 3; object-fit: contain; background: var(--paper-sunk); padding: .8rem 0; }
+</style>

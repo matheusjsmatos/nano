@@ -1,0 +1,822 @@
+{
+  "_doc": "Mestrados concluidos. Importado de OC2-0.html (68 registros brutos -> 55 apos deduplicacao). Este arquivo sera fundido em former-students.json quando a IC (OC5) tambem estiver importada.",
+  "conflitos_de_ano": [
+    {
+      "pessoa": "Gabriel Leandro Alves da Silva",
+      "titulo": "Efeito do substrato em propriedade de transporte em nanofitas",
+      "anos_declarados": [
+        2022,
+        2025
+      ],
+      "fontes": "2025 no Lattes do Ronaldo (Orientador); 2022 no Lattes do Alan (Supervisor)"
+    },
+    {
+      "pessoa": "Marcelo Thiago Mendes Coutinho",
+      "titulo": "Modelos de ligacao para estruturas de BCN",
+      "anos_declarados": [
+        2022,
+        2025
+      ],
+      "fontes": "2025 Ronaldo (Orientador); 2022 Alan (Supervisor)"
+    },
+    {
+      "pessoa": "Luiz Henrique Frass Gouvea",
+      "titulos": [
+        "Transporte eletronico em redes tipo favo de mel (2022, Alan)",
+        "Propriedades eletronicas de sistemas 1D de BCN (2025, Ronaldo)"
+      ]
+    },
+    {
+      "pessoa": "Hugo Faria",
+      "titulos": [
+        "Estudo do efeito da umidade nas propriedades de materiais 2D (2022, Ive)",
+        "Otimizacao da identificacao de impressoes digitais latentes utilizando trans-resveratrol (2024, Ana Paula + Ive)"
+      ]
+    },
+    {
+      "pessoa": "Vinicius Fonseca Alves",
+      "titulos": [
+        "Crescimento e caracterizacao de dicalcogenetos de metais de transicao por CVD (2020, Ive)",
+        "Crescimento e caracterizacao de dissulfeto de molibdenio bidimensional por CVD (2022, Ana Paula + Ive)"
+      ]
+    }
+  ],
+  "nomes_fundidos": [
+    "Jessiara Garcia Costa = Jessiara Garcia Pereira (mesma dissertacao, 2014)",
+    "Hugo Faria = Hugo Oliveira Faria (mesmo trabalho, 2024)",
+    "Adelia Moreira Marques = Adelia Moreira Marques dos Santos",
+    "Ana Barbara Batista = Ana Barbara Batista",
+    "Bruno Henrique da Silva (MSC 2015) = Bruno Henrique da Silva e Mendonca (PHD 2021)"
+  ],
+  "multinivel_confirmado": [
+    {
+      "pessoa": "Juliana Aparecida Goncalves",
+      "niveis": [
+        "MSC 2016",
+        "PHD 2020",
+        "POSDOC 2021"
+      ]
+    },
+    {
+      "pessoa": "Wellington Damaceno de Freitas",
+      "niveis": [
+        "MSC 2019",
+        "PHD 2025"
+      ]
+    },
+    {
+      "pessoa": "Alysson Alves Pinto",
+      "niveis": [
+        "MSC 2019",
+        "PHD 2023"
+      ]
+    },
+    {
+      "pessoa": "Alan Custodio dos Reis Souza",
+      "niveis": [
+        "MSC 2018",
+        "PHD 2022"
+      ]
+    },
+    {
+      "pessoa": "Rafael Freitas Dias",
+      "niveis": [
+        "MSC 2013",
+        "PHD 2018"
+      ]
+    },
+    {
+      "pessoa": "Bruno Henrique da Silva e Mendonca",
+      "niveis": [
+        "MSC 2015",
+        "PHD 2021"
+      ]
+    }
+  ],
+  "msc": [
+    {
+      "name": "Igor Ferreira Curvelo",
+      "end_year": 2026,
+      "thesis_title": "Materiais bidimensionais sob pressão na presença de defeitos substitucionais por primeiros princípios",
+      "program": "Ciências — UFOP",
+      "advisor": "matos-matheus",
+      "funding": "CAPES",
+      "terms": [
+        "dft",
+        "2d-materials",
+        "strain",
+        "defects"
+      ]
+    },
+    {
+      "name": "Thaizy Carlos Nossa",
+      "end_year": 2026,
+      "thesis_title": "Estudo de nanotubos de carbono dopados por espectroscopia Raman",
+      "program": "Ciências — UFOP",
+      "advisor": "soares-jaqueline",
+      "co_advisor": "prado-mariana",
+      "funding": "CAPES",
+      "terms": [
+        "raman",
+        "nanowires",
+        "doping"
+      ]
+    },
+    {
+      "name": "Andreza de Jesus Siqueira",
+      "end_year": 2025,
+      "thesis_title": "Produção e caracterização de filmes de MWCNT dispersos em TOCNF para aplicação em sensores",
+      "program": "FIMAT — UFOP",
+      "advisor": "barboza-ana-paula",
+      "co_advisor": "almeida-ive",
+      "funding": "CAPES",
+      "terms": [
+        "nanocellulose",
+        "nanowires",
+        "sensors",
+        "thin-films"
+      ]
+    },
+    {
+      "name": "João Vitor Teixeira do Prado Vital",
+      "end_year": 2025,
+      "thesis_title": "Viabilidade da produção de materiais 2D a partir de minerais abundantes",
+      "program": "Física — UFMG",
+      "co_advisor": "prado-mariana",
+      "funding": "FAPEMIG",
+      "terms": [
+        "2d-materials",
+        "exfoliation",
+        "talc"
+      ]
+    },
+    {
+      "name": "Matheus dos Santos Barbosa",
+      "end_year": 2025,
+      "thesis_title": "Aplicação da teoria do funcional da densidade para a análise de problemas práticos ligados à indústria de mineração e a materiais 2D magnéticos",
+      "program": "Ciências — UFOP",
+      "advisor": "matos-matheus",
+      "funding": "CAPES",
+      "terms": [
+        "dft",
+        "2d-materials",
+        "magnetic-properties"
+      ]
+    },
+    {
+      "name": "Verenice Andrade Costa",
+      "end_year": 2025,
+      "thesis_title": "Desenvolvimento e caracterização de revestimentos compósitos de níquel/niguard",
+      "program": "Engenharia de Materiais — UFOP",
+      "advisor": "manhabosco-taise",
+      "terms": [
+        "thin-films",
+        "electrodeposition",
+        "corrosion"
+      ]
+    },
+    {
+      "name": "Yuri de Magalhães",
+      "end_year": 2025,
+      "thesis_title": "Análise tribológica de poliuretano e compósitos poliuretano–rejeito magnético provindo do beneficiamento de rocha fosfática",
+      "program": "Engenharia Mecânica — FURG",
+      "co_advisor": "manhabosco-taise",
+      "terms": [
+        "corrosion",
+        "mechanical-properties"
+      ]
+    },
+    {
+      "name": "Gabriel Leandro Alves da Silva",
+      "end_year": 2022,
+      "thesis_title": "Efeito do substrato em propriedades de transporte em nanofitas",
+      "program": "Ciências — UFOP",
+      "advisor": "batista-ronaldo",
+      "co_advisor": "oliveira-alan",
+      "funding": "CAPES",
+      "terms": [
+        "dft",
+        "electronic-properties",
+        "interfaces"
+      ]
+    },
+    {
+      "name": "Luiz Henrique Frass Gouvêa",
+      "end_year": 2022,
+      "thesis_title": "Transporte eletrônico em redes tipo favo de mel",
+      "program": "Ciências — UFOP",
+      "advisor": "batista-ronaldo",
+      "co_advisor": "oliveira-alan",
+      "funding": "CAPES",
+      "terms": [
+        "electronic-properties",
+        "graphene"
+      ]
+    },
+    {
+      "name": "Marcelo Thiago Mendes Coutinho",
+      "end_year": 2022,
+      "thesis_title": "Modelos de ligação para estruturas de BCN",
+      "program": "Ciências — UFOP",
+      "advisor": "batista-ronaldo",
+      "co_advisor": "oliveira-alan",
+      "funding": "CAPES",
+      "terms": [
+        "dft",
+        "hbn",
+        "structural-properties"
+      ]
+    },
+    {
+      "name": "Hugo Oliveira Faria",
+      "end_year": 2024,
+      "thesis_title": "Otimização da identificação de impressões digitais latentes utilizando trans-resveratrol",
+      "program": "Engenharia de Materiais — UFOP",
+      "advisor": "barboza-ana-paula",
+      "co_advisor": "almeida-ive",
+      "funding": "CAPES",
+      "terms": [
+        "optical-properties",
+        "sensors"
+      ]
+    },
+    {
+      "name": "Belchiolina Flávia Ferreira",
+      "end_year": 2023,
+      "thesis_title": "Estudo do aproveitamento de rejeito magnético de fosfato em substituição ao agregado miúdo em compósitos cimentícios",
+      "program": "Engenharia de Materiais — UFOP",
+      "advisor": "manhabosco-taise",
+      "terms": [
+        "mechanical-properties"
+      ]
+    },
+    {
+      "name": "Nathany Ferreira Jammal",
+      "end_year": 2023,
+      "thesis_title": "Estudo teórico-experimental de nanocamadas de antimônio",
+      "program": "Ciências — UFOP",
+      "co_advisor": "barboza-ana-paula",
+      "funding": "CAPES",
+      "terms": [
+        "2d-materials",
+        "afm",
+        "electronic-properties"
+      ]
+    },
+    {
+      "name": "Atália Júlio Benedito",
+      "end_year": 2022,
+      "thesis_title": "Caracterização de sulfeto de antimônio bidimensional por microscopia de varredura por sonda",
+      "program": "Ciências — UFOP",
+      "advisor": "barboza-ana-paula",
+      "funding": "CAPES",
+      "terms": [
+        "spm",
+        "afm",
+        "2d-materials"
+      ]
+    },
+    {
+      "name": "Gabriel Luiz de Carvalho",
+      "end_year": 2022,
+      "thesis_title": "Caracterização teórica de novas moléculas de β-dicetonato de difluoroboro flavanona",
+      "program": "Ciências — UFOP",
+      "advisor": "matos-matheus",
+      "funding": "CAPES",
+      "terms": [
+        "dft",
+        "optical-properties",
+        "organic-electronics"
+      ]
+    },
+    {
+      "name": "Joel Neto Bispo de Sales",
+      "end_year": 2022,
+      "thesis_title": "Estudo da permissividade elétrica de cerâmicas de TiO₂ dopadas com Sb, Mn, Y, W, Si e Zn",
+      "program": "FIMAT — UFOP",
+      "advisor": "manhabosco-taise",
+      "funding": "CAPES",
+      "terms": [
+        "doping",
+        "electronic-properties"
+      ]
+    },
+    {
+      "name": "Luis Antonio Guallichico Guallichico",
+      "end_year": 2022,
+      "thesis_title": "Estudo por primeiros princípios da adsorção de moléculas em superfícies de perovskitas de iodeto de chumbo e metilamônio e o efeito de dopagem com metais de transição no mineral clinocloro",
+      "program": "Ciências — UFOP",
+      "advisor": "matos-matheus",
+      "funding": "FAPEMIG",
+      "terms": [
+        "dft",
+        "interfaces",
+        "doping",
+        "organic-electronics"
+      ]
+    },
+    {
+      "name": "Rafael Rodrigues Mateus",
+      "end_year": 2022,
+      "thesis_title": "Estudo da banda G de dobras de grafeno por simulações de dinâmica molecular",
+      "program": "Ciências — UFOP",
+      "advisor": "oliveira-alan",
+      "funding": "FAPEMIG",
+      "terms": [
+        "molecular-dynamics",
+        "graphene",
+        "raman",
+        "phonons"
+      ]
+    },
+    {
+      "name": "Ramon Silva Lara",
+      "end_year": 2022,
+      "thesis_title": "Estudo sobre a dopagem de diferentes fases de Nb₂O₅ utilizando a teoria do funcional da densidade",
+      "program": "Ciências — UFOP",
+      "advisor": "matos-matheus",
+      "funding": "CAPES",
+      "terms": [
+        "dft",
+        "doping",
+        "electronic-properties"
+      ]
+    },
+    {
+      "name": "Vinícius Fonseca Alves",
+      "end_year": 2022,
+      "thesis_title": "Crescimento e caracterização de dissulfeto de molibdênio bidimensional por deposição química na fase vapor",
+      "program": "FIMAT — UFOP",
+      "advisor": "barboza-ana-paula",
+      "co_advisor": "almeida-ive",
+      "funding": "CAPES",
+      "terms": [
+        "cvd",
+        "tmd",
+        "2d-materials"
+      ]
+    },
+    {
+      "name": "Wanderley Luz Brito Filho",
+      "end_year": 2022,
+      "thesis_title": "Estudo da possível atividade pozolânica do talco de pedra-sabão: características físico-químicas",
+      "program": "FIMAT — UFOP",
+      "advisor": "manhabosco-taise",
+      "terms": [
+        "talc",
+        "structural-properties"
+      ]
+    },
+    {
+      "name": "Juliana Maria Silva Teles",
+      "end_year": 2021,
+      "thesis_title": "Eletrodeposição de hidroxiapatita com incorporação de h-BN",
+      "program": "FIMAT — UFOP",
+      "advisor": "manhabosco-taise",
+      "funding": "CAPES",
+      "terms": [
+        "electrodeposition",
+        "hydroxyapatite",
+        "hbn",
+        "biophysics"
+      ]
+    },
+    {
+      "name": "Larissa da Silva Carneiro",
+      "end_year": 2021,
+      "thesis_title": "Eletrodeposição de revestimentos compósitos de hidroxiapatita/óxido de grafeno sobre substrato de magnésio",
+      "program": "Ciências — UFOP",
+      "advisor": "manhabosco-taise",
+      "co_advisor": "soares-jaqueline",
+      "funding": "CAPES",
+      "terms": [
+        "electrodeposition",
+        "hydroxyapatite",
+        "graphene",
+        "biophysics"
+      ]
+    },
+    {
+      "name": "Felipe Rafael Gomes Beato",
+      "end_year": 2020,
+      "thesis_title": "Caracterização de nanoestruturas de sulfeto de chumbo por microscopia de varredura por sonda",
+      "program": "Ciências — UFOP",
+      "advisor": "barboza-ana-paula",
+      "co_advisor": "prado-mariana",
+      "terms": [
+        "spm",
+        "afm",
+        "quantum-dots"
+      ]
+    },
+    {
+      "name": "Manuel Alejandro Obando Papamija",
+      "end_year": 2020,
+      "thesis_title": "Investigação de poros em materiais bidimensionais",
+      "program": "FIMAT — UFOP",
+      "advisor": "batista-ronaldo",
+      "funding": "CAPES",
+      "terms": [
+        "dft",
+        "2d-materials",
+        "defects"
+      ]
+    },
+    {
+      "name": "Natália Paz Neme",
+      "end_year": 2020,
+      "thesis_title": "Estudo das propriedades de filmes finos de hidróxido ftalocianina de alumínio e de dissulfeto de molibdênio hidrogenado por primeiros princípios",
+      "program": "Ciências — UFOP",
+      "co_advisor": "matos-matheus",
+      "funding": "CAPES",
+      "terms": [
+        "dft",
+        "thin-films",
+        "tmd",
+        "optical-properties"
+      ]
+    },
+    {
+      "name": "Renata Maria de Paula",
+      "end_year": 2020,
+      "thesis_title": "Investigação e manipulação das propriedades mecânicas de nanocelulose",
+      "program": "Ciências — UFOP",
+      "advisor": "barboza-ana-paula",
+      "co_advisor": "almeida-ive",
+      "funding": "CAPES",
+      "terms": [
+        "nanocellulose",
+        "afm",
+        "mechanical-properties"
+      ]
+    },
+    {
+      "name": "Thiago Rodrigues Gomes da Silva",
+      "end_year": 2020,
+      "thesis_title": "Efeito do tratamento térmico no processo de calcinação da selenita em escala nanométrica",
+      "program": "Ciências — UFOP",
+      "advisor": "manhabosco-taise",
+      "co_advisor": "barboza-ana-paula",
+      "terms": [
+        "structural-properties",
+        "afm"
+      ]
+    },
+    {
+      "name": "Alysson Alves Pinto",
+      "end_year": 2019,
+      "thesis_title": "Propriedades mecânicas, eletrônicas e estruturais de novos materiais 2D",
+      "program": "Ciências — UFOP",
+      "advisor": "matos-matheus",
+      "funding": "CAPES",
+      "terms": [
+        "dft",
+        "2d-materials",
+        "mechanical-properties",
+        "electronic-properties"
+      ]
+    },
+    {
+      "name": "Ana Bárbara Batista",
+      "end_year": 2019,
+      "thesis_title": "Eletrodeposição de hidroxiapatita com incorporação de nanocamadas de talco pedra-sabão obtidas por esfoliação em fase líquida",
+      "program": "FIMAT — UFOP",
+      "advisor": "manhabosco-taise",
+      "co_advisor": "barboza-ana-paula",
+      "funding": "CAPES",
+      "terms": [
+        "electrodeposition",
+        "hydroxyapatite",
+        "talc",
+        "exfoliation"
+      ]
+    },
+    {
+      "name": "Maurício Vasconcelos Bessa",
+      "end_year": 2019,
+      "thesis_title": "Controle de propriedades eletromecânicas de dicalcogenetos de metais de transição por microscopia de varredura por sonda",
+      "program": "Ciências — UFOP",
+      "advisor": "barboza-ana-paula",
+      "funding": "CAPES",
+      "terms": [
+        "spm",
+        "afm",
+        "tmd",
+        "electromechanical"
+      ]
+    },
+    {
+      "name": "Paulo André Morais Portilho",
+      "end_year": 2019,
+      "thesis_title": "Propriedades eletrônicas e estruturais de um wormhole de grafeno",
+      "program": "Ciências — UFOP",
+      "advisor": "batista-ronaldo",
+      "terms": [
+        "dft",
+        "graphene",
+        "electronic-properties"
+      ]
+    },
+    {
+      "name": "Wellington Damaceno de Freitas",
+      "end_year": 2019,
+      "thesis_title": "Estudo de primeiros princípios de poucas camadas de dicalcogenetos de metal de transição sob pressão",
+      "program": "Ciências — UFOP",
+      "advisor": "matos-matheus",
+      "funding": "CAPES",
+      "terms": [
+        "dft",
+        "tmd",
+        "strain"
+      ]
+    },
+    {
+      "name": "Alan Custódio dos Reis Souza",
+      "end_year": 2018,
+      "thesis_title": "Transformações estruturais e eletrônicas em nanomateriais bidimensionais sob pressão",
+      "program": "Física — UFMG",
+      "co_advisor": "matos-matheus",
+      "funding": "CAPES",
+      "terms": [
+        "dft",
+        "2d-materials",
+        "strain"
+      ]
+    },
+    {
+      "name": "Jarbas Ubiratan Vieira de Souza",
+      "end_year": 2018,
+      "thesis_title": "Estudo sobre fluxo de água em nanotubos de carbono e nitreto de boro hexagonal",
+      "program": "FIMAT — UFOP",
+      "advisor": "batista-ronaldo",
+      "terms": [
+        "molecular-dynamics",
+        "nanowires",
+        "hbn",
+        "diffusion"
+      ]
+    },
+    {
+      "name": "José Agenor Carvalho Júnior",
+      "end_year": 2018,
+      "thesis_title": "Estudo da incorporação de nanopartículas de dióxido de silício em filmes de polianilina a diferentes pHs",
+      "program": "Ciências — UFOP",
+      "advisor": "manhabosco-taise",
+      "co_advisor": "soares-jaqueline",
+      "funding": "CAPES",
+      "terms": [
+        "polyaniline",
+        "thin-films",
+        "electrodeposition"
+      ]
+    },
+    {
+      "name": "Daniel Nilson Nunes Nicomedes",
+      "end_year": 2017,
+      "thesis_title": "Deposição e caracterização de revestimentos de hidroxiapatita com incorporação de grafeno",
+      "program": "FIMAT — UFOP",
+      "advisor": "manhabosco-taise",
+      "co_advisor": "batista-ronaldo",
+      "terms": [
+        "electrodeposition",
+        "hydroxyapatite",
+        "graphene"
+      ]
+    },
+    {
+      "name": "Genilson de Melo Carvalho",
+      "end_year": 2017,
+      "thesis_title": "Sistemas orgânicos autoconstruídos e sua interação com materiais bidimensionais: uma abordagem de primeiros princípios",
+      "program": "Ciências — UFOP",
+      "advisor": "matos-matheus",
+      "terms": [
+        "dft",
+        "self-assembly",
+        "2d-materials"
+      ]
+    },
+    {
+      "name": "Laureana Moreira Mota",
+      "end_year": 2017,
+      "thesis_title": "Deposição e caracterização de revestimentos de hidroxiapatita com incorporação de talco de pedra-sabão",
+      "program": "FIMAT — UFOP",
+      "advisor": "manhabosco-taise",
+      "co_advisor": "barboza-ana-paula",
+      "funding": "CAPES",
+      "terms": [
+        "electrodeposition",
+        "hydroxyapatite",
+        "talc"
+      ]
+    },
+    {
+      "name": "Mário Almeida Araújo",
+      "end_year": 2017,
+      "thesis_title": "Deposição e caracterização de revestimentos diamond-like carbon sobre substrato de titânio",
+      "program": "FIMAT — UFOP",
+      "advisor": "manhabosco-taise",
+      "co_advisor": "batista-ronaldo",
+      "terms": [
+        "dlc",
+        "thin-films",
+        "corrosion"
+      ]
+    },
+    {
+      "name": "Felipe Lima Magalhães",
+      "end_year": 2016,
+      "thesis_title": "Espectroscopia Raman da glândula prostática: avaliação de potenciais marcadores moleculares para o câncer de próstata",
+      "program": "Medicina Molecular — UFMG",
+      "co_advisor": "soares-jaqueline",
+      "funding": "CAPES",
+      "terms": [
+        "raman",
+        "cancer-diagnosis",
+        "biological-systems"
+      ]
+    },
+    {
+      "name": "Juliana Aparecida Gonçalves",
+      "end_year": 2016,
+      "thesis_title": "Simulações de primeiros princípios de estruturas de carbono com ligações sp² e sp³",
+      "program": "FIMAT — UFOP",
+      "advisor": "batista-ronaldo",
+      "funding": "FAPEMIG",
+      "terms": [
+        "dft",
+        "graphene",
+        "structural-properties"
+      ]
+    },
+    {
+      "name": "Naiane da Silva Santana",
+      "end_year": 2016,
+      "thesis_title": "Síntese, caracterização e estudo das propriedades magnéticas da ferrita de bismuto dopada com cobalto e níquel",
+      "program": "FIMAT — UFOP",
+      "advisor": "manhabosco-taise",
+      "funding": "CAPES",
+      "terms": [
+        "bifeo3",
+        "magnetic-properties",
+        "doping"
+      ]
+    },
+    {
+      "name": "Bruno Henrique da Silva e Mendonça",
+      "end_year": 2015,
+      "thesis_title": "Difusão de água em nanotubos depositados",
+      "program": "Ciências — UFOP",
+      "advisor": "oliveira-alan",
+      "funding": "CAPES",
+      "terms": [
+        "molecular-dynamics",
+        "nanowires",
+        "diffusion"
+      ]
+    },
+    {
+      "name": "Débora Nazaré de Freitas",
+      "end_year": 2015,
+      "thesis_title": "Difusão de água em nanotubos passivados",
+      "program": "Ciências — UFOP",
+      "advisor": "oliveira-alan",
+      "funding": "CAPES",
+      "terms": [
+        "molecular-dynamics",
+        "nanowires",
+        "diffusion"
+      ]
+    },
+    {
+      "name": "Elizane Efigênia de Morais",
+      "end_year": 2015,
+      "thesis_title": "Propriedades eletrônicas e de transporte de nanoestruturas de nitreto de boro cúbico hidrogenado",
+      "program": "Física — UFPE",
+      "co_advisor": "batista-ronaldo",
+      "funding": "CNPq",
+      "terms": [
+        "dft",
+        "hbn",
+        "electronic-properties"
+      ]
+    },
+    {
+      "name": "Frederico Mota Chaves",
+      "end_year": 2015,
+      "thesis_title": "Propriedades dinâmica, termodinâmica e estrutural da água e do metanol por simulações de dinâmica molecular",
+      "program": "Ciências — UFOP",
+      "advisor": "oliveira-alan",
+      "funding": "PROPP UFOP",
+      "terms": [
+        "molecular-dynamics",
+        "structural-properties"
+      ]
+    },
+    {
+      "name": "Valfrido Furtado",
+      "end_year": 2015,
+      "thesis_title": "Eletropolimerização e caracterização de polianilina com incorporação de nanopartículas de TiO₂ a diferentes pHs",
+      "program": "FIMAT — UFOP",
+      "advisor": "manhabosco-taise",
+      "funding": "CAPES",
+      "terms": [
+        "polyaniline",
+        "electrodeposition",
+        "thin-films"
+      ]
+    },
+    {
+      "name": "Adriano Soares de Oliveira",
+      "end_year": 2014,
+      "thesis_title": "Propriedades eletrônicas e estruturais de grafeno depositado sobre substratos quase comensuráveis: diamante hidrogenado e nitreto de boro cúbico",
+      "program": "FIMAT — UFOP",
+      "advisor": "batista-ronaldo",
+      "terms": [
+        "dft",
+        "graphene",
+        "hbn",
+        "moire",
+        "interfaces"
+      ]
+    },
+    {
+      "name": "Amauri Libério de Lima",
+      "end_year": 2014,
+      "thesis_title": "Simulações de dinâmica molecular de grafeno sob stress",
+      "program": "Ciências — UFOP",
+      "advisor": "oliveira-alan",
+      "co_advisor": "batista-ronaldo",
+      "terms": [
+        "molecular-dynamics",
+        "graphene",
+        "strain"
+      ]
+    },
+    {
+      "name": "Cleidinéia Cavalcante da Costa",
+      "end_year": 2014,
+      "thesis_title": "Dinâmica de primeiros princípios de líquidos polares: acetonitrila e metanol",
+      "program": "FIMAT — UFOP",
+      "advisor": "manhabosco-taise",
+      "co_advisor": "batista-ronaldo",
+      "funding": "CAPES",
+      "terms": [
+        "molecular-dynamics",
+        "dft"
+      ]
+    },
+    {
+      "name": "Jessiara Garcia Pereira",
+      "end_year": 2014,
+      "thesis_title": "Estudo do espectro vibracional de nanotubos de carbono por simulações de dinâmica molecular",
+      "program": "Ciências — UFOP",
+      "advisor": "oliveira-alan",
+      "co_advisor": "batista-ronaldo",
+      "funding": "CAPES",
+      "terms": [
+        "molecular-dynamics",
+        "nanowires",
+        "phonons",
+        "raman"
+      ]
+    },
+    {
+      "name": "Renato Harley dos Santos",
+      "end_year": 2014,
+      "thesis_title": "Propriedades estruturais e eletrônicas de interfaces de nitreto de boro cúbico e hexagonal",
+      "program": "FIMAT — UFOP",
+      "advisor": "batista-ronaldo",
+      "terms": [
+        "dft",
+        "hbn",
+        "interfaces",
+        "electronic-properties"
+      ]
+    },
+    {
+      "name": "Adélia Moreira Marques dos Santos",
+      "end_year": 2014,
+      "thesis_title": "Estudo da resistência à corrosão de filmes de carbono amorfo hidrogenado (graphite-like) depositados sobre a liga Ti6Al4V",
+      "program": "FIMAT — UFOP",
+      "advisor": "manhabosco-taise",
+      "co_advisor": "batista-ronaldo",
+      "terms": [
+        "dlc",
+        "corrosion",
+        "thin-films"
+      ]
+    },
+    {
+      "name": "Rafael Freitas Dias",
+      "end_year": 2013,
+      "thesis_title": "Investigação por métodos de primeiros princípios do metanol",
+      "program": "FIMAT — UFOP",
+      "advisor": "manhabosco-taise",
+      "co_advisor": "batista-ronaldo",
+      "terms": [
+        "dft",
+        "molecular-dynamics"
+      ]
+    }
+  ]
+}

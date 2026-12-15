@@ -1,0 +1,86 @@
+{
+  "_doc": "Premios e titulos. Fonte: scriptLattes Pm-0.html (11 itens, processado em 13/09/2026).",
+  "_nota": "O Lattes registra premios apenas dos docentes. Premios de estudantes precisam ser adicionados a mao.",
+  "awards": [
+    {
+      "year": 2022,
+      "person": "batista-ronaldo",
+      "title_pt": "Melhor trabalho na área de Ciências Exatas e da Terra",
+      "awarding_body": "Universidade Federal de Ouro Preto",
+      "context": "XXX Seminário de Iniciação Científica — Encontro de Saberes UFOP"
+    },
+    {
+      "year": 2021,
+      "person": "almeida-ive",
+      "title_pt": "Melhor trabalho na área de Ciências Exatas e da Terra",
+      "awarding_body": "Universidade Federal de Ouro Preto",
+      "context": "VI Mostra dos Programas de Pós-Graduação — Encontro de Saberes"
+    },
+    {
+      "year": 2020,
+      "person": "almeida-ive",
+      "title_pt": "Melhor trabalho na área de Ciências Exatas e da Terra",
+      "awarding_body": "Universidade Federal de Ouro Preto",
+      "context": "V Mostra dos Programas de Pós-Graduação — Encontro de Saberes"
+    },
+    {
+      "year": 2019,
+      "person": "prado-mariana",
+      "title_pt": "Paraninfa da turma de formandos de Engenharia Civil 2018",
+      "awarding_body": "IFMG — campus Santa Luzia",
+      "context": null
+    },
+    {
+      "year": 2018,
+      "person": "soares-jaqueline",
+      "title_pt": "Prêmio L'Oréal–UNESCO–ABC «Para Mulheres na Ciência» — área de Física",
+      "awarding_body": "L'Oréal, UNESCO e Academia Brasileira de Ciências",
+      "context": null,
+      "highlight": true
+    },
+    {
+      "year": 2017,
+      "person": "almeida-ive",
+      "title_pt": "Menção honrosa — Prêmio Professor Padre Magela",
+      "awarding_body": "Centro Universitário Una",
+      "context": null
+    },
+    {
+      "year": 2013,
+      "person": "barboza-ana-paula",
+      "title_pt": "Grande Prêmio UFMG de Teses",
+      "awarding_body": "Universidade Federal de Minas Gerais",
+      "context": null,
+      "highlight": true
+    },
+    {
+      "year": 2013,
+      "person": "barboza-ana-paula",
+      "title_pt": "Prêmio UFMG de Teses",
+      "awarding_body": "Universidade Federal de Minas Gerais",
+      "context": null
+    },
+    {
+      "year": 2011,
+      "person": "batista-ronaldo",
+      "title_pt": "Bolsa de Produtividade em Pesquisa — nível 2",
+      "awarding_body": "CNPq",
+      "context": null
+    },
+    {
+      "year": 2007,
+      "person": "batista-ronaldo",
+      "title_pt": "Alexander von Humboldt Fellowship",
+      "awarding_body": "Alexander von Humboldt Foundation",
+      "context": null,
+      "highlight": true
+    },
+    {
+      "year": 2006,
+      "person": "batista-ronaldo",
+      "title_pt": "Participation award — 56th Meeting of Nobel Laureates in Lindau",
+      "awarding_body": "Meetings of Nobel Laureates in Lindau",
+      "context": null
+    }
+  ]
+}

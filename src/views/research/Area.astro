@@ -1,0 +1,108 @@
+---
+import Base from '../../layouts/Base.astro';
+import people from '../../data/people.json';
+import facilities from '../../data/facilities.json';
+import tax from '../../data/taxonomy.json';
+import { useLang } from '../../i18n.js';
+const { a, lang = 'pt' } = Astro.props;
+const { L, href: p, asset } = useLang(lang);
+const en = lang === 'en';
+const T = en ? {
+  what: 'What we study', lab: 'Laboratory', lines: 'Research lines', researchers: 'Researchers',
+  heads: 'Leads', collab: 'Collaborating in this area', topics: 'Topics',
+  topicsNote: "Terms from the group's taxonomy. Each leads to everything connected to it.",
+  infra: 'Infrastructure', pubs: 'Publications', importH: 'Import from backup',
+} : {
+  what: 'O que estudamos', lab: 'Laboratório', lines: 'Linhas', researchers: 'Pesquisadores',
+  heads: 'Responsáveis', collab: 'Colaboram nesta área', topics: 'Temas',
+  topicsNote: 'Termos da taxonomia do grupo. Levam a tudo que se conecta a eles.',
+  infra: 'Infraestrutura', pubs: 'Publicações', importH: 'Importar do backup',
+};
+const person = (id) => people.faculty.find(f => f.id === id);
+const term = (id) => tax.terms.find(t => t.id === id);
+const labs = facilities.facilities.filter(f => (a.facilities ?? []).includes(f.id));
+---
+<Base title={L(a, 'name')} accent={a.laser_nm} lang={lang}>
+  <section class="stratum">
+    <div class="wrap">
+      <p class="mono muted">{a.laser_nm} nm · {a.abbr}</p>
+      <h1 style="max-width:20ch">{L(a, 'name')}</h1>
+      <p class="lede" style="border-left:3px solid var(--accent);padding-left:1rem">{L(a, 'question')}</p>
+    </div>
+  </section>
+
+  <section class="stratum stratum--sunk">
+    <div class="wrap grid g-2">
+      <div>
+        <h2>{T.what}</h2>
+        <p>{L(a, 'what')}</p>
+        {a.lab && <p class="small muted">{T.lab}: {en ? a.lab_en ?? a.lab : a.lab}</p>}
+      </div>
+      <div>
+        <h2>{T.lines}</h2>
+        <ul style="font-size:var(--t-s)">{L(a, 'applications').map(x => <li>{x}</li>)}</ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="stratum">
+    <div class="wrap">
+      <h2>{T.researchers}</h2>
+      <h3 class="small muted" style="margin-top:1.5rem">{T.heads}</h3>
+      <div class="grid g-4" style="margin-top:.75rem">
+        {a.heads.map(id => { const f = person(id); return (
+          <a class="person" href={p(`people/${f.slug}/`)}>
+            <div class="person__img">
+              {f.photo ? <img src={asset(f.photo)} alt={`${en ? 'Portrait of' : 'Retrato de'} ${f.name}`} loading="lazy" />
+                       : <div class="person__ph" style={`background:linear-gradient(135deg,var(--nm-${a.laser_nm}) 0%,transparent 70%)`}></div>}
+            </div>
+            <div class="person__name">{f.name}</div>
+            <div class="person__role">{en ? f.title_en : f.title_pt}</div>
+          </a>); })}
+      </div>
+      {a.collaborators?.length > 0 && (<>
+        <h3 class="small muted" style="margin-top:2.5rem">{T.collab}</h3>
+        <div class="chips" style="margin-top:.75rem">
+          {a.collaborators.map(id => { const f = person(id); return (
+            <a class="chip" href={p(`people/${f.slug}/`)}>{f.name}</a>); })}
+        </div>
+      </>)}
+    </div>
+  </section>
+
+  <section class="stratum stratum--sunk">
+    <div class="wrap">
+      <h2>{T.topics}</h2>
+      <p class="muted small">{T.topicsNote}</p>
+      <div class="chips" style="margin-top:1rem">
+        {a.terms.map(id => { const t = term(id); return t && (
+          <a class="chip" href={p(`topics/${t.id}/`)}>{en ? t.en : t.pt}</a>); })}
+      </div>
+    </div>
+  </section>
+
+  {labs.length > 0 && (
+  <section class="stratum">
+    <div class="wrap">
+      <h2>{T.infra}</h2>
+      <div class="grid g-2" style="margin-top:1.5rem">
+        {labs.map(l => (
+          <a class="card" href={p('facilities/')} style="text-decoration:none">
+            <h3>{L(l, 'name')}</h3><p class="small">{L(l, 'summary')}</p>
+          </a>))}
+      </div>
+    </div>
+  </section>)}
+
+  <section class="stratum stratum--sunk">
+    <div class="wrap">
+      <h2>{T.pubs}</h2>
+      <div class="empty" style="margin-top:1rem">
+        <h3>{T.importH}</h3>
+        {en
+          ? <p>This area's publications are added by running the import from <span class="mono">backup-site-antigo/publications/</span> into <span class="mono">publications.json</span>, filtered by <span class="mono">areas: ["{a.id}"]</span>.</p>
+          : <p>As publicações desta área entram ao rodar a importação de <span class="mono">backup-site-antigo/publications/</span> para <span class="mono">publications.json</span>, filtradas por <span class="mono">areas: ["{a.id}"]</span>.</p>}
+      </div>
+    </div>
+  </section>
+</Base>

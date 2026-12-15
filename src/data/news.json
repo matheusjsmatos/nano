@@ -1,0 +1,87 @@
+{
+ "_doc": "Mural de noticias. Categorias: research | publication | thesis | award | opportunity | people | outreach | event.",
+ "news": [
+  {
+   "id": "trilha-itacolomi",
+   "date": "2026-07-11",
+   "category": "outreach",
+   "title_pt": "Grupo NANO realiza trilha ao Pico do Itacolomi",
+   "summary_pt": null,
+   "image": null,
+   "legacy_url": "/news/grupo-nano-ufop-realiza-trilha-ao-pico-do-itacolomi",
+   "terms": []
+  },
+  {
+   "id": "hpcspotlight-t2",
+   "date": null,
+   "category": "event",
+   "title_pt": "Segunda temporada do HPCSpotlight",
+   "summary_pt": null,
+   "image": null,
+   "legacy_url": "/news/segunda-temporada-hpcspotlight",
+   "terms": [
+    "hpc"
+   ]
+  },
+  {
+   "id": "livro-poesias",
+   "date": "2025-11-08",
+   "category": "outreach",
+   "title_pt": "Professores da UFOP publicam livro de poesias com arrecadação destinada à ONG de resgate animal",
+   "summary_pt": "O livro “Minas, Bahia & Poesia”, dos professores Mário Mazzoni (UFMG/UFOP) e Matheus Matos (UFOP), pesquisadores da pós-graduação em Física de Materiais (FIMAT), reúne poemas sobre amor, memória, tempo e território. Publicada de forma independente, a coletânea percorre o encontro entre Minas e Bahia, territórios afetivos dos autores — e a arrecadação é destinada a uma ONG de resgate animal. A parceria começou na física: em 2007, Matheus saiu da Bahia para ser orientado por Mário na UFMG. “Entre alguns cafezinhos com pão de queijo, […] percebemos que escrevíamos uns versos e falar sobre eles começou a ficar mais interessante que a própria física”, conta Mário. O livro está à venda na Amazon.",
+   "image": "media/carrossel/2025-11-livro-minas-bahia-poesia.jpg",
+   "legacy_url": null,
+   "terms": [],
+   "title_en": "UFOP professors publish a poetry book with proceeds going to an animal rescue NGO",
+   "summary_en": "“Minas, Bahia & Poesia”, by professors Mário Mazzoni (UFMG/UFOP) and Matheus Matos (UFOP), researchers in the Materials Physics graduate program (FIMAT), brings together poems about love, memory, time and place. Self-published, the collection travels between Minas Gerais and Bahia, the authors’ home regions — and its proceeds go to an animal rescue NGO. The partnership began in physics: in 2007, Matheus left Bahia to be supervised by Mário at UFMG. “Over coffee and pão de queijo, […] we realized we were both writing verses, and talking about them became more interesting than the physics itself,” says Mário. The book is available on Amazon (in Portuguese).",
+   "image_fit": "contain",
+   "link": "https://www.amazon.com.br/dp/B0G1L4MLLC",
+   "link_label_pt": "Comprar na Amazon",
+   "link_label_en": "Buy on Amazon",
+   "source_url": "https://ufop.br/noticias/extensao-cultura"
+  },
+  {
+   "id": "edital-posdoc-2022",
+   "date": "2022-01-01",
+   "category": "opportunity",
+   "expired": true,
+   "title_pt": "Edital de pós-doutorado 2022 — CAPES/FIMAT",
+   "summary_pt": null,
+   "image": null,
+   "legacy_url": "/news/edital-pós-doc-2022-capes-fimat",
+   "terms": []
+  },
+  {
+   "id": "small-2024-wse2-vanadio",
+   "date": "2024-10-08",
+   "category": "publication",
+   "title_pt": "Fator g gigante em monocamadas de WSe₂ dopadas com vanádio é tema de artigo na Small",
+   "summary_pt": "Medidas de magneto-fotoluminescência a 4 K mostram fatores g efetivos entre cerca de −27 e −69 para o éxciton ligado em monocamadas de WSe₂ dopadas com vanádio. O efeito desaparece à temperatura ambiente, o que aponta para um ordenamento magnético dos estados do vanádio em baixa temperatura — confirmado por cálculos ab initio, que mostram a quebra de degenerescência das bandas de valência nos vales K e K′. O trabalho reforça o potencial da engenharia de defeitos em materiais 2D para a spintrônica. Com participação do professor Matheus J. S. Matos.",
+   "title_en": "Giant g-factor in vanadium-doped WSe₂ monolayers featured in Small",
+   "summary_en": "Magneto-photoluminescence measurements at 4 K reveal effective g-factors between about −27 and −69 for the bound exciton in vanadium-doped WSe₂ monolayers. The effect vanishes at room temperature, pointing to a low-temperature magnetic ordering of the vanadium states — confirmed by ab initio calculations showing valence-band degeneracy breaking at the K and K′ valleys. The work highlights defect engineering of 2D materials for spintronics. With the participation of Prof. Matheus J. S. Matos.",
+   "image": "media/carrossel/2024-10-small-wse2-vanadio.jpg",
+   "link": "https://doi.org/10.1002/smll.202405434",
+   "terms": [
+    "2d-materials",
+    "tmd",
+    "doping",
+    "magnetic-properties",
+    "dft"
+   ]
+  },
+  {
+   "id": "cpl-2024-n6-gaiolas",
+   "date": "2024-04-16",
+   "category": "publication",
+   "title_pt": "Cristais moleculares de N₆ em gaiola previstos por algoritmo evolutivo ab initio",
+   "summary_pt": "Artigo na Chemical Physics Letters (vol. 844) usa um algoritmo evolutivo ab initio para prever cristais moleculares de polinitrogênio N₆ com geometrias em forma de gaiola. Autores: Wellington D. Freitas, Mário S. C. Mazzoni (UFMG), Matheus J. S. Matos (NANO/UFOP) e Breno R. L. Galvão (CEFET-MG).",
+   "title_en": "Cage-like N₆ molecular crystals predicted with an ab initio evolutionary algorithm",
+   "summary_en": "An article in Chemical Physics Letters (vol. 844) uses an ab initio evolutionary algorithm to predict molecular crystals of polynitrogen N₆ with cage-like geometries. Authors: Wellington D. Freitas, Mário S. C. Mazzoni (UFMG), Matheus J. S. Matos (NANO/UFOP) and Breno R. L. Galvão (CEFET-MG).",
+   "image": "media/carrossel/2024-04-cpl-n6-gaiolas.jpg",
+   "link": "https://doi.org/10.1016/j.cplett.2024.141262",
+   "terms": [
+    "dft"
+   ]
+  }
+ ]
+}

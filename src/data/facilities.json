@@ -1,0 +1,532 @@
+{
+  "_doc": "Laboratorios do Grupo NANO e infraestrutura multiusuaria do DEFIS. Dados fornecidos pelos coordenadores. Nenhum equipamento inventado.",
+  "_logos": "public/media/labs/. Faltam: logo do LED e do Lab de Espectroscopia Raman.",
+  "facilities": [
+    {
+      "id": "lab-dme",
+      "name": "Laboratório de Dinâmica Molecular e Estrutura Eletrônica",
+      "name_en": "Molecular Dynamics and Electronic Structure Laboratory",
+      "short": "DME",
+      "type": "computational",
+      "area": "computational-physics",
+      "room": "ICEB I — sala 111",
+      "room_en": "ICEB I — room 111",
+      "logo": "media/brand/nano-logo.png",
+      "coordinators": [
+        "matos-matheus"
+      ],
+      "faculty": [
+        "matos-matheus",
+        "batista-ronaldo",
+        "oliveira-alan"
+      ],
+      "contact": "matheusmatos@ufop.edu.br",
+      "links": [],
+      "legacy_url": "https://nano.ufop.br/computational-physics-cp",
+      "summary_pt": "Dedicado ao avanço da estrutura eletrônica e da dinâmica molecular, com aplicações que vão de moléculas isoladas a materiais e nanoestruturas. A simulação computacional dá acesso a informações frequentemente inalcançáveis só por via experimental.",
+      "summary_en": "Dedicated to advancing electronic structure and molecular dynamics, with applications ranging from isolated molecules to materials and nanostructures. Computer simulation provides access to information that is often unreachable by experiment alone.",
+      "lines_pt": [
+        "Propriedades eletrônicas de materiais e moléculas por teoria do funcional da densidade",
+        "Simulação dos movimentos de átomos e moléculas ao longo do tempo, revelando estabilidade, reações e interações",
+        "Materiais 2D: grafeno, dicalcogenetos de metais de transição e materiais magnéticos",
+        "Sistemas auto-organizados em superfícies, para catálise e sensores",
+        "Projeto e otimização de nanoestruturas para eletrônica, fotônica e ciência dos materiais",
+        "Biofísica: base molecular de processos biológicos, descoberta de fármacos e biomateriais",
+        "Eletrônica orgânica: moléculas para células solares mais eficientes e estáveis"
+      ],
+      "specs": [
+        {
+          "label": "Cluster",
+          "value": "Beowulf — Dínamo"
+        },
+        {
+          "label": "Gerenciador de filas",
+          "value": "OpenPBS"
+        },
+        {
+          "label": "Sistema operacional",
+          "value": "CentOS"
+        },
+        {
+          "label": "Nós",
+          "value": "~40"
+        },
+        {
+          "label": "Núcleos por nó",
+          "value": "4 a 128"
+        }
+      ],
+      "lines_en": [
+        "Electronic properties of materials and molecules from density functional theory",
+        "Simulation of the motion of atoms and molecules over time, revealing stability, reactions and interactions",
+        "2D materials: graphene, transition metal dichalcogenides and magnetic materials",
+        "Self-organized systems on surfaces, for catalysis and sensors",
+        "Design and optimization of nanostructures for electronics, photonics and materials science",
+        "Biophysics: the molecular basis of biological processes, drug discovery and biomaterials",
+        "Organic electronics: molecules for more efficient and stable solar cells"
+      ],
+      "specs_en": [
+        {
+          "label": "Cluster",
+          "value": "Beowulf — Dínamo"
+        },
+        {
+          "label": "Queue manager",
+          "value": "OpenPBS"
+        },
+        {
+          "label": "Operating system",
+          "value": "CentOS"
+        },
+        {
+          "label": "Nodes",
+          "value": "~40"
+        },
+        {
+          "label": "Cores per node",
+          "value": "4 to 128"
+        }
+      ],
+      "techniques": [
+        "dft",
+        "molecular-dynamics",
+        "hpc"
+      ],
+      "photo": null
+    },
+    {
+      "id": "lab-microscopia",
+      "name": "Laboratório de Microscopia",
+      "name_en": "Microscopy Laboratory",
+      "short": "SPM",
+      "type": "experimental",
+      "area": "scanning-probe-microscopy",
+      "room": "ICEB I — sala 101",
+      "room_en": "ICEB I — room 101",
+      "logo": "media/labs/labAFM.png",
+      "coordinators": [
+        "barboza-ana-paula",
+        "prado-mariana"
+      ],
+      "faculty": [
+        "barboza-ana-paula",
+        "prado-mariana"
+      ],
+      "contact": "ana.barboza@ufop.edu.br",
+      "contact_2": "mariana.prado@ufop.edu.br",
+      "links": [
+        {
+          "label": "Instagram",
+          "url": "https://www.instagram.com/lab.microscopia/"
+        }
+      ],
+      "legacy_url": "https://nano.ufop.br/scanning-probe-microscopy-spm",
+      "summary_pt": "Produz, modifica e compreende propriedades de nanomateriais. A microscopia de varredura por sonda permite visualizar e manipular superfícies com precisão atômica — caracterizando topografia e propriedades elétricas, magnéticas e mecânicas locais, em materiais e sistemas biológicos, e realizando manipulações altamente localizadas na escala nanométrica.",
+      "summary_en": "Produces, modifies and understands the properties of nanomaterials. Scanning probe microscopy makes it possible to visualize and manipulate surfaces with atomic precision — characterizing topography and local electrical, magnetic and mechanical properties in materials and biological systems, and performing highly localized manipulations at the nanometer scale.",
+      "lines_pt": [
+        "Produção de nanomateriais por esfoliação de minerais e de materiais 2D sintéticos, mecânica e em fase líquida",
+        "Caracterização detalhada de estruturas obtidas por esfoliação",
+        "Desenvolvimento de filmes orgânicos ultrafinos por métodos de autoconstrução",
+        "Integração de nanocelulose em sistemas híbridos com nanomateriais"
+      ],
+      "equipment": [
+        {
+          "group": "Microscopia de sonda",
+          "items": [
+            "Microscópio de força atômica Park XE7 — patrimônio Cod8ID70R/24",
+            "Módulos EFM e SKPM",
+            "Controle ambiental"
+          ]
+        }
+      ],
+      "lines_en": [
+        "Production of nanomaterials by mechanical and liquid-phase exfoliation of minerals and synthetic 2D materials",
+        "Detailed characterization of structures obtained by exfoliation",
+        "Development of ultrathin organic films by self-assembly methods",
+        "Integration of nanocellulose into hybrid systems with nanomaterials"
+      ],
+      "equipment_en": [
+        {
+          "group": "Scanning probe microscopy",
+          "items": [
+            "Park XE7 atomic force microscope — asset Cod8ID70R/24",
+            "EFM and SKPM modules",
+            "Environmental control"
+          ]
+        }
+      ],
+      "techniques": [
+        "spm",
+        "afm",
+        "exfoliation",
+        "self-assembly",
+        "electromechanical"
+      ],
+      "photo": null
+    },
+    {
+      "id": "lab-raman",
+      "name": "Laboratório de Espectroscopia Raman",
+      "name_en": "Raman Spectroscopy Laboratory",
+      "short": "Raman",
+      "type": "experimental",
+      "area": "raman-spectroscopy",
+      "room": "ICEB I — sala 125",
+      "room_en": "ICEB I — room 125",
+      "logo": null,
+      "coordinators": [
+        "soares-jaqueline"
+      ],
+      "faculty": [
+        "soares-jaqueline",
+        "pimenta-marcos"
+      ],
+      "faculty_extra": [
+        "Edson José de Carvalho"
+      ],
+      "contact": "jssoares@ufop.edu.br",
+      "links": [],
+      "legacy_url": "https://nano.ufop.br/raman-spectroscopy-rs",
+      "summary_pt": "Caracterização de materiais por espectroscopia Raman e fotoluminescência, com mapeamento espacial automatizado.",
+      "summary_en": "Materials characterization by Raman spectroscopy and photoluminescence, with automated spatial mapping.",
+      "lines_pt": [
+        "Caracterização óptica por espectroscopia Raman",
+        "Fotoluminescência",
+        "Mapeamento Raman com estágio XY automatizado"
+      ],
+      "equipment": [
+        {
+          "group": "Espectroscopia",
+          "items": [
+            "Sistema SMS (Standard Microscope Spectroscopy) — HORIBA",
+            "Laser de 514 nm",
+            "Laser de 785 nm",
+            "Estágio XY automatizado para mapeamento Raman"
+          ]
+        }
+      ],
+      "lines_en": [
+        "Optical characterization by Raman spectroscopy",
+        "Photoluminescence",
+        "Raman mapping with an automated XY stage"
+      ],
+      "equipment_en": [
+        {
+          "group": "Spectroscopy",
+          "items": [
+            "SMS (Standard Microscope Spectroscopy) system — HORIBA",
+            "514 nm laser",
+            "785 nm laser",
+            "Automated XY stage for Raman mapping"
+          ]
+        }
+      ],
+      "techniques": [
+        "raman",
+        "photoluminescence"
+      ],
+      "photo": null
+    },
+    {
+      "id": "led",
+      "name": "LED — Laboratório de Eletroquímica e Difusão",
+      "name_en": "LED — Electrochemistry and Diffusion Laboratory",
+      "short": "LED",
+      "type": "experimental",
+      "area": "films-and-surfaces",
+      "room": null,
+      "logo": null,
+      "coordinators": [
+        "manhabosco-taise"
+      ],
+      "faculty": [
+        "manhabosco-taise",
+        "batista-ronaldo",
+        "oliveira-alan"
+      ],
+      "contact": "taise@ufop.edu.br",
+      "links": [
+        {
+          "label": "Instagram",
+          "url": "https://www.instagram.com/led.ufop/"
+        }
+      ],
+      "legacy_url": "https://nano.ufop.br/films-and-surfaces-fs",
+      "summary_pt": "Preparação e caracterização eletroquímica e de difusão em filmes finos e ultrafinos cerâmicos, poliméricos e metálicos, além de cerâmicas para aplicações magnéticas.",
+      "summary_en": "Preparation and electrochemical and diffusion characterization of ceramic, polymeric and metallic thin and ultrathin films, as well as ceramics for magnetic applications.",
+      "lines_pt": [
+        "Eletrodeposição de hidroxiapatita com incorporação de nanoestruturas",
+        "Deposição de carbono tipo diamante (DLC)",
+        "Polianilina com incorporação de nanoestruturas",
+        "Produção e caracterização de cerâmicas de BiFeO₃ dopadas"
+      ],
+      "equipment": [
+        {
+          "group": "Tratamento térmico",
+          "items": [
+            "Forno mufla Electro Therm — até 1300 °C",
+            "Forno INTI — até 1600 °C",
+            "Fornos — até 1200 °C",
+            "Estufa a vácuo"
+          ]
+        },
+        {
+          "group": "Eletroquímica",
+          "items": [
+            "Potenciostato/galvanostato Autolab com espectroscopia de impedância eletroquímica",
+            "Potenciostato/galvanostato Microquímica",
+            "Fontes de alimentação"
+          ]
+        },
+        {
+          "group": "Deposição e vácuo",
+          "items": [
+            "Evaporadora por feixe de elétrons Edwards",
+            "Bombas de vácuo"
+          ]
+        },
+        {
+          "group": "Preparação de amostras",
+          "items": [
+            "Cortadeira",
+            "Politriz automática",
+            "Prensa hidráulica de 15 toneladas",
+            "Máquina de abrasão para estudos de difusão",
+            "Banho ultrassônico",
+            "Centrífuga"
+          ]
+        },
+        {
+          "group": "Apoio analítico",
+          "items": [
+            "Balanças analíticas",
+            "pHmetro",
+            "Destilador de água",
+            "Banho termostático"
+          ]
+        }
+      ],
+      "lines_en": [
+        "Electrodeposition of hydroxyapatite incorporating nanostructures",
+        "Deposition of diamond-like carbon (DLC)",
+        "Polyaniline incorporating nanostructures",
+        "Production and characterization of doped BiFeO₃ ceramics"
+      ],
+      "equipment_en": [
+        {
+          "group": "Heat treatment",
+          "items": [
+            "Electro Therm muffle furnace — up to 1300 °C",
+            "INTI furnace — up to 1600 °C",
+            "Furnaces — up to 1200 °C",
+            "Vacuum oven"
+          ]
+        },
+        {
+          "group": "Electrochemistry",
+          "items": [
+            "Autolab potentiostat/galvanostat with electrochemical impedance spectroscopy",
+            "Microquímica potentiostat/galvanostat",
+            "Power supplies"
+          ]
+        },
+        {
+          "group": "Deposition and vacuum",
+          "items": [
+            "Edwards electron-beam evaporator",
+            "Vacuum pumps"
+          ]
+        },
+        {
+          "group": "Sample preparation",
+          "items": [
+            "Cutting machine",
+            "Automatic polisher",
+            "15-ton hydraulic press",
+            "Abrasion machine for diffusion studies",
+            "Ultrasonic bath",
+            "Centrifuge"
+          ]
+        },
+        {
+          "group": "Analytical support",
+          "items": [
+            "Analytical balances",
+            "pH meter",
+            "Water distiller",
+            "Thermostatic bath"
+          ]
+        }
+      ],
+      "techniques": [
+        "electrodeposition",
+        "eis",
+        "ebeam",
+        "diffusion",
+        "corrosion"
+      ],
+      "photo": null
+    },
+    {
+      "id": "scnano",
+      "name": "SCNano — Laboratório de Síntese e Caracterização de Nanomateriais",
+      "name_en": "SCNano — Nanomaterials Synthesis and Characterization Laboratory",
+      "short": "SCNano",
+      "type": "experimental",
+      "area": "nanomaterials",
+      "room": "ICEB I — sala 105",
+      "room_en": "ICEB I — room 105",
+      "logo": "media/labs/scnano.jpg",
+      "coordinators": [
+        "almeida-ive"
+      ],
+      "faculty": [
+        "almeida-ive"
+      ],
+      "contact": "ive.almeida@ufop.edu.br",
+      "links": [],
+      "legacy_url": "https://nano.ufop.br/nanomaterials-growth-and-synthesis",
+      "summary_pt": "Crescimento e síntese controlada de nanomateriais bidimensionais e compósitos funcionais, com processos de alta temperatura, manuseio seguro de precursores, caracterização óptica e elétrica, e integração em dispositivos.",
+      "summary_en": "Controlled growth and synthesis of two-dimensional nanomaterials and functional composites, with high-temperature processes, safe handling of precursors, optical and electrical characterization, and integration into devices.",
+      "lines_pt": [
+        "Síntese de nanomateriais 2D: crescimento controlado de MoS₂ por CVD, investigando temperatura, precursores, substratos (SiO₂, Al₂O₃, mica, cobre) e efeitos de dopagem para obter monocamadas, heteroestruturas e filmes",
+        "Produção e caracterização de nanocompósitos: tintas e compósitos de nanocelulose e nanotubos de carbono, estudando interações físico-químicas, estabilidade coloidal e percolação elétrica",
+        "Caracterização avançada em colaboração com a UFOP e a UFMG: Raman, SPM, difração de raios X, microscopia eletrônica de varredura, fotoluminescência e medidas elétricas e ópticas",
+        "Fabricação de dispositivos: sensores resistivos, plataformas microfluídicas e dispositivos flexíveis",
+        "Estudos de interface e engenharia de substratos: como as propriedades térmicas, químicas e topográficas do substrato afetam nucleação, bordas, strain e aderência no crescimento de MoS₂"
+      ],
+      "equipment": [
+        {
+          "group": "Crescimento",
+          "items": [
+            "Fornos de alta temperatura para CVD"
+          ]
+        },
+        {
+          "group": "Segurança química",
+          "items": [
+            "Capelas de exaustão para manuseio de precursores"
+          ]
+        }
+      ],
+      "lines_en": [
+        "Synthesis of 2D nanomaterials: controlled CVD growth of MoS₂, investigating temperature, precursors, substrates (SiO₂, Al₂O₃, mica, copper) and doping effects to obtain monolayers, heterostructures and films",
+        "Production and characterization of nanocomposites: inks and composites of nanocellulose and carbon nanotubes, studying physicochemical interactions, colloidal stability and electrical percolation",
+        "Advanced characterization in collaboration with UFOP and UFMG: Raman, SPM, X-ray diffraction, scanning electron microscopy, photoluminescence and electrical and optical measurements",
+        "Device fabrication: resistive sensors, microfluidic platforms and flexible devices",
+        "Interface studies and substrate engineering: how the thermal, chemical and topographic properties of the substrate affect nucleation, edges, strain and adhesion in MoS₂ growth"
+      ],
+      "equipment_en": [
+        {
+          "group": "Growth",
+          "items": [
+            "High-temperature CVD furnaces"
+          ]
+        },
+        {
+          "group": "Chemical safety",
+          "items": [
+            "Fume hoods for precursor handling"
+          ]
+        }
+      ],
+      "techniques": [
+        "cvd",
+        "nanocellulose",
+        "sensors",
+        "interfaces"
+      ],
+      "photo": null
+    },
+    {
+      "id": "lpa-cpcmat",
+      "name": "LPA — Laboratório de Preparação de Amostras",
+      "name_en": "LPA — Sample Preparation Laboratory",
+      "short": "LPA",
+      "type": "multiuser",
+      "area": null,
+      "room": null,
+      "logo": "media/labs/lpa.png",
+      "logo_2": "media/labs/cpcmat.png",
+      "coordinators": [
+        "prado-mariana"
+      ],
+      "faculty": [],
+      "contact": "cpcmat@ufop.edu.br",
+      "phone": "(31) 3559-1667",
+      "address": "Rua Quatro, S/N — Ouro Preto, MG — CEP 35402-136",
+      "links": [
+        {
+          "label": "CPCMat — LPA",
+          "url": "https://cpcmat.ufop.br/lpa"
+        }
+      ],
+      "summary_pt": "O LPA-DEFIS integra a Central de Produção e Caracterização de Materiais do Departamento de Física. É infraestrutura multiusuária, aberta ao ensino e à pesquisa, para preparo e caracterização de amostras.",
+      "summary_en": "LPA-DEFIS is part of the Materials Production and Characterization Center of the Department of Physics. It is a multi-user facility, open to teaching and research, for sample preparation and characterization.",
+      "lines_pt": [
+        "Análise e caracterização de materiais",
+        "Nanociência e nanotecnologia",
+        "Métodos preparativos"
+      ],
+      "equipment": [
+        {
+          "group": "Preparo de água",
+          "items": [
+            "Destilador Quimis Q-341.24 — Cod745CKG/26",
+            "Milli-Q Academic Qgard 1 — Cod6QI89U/26"
+          ]
+        },
+        {
+          "group": "Dispersão e mistura",
+          "items": [
+            "Ultrassom de banho Unique USC2850 — CodGUS285/26",
+            "Ultrassom de ponta Sonics VCX500 — Cod9ZGI44/26",
+            "Misturador de alto cisalhamento Silverson L5M-A — CodGAU703/26"
+          ]
+        },
+        {
+          "group": "Separação e microscopia",
+          "items": [
+            "Centrífuga Benfer BMC — Cod4KO4Q3/26",
+            "Microscópio metalográfico invertido Optech BE079 — CodGG289H/26"
+          ]
+        }
+      ],
+      "lines_en": [
+        "Materials analysis and characterization",
+        "Nanoscience and nanotechnology",
+        "Preparative methods"
+      ],
+      "equipment_en": [
+        {
+          "group": "Water purification",
+          "items": [
+            "Quimis Q-341.24 distiller — Cod745CKG/26",
+            "Milli-Q Academic Qgard 1 — Cod6QI89U/26"
+          ]
+        },
+        {
+          "group": "Dispersion and mixing",
+          "items": [
+            "Unique USC2850 ultrasonic bath — CodGUS285/26",
+            "Sonics VCX500 probe sonicator — Cod9ZGI44/26",
+            "Silverson L5M-A high-shear mixer — CodGAU703/26"
+          ]
+        },
+        {
+          "group": "Separation and microscopy",
+          "items": [
+            "Benfer BMC centrifuge — Cod4KO4Q3/26",
+            "Optech BE079 inverted metallographic microscope — CodGG289H/26"
+          ]
+        }
+      ],
+      "techniques": [
+        "exfoliation",
+        "2d-materials"
+      ],
+      "photo": null,
+      "note_en": "DEFIS facility, not exclusive to NANO. Coordinated by Mariana de Castro Prado, a faculty member of the group."
+    }
+  ]
+}

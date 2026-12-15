@@ -1,0 +1,33 @@
+---
+import Base from '../../layouts/Base.astro';
+import areas from '../../data/areas.json';
+import people from '../../data/people.json';
+import { useLang } from '../../i18n.js';
+const { lang = 'pt' } = Astro.props;
+const { L, href: p } = useLang(lang);
+const T = lang === 'en' ? {
+  title: 'Research',
+  lede: 'Five areas, one scale. The group combines first-principles simulation, optical spectroscopy, scanning probe microscopy, surface electrochemistry and nanomaterials synthesis.',
+} : {
+  title: 'Pesquisa',
+  lede: 'Cinco áreas, uma escala. O grupo combina simulação de primeiros princípios, espectroscopia óptica, microscopia de sonda, eletroquímica de superfícies e síntese de nanomateriais.',
+};
+const name = (id) => people.faculty.find(f => f.id === id)?.name ?? id;
+---
+<Base title={T.title} lang={lang}>
+  <section class="stratum">
+    <div class="wrap">
+      <h1>{T.title}</h1>
+      <p class="lede">{T.lede}</p>
+      <div class="areas" style="margin-top:3rem">
+        {areas.areas.map(a => (
+          <a class="area" href={p(`research/${a.id}/`)} style={`--wl:var(--nm-${a.laser_nm})`}>
+            <span class="area__nm">{a.laser_nm} nm</span>
+            <span><span class="area__name">{L(a, 'name')}</span><span class="area__q">{L(a, 'question')}</span></span>
+            <span class="area__heads">{a.heads.map(name).join(' · ')}</span>
+          </a>
+        ))}
+      </div>
+    </div>
+  </section>
+</Base>

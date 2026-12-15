@@ -1,0 +1,70 @@
+---
+import Base from '../layouts/Base.astro';
+import areas from '../data/areas.json';
+import people from '../data/people.json';
+import { useLang } from '../i18n.js';
+
+const { lang = 'pt' } = Astro.props;
+const { href: p, L } = useLang(lang);
+const en = lang === 'en';
+const name = (id) => people.faculty.find(f => f.id === id)?.name ?? id;
+const T = en ? {
+  title: 'Join NANO',
+  lede: 'Find the area closest to what you want to study and write directly to the faculty member in charge. A short message saying what interests you and what you have done so far is enough to start the conversation.',
+  note: 'This page does not advertise openings or scholarships. When an opportunity is open, it is posted on the news board.',
+  levels: [
+    ['Undergraduate research', 'For UFOP undergraduate students. This is where most people start — and many go on to a master’s degree here.'],
+    ['Undergraduate thesis', 'Undergraduate thesis (TCC) projects supervised by the group’s faculty, in any of the five areas.'],
+    ['Master’s and PhD', 'Through the FIMAT (Materials Physics) and REDEMAT (Materials Engineering) graduate programs.'],
+    ['Postdoctoral research', 'Subject to available calls and fellowships. Write directly to the faculty member whose research line is closest to your work.'],
+    ['Visiting researchers and collaborations', 'Research stays, joint projects and collaborations with other groups.'],
+  ],
+  whom: 'Whom to contact', area: 'Area', fac: 'Faculty',
+} : {
+  title: 'Venha para o NANO',
+  lede: 'Procure a área que mais se aproxima do que você quer estudar e escreva direto ao docente responsável. Uma mensagem curta dizendo o que te interessa e o que você já fez basta para começar a conversa.',
+  note: 'Esta página não anuncia vagas ou bolsas. Quando houver oportunidade aberta, ela aparece no mural de notícias.',
+  levels: [
+    ['Iniciação científica', 'Para estudantes de graduação da UFOP. É por onde a maioria começa — e boa parte segue para o mestrado aqui mesmo.'],
+    ['Trabalho de conclusão de curso', 'Projetos de TCC orientados pelos docentes do grupo, em qualquer das cinco áreas.'],
+    ['Mestrado e doutorado', 'Pelos programas FIMAT (Física de Materiais) e REDEMAT (Engenharia de Materiais).'],
+    ['Pós-doutorado', 'Conforme editais e bolsas disponíveis. Escreva diretamente ao docente cuja linha se aproxima do seu trabalho.'],
+    ['Pesquisadores visitantes e colaborações', 'Estadias, projetos conjuntos e colaborações com outros grupos.'],
+  ],
+  whom: 'A quem escrever', area: 'Área', fac: 'Docentes',
+};
+---
+<Base title={T.title} lang={lang}>
+  <section class="stratum">
+    <div class="wrap">
+      <h1>{T.title}</h1>
+      <p class="lede">{T.lede}</p>
+      <p class="small muted">{T.note}</p>
+    </div>
+  </section>
+
+  <section class="stratum stratum--sunk">
+    <div class="wrap">
+      <div class="grid g-2">
+        {T.levels.map(([t, d]) => (
+          <div><h3>{t}</h3><p class="small">{d}</p></div>))}
+      </div>
+    </div>
+  </section>
+
+  <section class="stratum">
+    <div class="wrap">
+      <h2>{T.whom}</h2>
+      <table class="tbl" style="margin-top:1.5rem">
+        <thead><tr><th>{T.area}</th><th>{T.fac}</th></tr></thead>
+        <tbody>
+          {areas.areas.map(a => (
+            <tr>
+              <td><a href={p(`research/${a.id}/`)}>{L(a, 'name')}</a></td>
+              <td>{a.heads.map(name).join(' · ')}</td>
+            </tr>))}
+        </tbody>
+      </table>
+    </div>
+  </section>
+</Base>

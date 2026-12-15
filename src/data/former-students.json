@@ -1,0 +1,609 @@
+{
+  "_doc": "Formacao no NANO. Importado do scriptLattes (teste-01). Uma entrada por formacao concluida: quem concluiu dois niveis no grupo aparece duas vezes, uma por nivel.",
+  "_convencao": "scriptLattes usa 'Orientador' e 'Supervisor'. Em POSDOC, Supervisor = orientador principal. Em tese e dissertacao, mantido como coorientacao.",
+  "_temas_posdoc": "Fornecidos diretamente pelo grupo — o Lattes nao registra titulo para supervisao de pos-doutorado.",
+  "multinivel": [
+    {
+      "pessoa": "Juliana Aparecida Gonçalves",
+      "niveis": [
+        "MSC 2016",
+        "PHD 2020",
+        "POSDOC 2021"
+      ]
+    },
+    {
+      "pessoa": "Tássylla Oliveira Fonseca",
+      "niveis": [
+        "TCC 2014",
+        "PHD 2021"
+      ]
+    },
+    {
+      "pessoa": "Wellington Damaceno de Freitas",
+      "niveis": [
+        "MSC 2019",
+        "PHD 2025"
+      ]
+    },
+    {
+      "pessoa": "Alysson Alves Pinto",
+      "niveis": [
+        "MSC 2019",
+        "PHD 2023"
+      ]
+    },
+    {
+      "pessoa": "Alan Custódio dos Reis Souza",
+      "niveis": [
+        "MSC 2018",
+        "PHD 2022"
+      ]
+    },
+    {
+      "pessoa": "Rafael Freitas Dias",
+      "niveis": [
+        "MSC 2013",
+        "PHD 2018"
+      ]
+    },
+    {
+      "pessoa": "Bruno Henrique da Silva e Mendonça",
+      "niveis": [
+        "MSC 2015",
+        "PHD 2021"
+      ]
+    }
+  ],
+  "former": [
+    {
+      "name": "Clóvis Guerim Vieira",
+      "level": "POSDOC",
+      "end_year": 2025,
+      "thesis_title": "Descrição de propriedades eletrônicas do NiPS₃ para descrição de experimentos de ARPES",
+      "program": "UFOP",
+      "advisor": "matos-matheus",
+      "co_advisor": null,
+      "funding": "CNPq",
+      "terms": [
+        "dft",
+        "2d-materials",
+        "electronic-properties",
+        "magnetic-properties"
+      ],
+      "current_position": null
+    },
+    {
+      "name": "Nestor Javier Fajardo Reina",
+      "level": "POSDOC",
+      "end_year": 2024,
+      "thesis_title": "Propriedades eletrônicas e mecânicas de sílica 2D",
+      "program": "UFOP",
+      "advisor": "matos-matheus",
+      "co_advisor": null,
+      "funding": "FAPEMIG",
+      "terms": [
+        "dft",
+        "2d-materials",
+        "electronic-properties",
+        "mechanical-properties"
+      ],
+      "current_position": null
+    },
+    {
+      "name": "Rebecca Vasconcellos Botelho de Medeiros",
+      "level": "POSDOC",
+      "end_year": 2023,
+      "thesis_title": "Revestimentos biocerâmicos aprimorados, reforçados com talco nanoestruturado",
+      "program": "UFOP",
+      "advisor": "manhabosco-taise",
+      "co_advisor": null,
+      "funding": "CAPES",
+      "terms": [
+        "electrodeposition",
+        "hydroxyapatite",
+        "talc",
+        "biophysics",
+        "thin-films"
+      ],
+      "current_position": null
+    },
+    {
+      "name": "Juliana Aparecida Gonçalves",
+      "level": "POSDOC",
+      "end_year": 2021,
+      "thesis_title": null,
+      "program": "UFOP",
+      "advisor": "batista-ronaldo",
+      "co_advisor": null,
+      "funding": null,
+      "terms": [
+        "dft",
+        "hbn"
+      ],
+      "current_position": null
+    },
+    {
+      "name": "Regiane do Nascimento",
+      "level": "POSDOC",
+      "end_year": 2015,
+      "thesis_title": null,
+      "program": "UFOP",
+      "advisor": "oliveira-alan",
+      "co_advisor": null,
+      "funding": "CAPES",
+      "terms": [
+        "molecular-dynamics"
+      ],
+      "current_position": null
+    },
+    {
+      "name": "Michelle de Oliveira",
+      "level": "PHD",
+      "end_year": 2026,
+      "thesis_title": "Eletrodeposição de hidroxiapatita com incorporação de novos materiais 2D",
+      "program": "Engenharia de Materiais — UFOP",
+      "advisor": "manhabosco-taise",
+      "co_advisor": null,
+      "funding": "CAPES",
+      "terms": [
+        "electrodeposition",
+        "hydroxyapatite",
+        "2d-materials",
+        "biophysics"
+      ],
+      "current_position": null
+    },
+    {
+      "name": "Wellington Damaceno de Freitas",
+      "level": "PHD",
+      "end_year": 2025,
+      "thesis_title": "Predição de novas fases cristalinas de polinitrogênio via algoritmos evolutivos: potencial aplicação como materiais de alta densidade energética",
+      "program": "Modelagem Matemática e Computacional — CEFET-MG",
+      "advisor": null,
+      "co_advisor": "matos-matheus",
+      "funding": null,
+      "terms": [
+        "dft",
+        "structural-properties",
+        "energy"
+      ],
+      "current_position": null
+    },
+    {
+      "name": "Fernando Brandão Rodrigues da Silva",
+      "level": "PHD",
+      "end_year": 2024,
+      "thesis_title": "Desenvolvimento e caracterização de revestimentos compósitos de poliuretano com incorporação de rejeito magnético obtido a partir do beneficiamento da rocha fosfática",
+      "program": "Engenharia de Materiais — UFOP",
+      "advisor": "manhabosco-taise",
+      "co_advisor": null,
+      "funding": null,
+      "terms": [
+        "thin-films",
+        "corrosion",
+        "magnetic-properties",
+        "mining"
+      ],
+      "current_position": null
+    },
+    {
+      "name": "Allan Kleyton Muniz Pinto",
+      "level": "PHD",
+      "end_year": 2023,
+      "thesis_title": "Compostos diamondol tipo B-C-N: estabilidade e propriedades eletrônicas",
+      "program": "Física — UFPB",
+      "advisor": null,
+      "co_advisor": "matos-matheus",
+      "funding": "CAPES",
+      "terms": [
+        "dft",
+        "electronic-properties",
+        "hbn"
+      ],
+      "current_position": null
+    },
+    {
+      "name": "Alysson Alves Pinto",
+      "level": "PHD",
+      "end_year": 2023,
+      "thesis_title": "Investigação de propriedades eletrônicas, estruturais e de transporte com polarização de spins em nanoestruturas 2D",
+      "program": "Engenharia de Materiais — UFOP",
+      "advisor": "oliveira-alan",
+      "co_advisor": "batista-ronaldo",
+      "funding": "CAPES",
+      "terms": [
+        "dft",
+        "2d-materials",
+        "electronic-properties",
+        "magnetic-properties"
+      ],
+      "current_position": null
+    },
+    {
+      "name": "Alan Custódio dos Reis Souza",
+      "level": "PHD",
+      "end_year": 2022,
+      "thesis_title": "Ab initio investigations in two-dimensional nanomaterials: electronic and structural properties",
+      "program": "Física — UFMG",
+      "advisor": null,
+      "co_advisor": "matos-matheus",
+      "funding": "CAPES",
+      "terms": [
+        "dft",
+        "2d-materials",
+        "structural-properties"
+      ],
+      "current_position": null
+    },
+    {
+      "name": "Ana Carolina Ferreira de Brito",
+      "level": "PHD",
+      "end_year": 2022,
+      "thesis_title": "Nanocompósitos funcionais de colágeno tipo I e nanomateriais bidimensionais: desenvolvimento e caracterização",
+      "program": "Engenharia de Materiais — UFOP",
+      "advisor": "manhabosco-taise",
+      "co_advisor": "barboza-ana-paula",
+      "funding": "CNPq",
+      "terms": [
+        "2d-materials",
+        "biophysics",
+        "mechanical-properties"
+      ],
+      "current_position": null
+    },
+    {
+      "name": "Bruno Henrique da Silva e Mendonça",
+      "level": "PHD",
+      "end_year": 2021,
+      "thesis_title": "Mobilidade da água confinada em nanotubos de carbono deformados: uma análise via dinâmica molecular",
+      "program": "Física — UFRGS",
+      "advisor": null,
+      "co_advisor": "oliveira-alan",
+      "funding": "CNPq",
+      "terms": [
+        "molecular-dynamics",
+        "nanowires",
+        "diffusion"
+      ],
+      "current_position": null
+    },
+    {
+      "name": "Tássylla Oliveira Fonseca",
+      "level": "PHD",
+      "end_year": 2021,
+      "thesis_title": "Diagrama de fases da água confinada: o modelo de gás de rede associativo para o confinamento",
+      "program": "Física — UFRGS",
+      "advisor": null,
+      "co_advisor": "oliveira-alan",
+      "funding": "CNPq",
+      "terms": [
+        "molecular-dynamics",
+        "self-assembly"
+      ],
+      "current_position": null
+    },
+    {
+      "name": "Juliana Aparecida Gonçalves",
+      "level": "PHD",
+      "end_year": 2020,
+      "thesis_title": "Estudo de nanofitas de h-BN e nanofitas de SiC por primeiros princípios",
+      "program": "Física — UFPB",
+      "advisor": null,
+      "co_advisor": "batista-ronaldo",
+      "funding": "CAPES",
+      "terms": [
+        "dft",
+        "hbn",
+        "defects"
+      ],
+      "current_position": null
+    },
+    {
+      "name": "Rafael Freitas Dias",
+      "level": "PHD",
+      "end_year": 2018,
+      "thesis_title": "Investigação de bordas em materiais bidimensionais: propriedades de dobras e furos",
+      "program": "Física Aplicada — UFV",
+      "advisor": "batista-ronaldo",
+      "co_advisor": null,
+      "funding": "CAPES",
+      "terms": [
+        "dft",
+        "2d-materials",
+        "defects"
+      ],
+      "current_position": null
+    },
+    {
+      "name": "Cláudia Karina Barbosa de Vasconcelos",
+      "level": "PHD",
+      "end_year": 2016,
+      "thesis_title": "Modelos efetivos para separação solvente-soluto através de nanoestruturas: teoria e simulações computacionais",
+      "program": "Engenharia de Materiais — UFOP",
+      "advisor": "oliveira-alan",
+      "co_advisor": null,
+      "funding": "CAPES",
+      "terms": [
+        "molecular-dynamics",
+        "diffusion"
+      ],
+      "current_position": "Professora na PUC Minas"
+    },
+    {
+      "name": "Sabrina Silva Carara",
+      "level": "PHD",
+      "end_year": 2010,
+      "thesis_title": "Estudo da interação entre metais e nanoestruturas de carbono por primeiros princípios",
+      "program": "Física — UFMG",
+      "advisor": null,
+      "co_advisor": "batista-ronaldo",
+      "funding": null,
+      "terms": [
+        "dft",
+        "graphene",
+        "electronic-properties"
+      ],
+      "current_position": null
+    },
+    {
+      "name": "Wanderson Fernandes da Silva",
+      "level": "TCC",
+      "end_year": 2026,
+      "thesis_title": "O uso da espectroscopia Raman como ferramenta para caracterização de minerais preciosos",
+      "program": "Física — UFOP",
+      "advisor": "soares-jaqueline",
+      "co_advisor": null,
+      "funding": null,
+      "terms": [
+        "raman",
+        "structural-properties",
+        "mining"
+      ],
+      "current_position": null
+    },
+    {
+      "name": "Bethina Ribeiro Ruas",
+      "level": "TCC",
+      "end_year": 2025,
+      "thesis_title": "Previsão teórica de cristais moleculares orgânicos com algoritmos evolutivos",
+      "program": "Física — UFOP",
+      "advisor": "matos-matheus",
+      "co_advisor": null,
+      "funding": "CNPq",
+      "terms": [
+        "dft",
+        "structural-properties",
+        "organic-electronics"
+      ],
+      "current_position": null
+    },
+    {
+      "name": "Gisele Almeida Silva",
+      "level": "TCC",
+      "end_year": 2025,
+      "thesis_title": "Fabricação e caracterização topográfica de nanoporos por meio do método de figuras por respiração associado ao spin coating",
+      "program": "Física — UFOP",
+      "advisor": "prado-mariana",
+      "co_advisor": null,
+      "funding": null,
+      "terms": [
+        "afm",
+        "thin-films",
+        "interfaces"
+      ],
+      "current_position": null
+    },
+    {
+      "name": "Rayssa de Oliveira Matos",
+      "level": "TCC",
+      "end_year": 2025,
+      "thesis_title": "Comportamento elétrico de tintas de nanotubos de carbono e nanocelulose TEMPO-oxidada: resposta sensorial e percolação funcional sob umidade",
+      "program": "Física — UFOP",
+      "advisor": "almeida-ive",
+      "co_advisor": null,
+      "funding": "PROPP UFOP",
+      "terms": [
+        "nanocellulose",
+        "nanowires",
+        "sensors"
+      ],
+      "current_position": null
+    },
+    {
+      "name": "Wilcker César Silva Oliveira",
+      "level": "TCC",
+      "end_year": 2025,
+      "thesis_title": "Efeitos de campo elétrico e pressão nas propriedades ópticas e eletrônicas de poucas camadas de Sb₂S₃",
+      "program": "Física — UFOP",
+      "advisor": "matos-matheus",
+      "co_advisor": null,
+      "funding": null,
+      "terms": [
+        "dft",
+        "strain",
+        "optical-properties",
+        "electronic-properties"
+      ],
+      "current_position": null
+    },
+    {
+      "name": "Fellipe Augusto Santiago da Silva",
+      "level": "TCC",
+      "end_year": 2024,
+      "thesis_title": "Produção de estruturas bidimensionais de gipsita por esfoliação em meio líquido",
+      "program": "Física — IFMG",
+      "advisor": "prado-mariana",
+      "co_advisor": null,
+      "funding": null,
+      "terms": [
+        "exfoliation",
+        "2d-materials"
+      ],
+      "current_position": null
+    },
+    {
+      "name": "Karina Alves Cândido da Silva",
+      "level": "TCC",
+      "end_year": 2024,
+      "thesis_title": "Modulação de propriedades eletro-ópticas de dissulfeto de molibdênio com trans-resveratrol",
+      "program": "Física — UFOP",
+      "advisor": "matos-matheus",
+      "co_advisor": null,
+      "funding": "CNPq",
+      "terms": [
+        "tmd",
+        "optical-properties",
+        "doping"
+      ],
+      "current_position": null
+    },
+    {
+      "name": "Michael Stanley da Silva",
+      "level": "TCC",
+      "end_year": 2023,
+      "thesis_title": "Eletrodeposição de revestimentos compósitos de hidroxiapatita com talco sobre substrato de liga de titânio",
+      "program": "Engenharia Metalúrgica — UFOP",
+      "advisor": "soares-jaqueline",
+      "co_advisor": null,
+      "funding": null,
+      "terms": [
+        "electrodeposition",
+        "hydroxyapatite",
+        "talc"
+      ],
+      "current_position": null
+    },
+    {
+      "name": "Junio de Oliveira Maciel",
+      "level": "TCC",
+      "end_year": 2022,
+      "thesis_title": "Estudo de interação de moléculas de C₆₀ com grafeno utilizando dinâmica molecular",
+      "program": "Física — UFOP",
+      "advisor": "matos-matheus",
+      "co_advisor": null,
+      "funding": null,
+      "terms": [
+        "molecular-dynamics",
+        "graphene"
+      ],
+      "current_position": null
+    },
+    {
+      "name": "Samuel Marques de Sousa",
+      "level": "TCC",
+      "end_year": 2022,
+      "thesis_title": "Produção e caracterização de filmes poliméricos de PVC e PVA e esfoliação em fase líquida de talco e grafeno",
+      "program": "Engenharia Civil — IFMG",
+      "advisor": "prado-mariana",
+      "co_advisor": null,
+      "funding": null,
+      "terms": [
+        "exfoliation",
+        "thin-films",
+        "talc",
+        "graphene"
+      ],
+      "current_position": null
+    },
+    {
+      "name": "Hércules Camilo Piovezana Corcini",
+      "level": "TCC",
+      "end_year": 2021,
+      "thesis_title": "Automatização do processamento de dados em experimentos de indentação de nanomateriais",
+      "program": "Engenharia de Controle e Automação — UFOP",
+      "advisor": "almeida-ive",
+      "co_advisor": null,
+      "funding": null,
+      "terms": [
+        "mechanical-properties"
+      ],
+      "current_position": null
+    },
+    {
+      "name": "Felipe Martins Silva",
+      "level": "TCC",
+      "end_year": 2019,
+      "thesis_title": "Estudo de primeiros princípios sobre o efeito de deformações nas propriedades eletrônicas e ópticas de monocamadas de InSe",
+      "program": "Física — UFOP",
+      "advisor": "matos-matheus",
+      "co_advisor": null,
+      "funding": "CNPq",
+      "terms": [
+        "dft",
+        "strain",
+        "electronic-properties",
+        "optical-properties"
+      ],
+      "current_position": null
+    },
+    {
+      "name": "Djalma Dothling de Carvalho Filho",
+      "level": "TCC",
+      "end_year": 2018,
+      "thesis_title": "Iluminação residencial",
+      "program": "Engenharia Civil — IFMG",
+      "advisor": "prado-mariana",
+      "co_advisor": null,
+      "funding": null,
+      "terms": [],
+      "current_position": null
+    },
+    {
+      "name": "Tiago Rodrigues Maciel",
+      "level": "TCC",
+      "end_year": 2018,
+      "thesis_title": "Utilização da embalagem Tetra Pak como isolamento térmico de galpões comerciais e industriais",
+      "program": "Engenharia Civil — IFMG",
+      "advisor": "prado-mariana",
+      "co_advisor": null,
+      "funding": null,
+      "terms": [],
+      "current_position": null
+    },
+    {
+      "name": "Camila Roberta Nogueira",
+      "level": "TCC",
+      "end_year": 2017,
+      "thesis_title": "Estudo comparativo entre concreto comum e concreto nanoestruturado",
+      "program": "Engenharia Civil — UNA",
+      "advisor": "almeida-ive",
+      "co_advisor": null,
+      "funding": null,
+      "terms": [
+        "mechanical-properties"
+      ],
+      "current_position": null
+    },
+    {
+      "name": "Sergio Fernando Curcio",
+      "level": "TCC",
+      "end_year": 2017,
+      "thesis_title": "Estudo das propriedades fluorescentes da ftalocianina de hidróxido de alumínio na presença de nanotubos de carbono funcionalizados",
+      "program": "Física — UFOP",
+      "advisor": "soares-jaqueline",
+      "co_advisor": null,
+      "funding": null,
+      "terms": [
+        "photoluminescence",
+        "nanowires",
+        "doping"
+      ],
+      "current_position": null
+    },
+    {
+      "name": "Tássylla Oliveira Fonseca",
+      "level": "TCC",
+      "end_year": 2014,
+      "thesis_title": "Um modelo simples para a separação soluto-solvente: simulações computacionais",
+      "program": "Física — UFOP",
+      "advisor": "oliveira-alan",
+      "co_advisor": null,
+      "funding": "CNPq",
+      "terms": [
+        "molecular-dynamics",
+        "diffusion"
+      ],
+      "current_position": null
+    }
+  ]
+}

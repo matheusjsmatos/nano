@@ -1,0 +1,8 @@
+---
+import V from '../../../views/topics/Topic.astro';
+import tax from '../../../data/taxonomy.json';
+export function getStaticPaths() {
+  return tax.terms.map((t) => ({ params: { term: t.id }, props: { t } }));
+}
+---
+<V t={Astro.props.t} lang="en" />

@@ -1,0 +1,62 @@
+---
+// Mural de logos. Usa a imagem quando existe; cai para um rótulo tipográfico
+// quando o logo ainda não foi fornecido, para nunca renderizar imagem quebrada.
+const { items, title = null, note = null } = Astro.props;
+const base = import.meta.env.BASE_URL;
+const p = (s) => (base + s).replace(/\/{2,}/g, '/');
+---
+{title && <h2>{title}</h2>}
+{note && <p class="muted small" style="margin-bottom:1.5rem">{note}</p>}
+
+<ul class="wall">
+  {items.map((f) => {
+    const inner = f.logo
+      ? <img src={p(f.logo)} alt={f.full ?? f.name} loading="lazy" />
+      : <span class="wall__label">{f.name}</span>;
+    return (
+      <li>
+        {f.url
+          ? <a href={f.url} title={f.full ?? f.name} rel="noopener">{inner}</a>
+          : <span class="wall__static" title={f.full ?? f.name}>{inner}</span>}
+      </li>
+    );
+  })}
+</ul>
+
+<style>
+  .wall {
+    list-style: none; padding: 0; margin: 0;
+    display: flex; flex-wrap: wrap; align-items: center;
+    gap: clamp(1.5rem, 3.5vw, 2.5rem);
+  }
+  .wall li { display: flex; }
+  .wall a, .wall__static { display: block; border-radius: 3px; }
+
+  .wall img {
+    height: 46px; width: auto; max-width: 180px; object-fit: contain; display: block;
+    opacity: .85;
+    transition: opacity .2s ease, transform .2s ease;
+  }
+  /* o realce responde ao item inteiro, não só ao link — assim Vale, Gorceix
+     e demais logos sem URL reagem igual aos que têm */
+  .wall li:hover img { opacity: 1; transform: translateY(-2px); }
+
+  /* No escuro, logos de tinta preta sumiriam no grafite. Em vez de inverter
+     (o que estraga logos coloridos e os de fundo branco), damos a cada um uma
+     placa clara — funciona para tinta escura, fundo branco e cor, sem exceção. */
+  [data-theme='dark'] .wall a,
+  [data-theme='dark'] .wall__static {
+    background: #F2F0EC; padding: .55rem .75rem;
+    box-shadow: 0 0 0 1px rgba(255,255,255,.08);
+  }
+  [data-theme='dark'] .wall img { opacity: .92; }
+  [data-theme='dark'] .wall li:hover img { opacity: 1; }
+
+  .wall__label {
+    font-family: var(--sans); font-weight: 600; font-size: var(--t-s); color: var(--slate);
+    border: 1px solid var(--line); border-radius: 2px; padding: .7rem 1rem; display: block;
+  }
+  [data-theme='dark'] .wall__static .wall__label { color: #5C6260; border-color: rgba(0,0,0,.14); }
+
+  @media (max-width: 560px) { .wall img { height: 34px; } }
+</style>

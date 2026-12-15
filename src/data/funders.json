@@ -1,0 +1,113 @@
+{
+  "_doc": "Agencias de fomento, parceiros e programas de pos-graduacao. O campo logo so e preenchido quando o arquivo existe em public/media/. Sem logo, o LogoWall mostra rotulo tipografico em vez de imagem quebrada.",
+  "funders": [
+    {
+      "id": "cnpq",
+      "name": "CNPq",
+      "full": "Conselho Nacional de Desenvolvimento Científico e Tecnológico",
+      "logo": "media/funders/cnpq.png",
+      "url": "https://www.gov.br/cnpq/"
+    },
+    {
+      "id": "fapemig",
+      "name": "FAPEMIG",
+      "full": "Fundação de Amparo à Pesquisa do Estado de Minas Gerais",
+      "logo": "media/funders/fapemig.png",
+      "url": "http://www.fapemig.br/"
+    },
+    {
+      "id": "capes",
+      "name": "CAPES",
+      "full": "Coordenação de Aperfeiçoamento de Pessoal de Nível Superior",
+      "logo": "media/funders/capes.png",
+      "url": "https://www.gov.br/capes/"
+    },
+    {
+      "id": "finep",
+      "name": "FINEP",
+      "full": "Financiadora de Estudos e Projetos",
+      "logo": "media/funders/finep.png",
+      "url": "http://www.finep.gov.br/"
+    },
+    {
+      "id": "inct",
+      "name": "INCT Nanocarbono",
+      "full": "Instituto Nacional de Ciência e Tecnologia em Nanocarbono e Materiais 2D",
+      "logo": "media/funders/inct.png",
+      "url": null
+    },
+    {
+      "id": "rede2d",
+      "name": "Rede 2D",
+      "full": "Rede Mineira de Pesquisa em Materiais Bidimensionais e suas Aplicações",
+      "logo": "media/funders/rede2d.png",
+      "url": null
+    },
+    {
+      "id": "vale",
+      "name": "Vale",
+      "full": "Vale S.A.",
+      "logo": "media/funders/vale.png",
+      "url": null
+    },
+    {
+      "id": "gorceix",
+      "name": "Fundação Gorceix",
+      "full": "Fundação Gorceix",
+      "logo": "media/funders/gorceix.png",
+      "url": null
+    },
+    {
+      "id": "embrapii",
+      "name": "EMBRAPII",
+      "full": "Empresa Brasileira de Pesquisa e Inovação Industrial",
+      "logo": "media/funders/embrapii.png",
+      "url": "https://embrapii.org.br/"
+    },
+    {
+      "id": "sms",
+      "name": "SMS Group",
+      "full": "SMS Group Metalurgia do Brasil",
+      "logo": null,
+      "url": null
+    },
+    {
+      "id": "nanoview",
+      "name": "NanoView",
+      "full": "NanoView Nanotecnologia Ltda",
+      "logo": "media/funders/nanoview.png",
+      "url": null
+    }
+  ],
+  "programs": [
+    {
+      "id": "fimat",
+      "name": "FIMAT",
+      "full": "Pós-Graduação em Física de Materiais — UFOP",
+      "logo": "media/programs/fimat.png",
+      "url": "https://fimat.ufop.br/"
+    },
+    {
+      "id": "redemat",
+      "name": "REDEMAT",
+      "full": "Rede Temática em Engenharia de Materiais — UFOP/UEMG/CETEC",
+      "logo": "media/programs/redemat.png",
+      "url": "https://redemat.ufop.br/"
+    },
+    {
+      "id": "fisica-ufmg",
+      "name": "Física — UFMG",
+      "full": "Pós-Graduação em Física — Universidade Federal de Minas Gerais",
+      "logo": "media/programs/fisica-ufmg.png",
+      "url": "https://www.pos.fisica.ufmg.br/"
+    },
+    {
+      "id": "mmc-cefet",
+      "name": "MMC — CEFET-MG",
+      "full": "Pós-Graduação em Modelagem Matemática e Computacional — CEFET-MG",
+      "logo": "media/programs/Modelagem-Matematica-e-Computacional-CEFET-MG.jpg",
+      "url": "https://www.mmc.cefetmg.br/"
+    }
+  ],
+  "_outros_programas": "O scriptLattes registra ainda coorientacoes em Fisica na UFPB, UFRGS, UFES e UFV. Nao entraram no mural por serem pontuais."
+}

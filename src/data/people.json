@@ -1,0 +1,384 @@
+{
+  "_doc": "Docentes e pessoas ativas. Ex-alunos em former-students*.json; ativos em students-active.json. IDs Lattes confirmados via scriptLattes e cruzados com o REDEMAT.",
+  "_fotos": "Caminho relativo, SEM barra inicial. O layout prefixa o base do GitHub Pages. Arquivos em public/media/people/. Ao trocar uma foto, o nome do arquivo tem que bater com o caminho aqui.",
+  "faculty": [
+    {
+      "id": "oliveira-alan",
+      "name": "Alan Barros de Oliveira",
+      "name_full": "Alan Barros de Oliveira",
+      "slug": "alan-barros-de-oliveira",
+      "title_pt": "Professor",
+      "title_en": "Professor",
+      "email": "oliveira@ufop.edu.br",
+      "lattes": "2373454332205980",
+      "orcid": null,
+      "photo": "media/people/alan-barros-de-oliveira.jpg",
+      "head_of": [
+        "computational-physics",
+        "films-and-surfaces"
+      ],
+      "collaborator_in": [
+        "raman-spectroscopy",
+        "scanning-probe-microscopy",
+        "nanomaterials"
+      ],
+      "programs": [
+        "REDEMAT"
+      ],
+      "terms": [
+        "molecular-dynamics",
+        "dft",
+        "self-assembly",
+        "diffusion",
+        "hpc",
+        "biophysics"
+      ],
+      "bio_pt": null
+    },
+    {
+      "id": "barboza-ana-paula",
+      "name": "Ana Paula M. Barboza",
+      "name_full": "Ana Paula Moreira Barboza",
+      "slug": "ana-paula-m-barboza",
+      "title_pt": "Professora Adjunta",
+      "title_en": "Adjunct Professor",
+      "email": "ana.barboza@ufop.edu.br",
+      "lattes": "4012812193989993",
+      "orcid": null,
+      "photo": "media/people/ana-paula-moreira-barboza.jpg",
+      "head_of": [
+        "scanning-probe-microscopy"
+      ],
+      "collaborator_in": [
+        "films-and-surfaces"
+      ],
+      "programs": [
+        "REDEMAT"
+      ],
+      "terms": [
+        "afm",
+        "spm",
+        "2d-materials",
+        "talc",
+        "electromechanical",
+        "mechanical-properties",
+        "biophysics"
+      ],
+      "bio_pt": null
+    },
+    {
+      "id": "almeida-ive",
+      "name": "Ive Silvestre de Almeida",
+      "name_full": "Ive Silvestre de Almeida",
+      "slug": "ive-silvestre-de-almeida",
+      "title_pt": "Professora",
+      "title_en": "Professor",
+      "email": "ive.almeida@ufop.edu.br",
+      "lattes": "8756368667136851",
+      "orcid": null,
+      "photo": "media/people/ive-silvestre-de-almeida.jpg",
+      "head_of": [
+        "nanomaterials"
+      ],
+      "collaborator_in": [
+        "raman-spectroscopy"
+      ],
+      "programs": [
+        "REDEMAT"
+      ],
+      "terms": [
+        "cvd",
+        "2d-materials",
+        "nanocellulose",
+        "quantum-dots",
+        "nanoelectronics",
+        "sensors"
+      ],
+      "bio_pt": null
+    },
+    {
+      "id": "soares-jaqueline",
+      "name": "Jaqueline S. Soares",
+      "name_full": "Jaqueline dos Santos Soares",
+      "slug": "jaqueline-s-soares",
+      "title_pt": "Professora",
+      "title_en": "Professor",
+      "email": "jssoares@ufop.edu.br",
+      "lattes": "1641624738512086",
+      "orcid": null,
+      "photo": "media/people/jaqueline-soares.gif",
+      "head_of": [
+        "raman-spectroscopy"
+      ],
+      "collaborator_in": [
+        "nanomaterials",
+        "films-and-surfaces"
+      ],
+      "programs": [
+        "FIMAT"
+      ],
+      "terms": [
+        "raman",
+        "photoluminescence",
+        "nanowires",
+        "tmd",
+        "optical-properties"
+      ],
+      "bio_pt": null
+    },
+    {
+      "id": "brant-juliana",
+      "name": "Juliana C. Brant",
+      "name_full": "Juliana Caldeira Brant",
+      "slug": "juliana-c-brant",
+      "title_pt": "Professora",
+      "title_en": "Professor",
+      "email": "jcbrant@ufop.edu.br",
+      "lattes": "0559001373784925",
+      "orcid": null,
+      "photo": "media/people/juliana-brant.jpg",
+      "head_of": [
+        "raman-spectroscopy"
+      ],
+      "collaborator_in": [],
+      "programs": [],
+      "terms": [
+        "raman",
+        "photoluminescence",
+        "graphene",
+        "optical-properties"
+      ],
+      "bio_pt": null
+    },
+    {
+      "id": "matos-matheus",
+      "name": "Matheus J. S. Matos",
+      "name_full": "Matheus Josué de Souza Matos",
+      "slug": "matheus-j-s-matos",
+      "title_pt": "Professor",
+      "title_en": "Professor",
+      "email": "matheusmatos@ufop.edu.br",
+      "lattes": "6221953730638193",
+      "orcid": null,
+      "photo": "media/people/matos-matheus.jpg",
+      "head_of": [
+        "computational-physics"
+      ],
+      "collaborator_in": [
+        "raman-spectroscopy",
+        "scanning-probe-microscopy",
+        "films-and-surfaces",
+        "nanomaterials"
+      ],
+      "programs": [
+        "REDEMAT",
+        "FIMAT"
+      ],
+      "terms": [
+        "dft",
+        "2d-materials",
+        "moire",
+        "minibands",
+        "electronic-properties",
+        "hbn",
+        "strain"
+      ],
+      "bio_pt": null,
+      "links": [
+        {
+          "label": "LinkedIn",
+          "url": "https://www.linkedin.com/in/matheus-j-s-matos-b1567783/"
+        },
+        {
+          "label": "YouTube",
+          "url": "https://www.youtube.com/@MATH.JO.Official"
+        },
+        {
+          "label": "Spotify",
+          "url": "https://open.spotify.com/artist/3vlEyKUfDbIClsV0Ev3BdQ"
+        },
+        {
+          "label": "Deezer",
+          "url": "https://link.deezer.com/s/32gvGIhusqMopDt6f1Is8"
+        },
+        {
+          "label": "Instagram",
+          "url": "https://www.instagram.com/mateumatos"
+        },
+        {
+          "label": "TikTok",
+          "url": "https://www.tiktok.com/@mateumatos"
+        },
+        {
+          "label": "Linktree",
+          "url": "https://linktr.ee/MatheusJSMAtos"
+        }
+      ]
+    },
+    {
+      "id": "prado-mariana",
+      "name": "Mariana C. Prado",
+      "name_full": "Mariana de Castro Prado",
+      "slug": "mariana-c-prado",
+      "title_pt": "Professora",
+      "title_en": "Professor",
+      "email": "mariana.prado@ufop.edu.br",
+      "lattes": "6547688274068001",
+      "orcid": null,
+      "photo": "media/people/mariana-prado.gif",
+      "head_of": [
+        "scanning-probe-microscopy"
+      ],
+      "collaborator_in": [],
+      "programs": [],
+      "terms": [
+        "afm",
+        "spm",
+        "2d-materials",
+        "exfoliation",
+        "interfaces",
+        "talc"
+      ],
+      "bio_pt": null
+    },
+    {
+      "id": "batista-ronaldo",
+      "name": "Ronaldo J. C. Batista",
+      "name_full": "Ronaldo Junio Campos Batista",
+      "slug": "ronaldo-j-c-batista",
+      "title_pt": "Professor",
+      "title_en": "Professor",
+      "email": null,
+      "lattes": "4374918656241879",
+      "orcid": null,
+      "photo": "media/people/fotoronaldo.jpeg",
+      "head_of": [
+        "computational-physics",
+        "films-and-surfaces"
+      ],
+      "collaborator_in": [
+        "raman-spectroscopy",
+        "scanning-probe-microscopy",
+        "nanomaterials"
+      ],
+      "programs": [],
+      "terms": [
+        "dft",
+        "molecular-dynamics",
+        "2d-materials",
+        "electronic-properties",
+        "thin-films",
+        "defects",
+        "hbn"
+      ],
+      "bio_pt": null
+    },
+    {
+      "id": "manhabosco-taise",
+      "name": "Taíse M. Manhabosco",
+      "name_full": "Taíse Matte Manhabosco",
+      "slug": "taise-m-manhabosco",
+      "title_pt": "Professora",
+      "title_en": "Professor",
+      "email": "taise@ufop.edu.br",
+      "lattes": "9945942332231660",
+      "orcid": null,
+      "photo": "media/people/taise-matte-manhabosco.png",
+      "head_of": [
+        "films-and-surfaces"
+      ],
+      "collaborator_in": [
+        "scanning-probe-microscopy"
+      ],
+      "programs": [
+        "REDEMAT"
+      ],
+      "terms": [
+        "electrodeposition",
+        "eis",
+        "thin-films",
+        "dlc",
+        "hydroxyapatite",
+        "corrosion",
+        "biophysics"
+      ],
+      "bio_pt": null
+    },
+    {
+      "id": "pimenta-marcos",
+      "name": "Marcos A. Pimenta",
+      "name_full": "Marcos Assunção Pimenta",
+      "slug": "marcos-a-pimenta",
+      "title_pt": "Professor Colaborador",
+      "title_en": "Collaborating Professor",
+      "collaborator": true,
+      "email": null,
+      "institution": "UFMG",
+      "lattes": null,
+      "orcid": null,
+      "photo": "media/people/marcos-pimenta.gif",
+      "head_of": [
+        "raman-spectroscopy"
+      ],
+      "collaborator_in": [],
+      "programs": [],
+      "terms": [
+        "raman",
+        "phonons",
+        "2d-materials",
+        "graphene",
+        "tmd"
+      ],
+      "bio_pt": null
+    }
+  ],
+  "postdocs": [],
+  "students": [],
+  "collaborators": [
+    {
+      "name": "Bernardo R. A. Neves",
+      "institution": "UFMG",
+      "type": "scientific_collaboration"
+    },
+    {
+      "name": "Mário S. C. Mazzoni",
+      "institution": "UFMG",
+      "type": "scientific_collaboration"
+    },
+    {
+      "name": "Hélio Chacham",
+      "institution": "UFMG",
+      "type": "scientific_collaboration"
+    },
+    {
+      "name": "Breno R. L. Galvão",
+      "institution": "CEFET-MG",
+      "type": "scientific_collaboration"
+    },
+    {
+      "name": "Edésia M. B. de Sousa",
+      "institution": "CDTN",
+      "type": "scientific_collaboration"
+    },
+    {
+      "name": "Elisângela S. Pinto",
+      "institution": null,
+      "type": "scientific_collaboration"
+    },
+    {
+      "name": "Marcelo M. Viana",
+      "institution": "UFMG",
+      "type": "scientific_collaboration"
+    },
+    {
+      "name": "Thonimar V. de Alencar Souza",
+      "institution": null,
+      "type": "scientific_collaboration"
+    },
+    {
+      "name": "Antonio E. de Freitas",
+      "institution": null,
+      "type": "scientific_collaboration"
+    }
+  ]
+}

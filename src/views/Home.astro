@@ -1,0 +1,140 @@
+---
+import Base from '../layouts/Base.astro';
+import Moire from '../components/Moire.astro';
+import LogoWall from '../components/LogoWall.astro';
+import Carrossel from '../components/Carrossel.astro';
+import areas from '../data/areas.json';
+import people from '../data/people.json';
+import funders from '../data/funders.json';
+import news from '../data/news.json';
+import active from '../data/students-active.json';
+import fs from '../data/former-students.json';
+import fsMsc from '../data/former-students-msc.json';
+import fsIc from '../data/former-students-ic.json';
+import { useLang } from '../i18n.js';
+
+const { lang = 'pt' } = Astro.props;
+const { href: p, L, t } = useLang(lang);
+const en = lang === 'en';
+const T = en ? {
+  line: 'We study how the arrangement of atoms determines what a material is capable of doing.',
+  ctaR: 'Explore our research', ctaP: 'Meet the group',
+  lede: 'We are a group in the Department of Physics at UFOP that brings together experiment and theory in condensed matter physics and nanoscience. Five laboratories, nine faculty members, and one shared question: what emerges when matter is organized atom by atom.',
+  areas: 'Five areas',
+  areasNote: 'Each area has its own wavelength: 405, 488, 532, 633 and 785 nm — the laser lines we use to excite materials.',
+  fac: 'faculty members', labs: 'laboratories', act: 'currently in training', done: 'completed degrees',
+  numNote: 'Figures computed from the structured databases, never hard-coded in the component.',
+  news: 'News', dateTbc: 'date to be confirmed', allNews: 'See all news',
+  prog: 'Graduate programs', progNote: 'Programs in which NANO faculty supervise and co-supervise master’s and doctoral students.',
+} : {
+  line: 'Estudamos como a organização dos átomos determina o que um material é capaz de fazer.',
+  ctaR: 'Conheça a pesquisa', ctaP: 'Conheça o grupo',
+  lede: 'Somos um grupo do Departamento de Física da UFOP que reúne experimento e teoria em física da matéria condensada e nanociência. Cinco laboratórios, nove docentes, e uma pergunta comum: o que emerge quando a matéria é organizada átomo a átomo.',
+  areas: 'Cinco áreas',
+  areasNote: 'Cada área tem seu comprimento de onda: 405, 488, 532, 633 e 785 nm — as linhas de laser que usamos para excitar os materiais.',
+  fac: 'docentes', labs: 'laboratórios', act: 'em formação hoje', done: 'formações concluídas',
+  numNote: 'Números calculados a partir das bases estruturadas, nunca escritos à mão no componente.',
+  news: 'Notícias', dateTbc: 'data a confirmar', allNews: 'Ver o mural completo',
+  prog: 'Programas de pós-graduação', progNote: 'Programas em que os docentes do NANO orientam e coorientam mestrado e doutorado.',
+};
+const name = (id) => people.faculty.find((f) => f.id === id)?.name ?? id;
+
+// todos os números saem das bases, nenhum escrito à mão
+const nDocentes = people.faculty.filter((f) => !f.collaborator).length;
+const nAreas = areas.areas.length;
+const nAtivos = ['postdocs', 'phd', 'msc', 'ic'].reduce((n, k) => n + (active[k]?.length ?? 0), 0);
+const nFormados =
+  (fs.former?.length ?? 0) +
+  (fsMsc.msc?.length ?? 0) +
+  (fsIc.ic?.length ?? 0) +
+  (fsIc.outras_areas ?? fsIc.fora_do_escopo ?? []).length;
+const ptLang = en ? 'pt' : undefined;
+---
+
+<Base lang={lang}>
+  <section class="hero">
+    <Moire />
+    <div class="wrap hero__in">
+      <h1>NANO</h1>
+      <p class="hero__sub">The Nanoscale Physics Group — UFOP</p>
+      <p class="hero__line">{T.line}</p>
+      <div class="ctas">
+        <a class="cta cta--solid" href={p('research/')}>{T.ctaR}</a>
+        <a class="cta cta--ghost" href={p('people/')}>{T.ctaP}</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="stratum">
+    <div class="wrap">
+      <div class="offset" style="max-width:58ch">
+        <p class="lede">{T.lede}</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="stratum stratum--sunk">
+    <div class="wrap">
+      <Carrossel lang={lang} title={lang === 'en' ? 'Highlights' : 'Destaques'} />
+    </div>
+  </section>
+
+  <section class="stratum stratum--sunk">
+    <div class="wrap">
+      <h2>{T.areas}</h2>
+      <p class="muted small" style="margin-bottom:2rem">{T.areasNote}</p>
+      <div class="areas">
+        {areas.areas.map((a) => (
+          <a class="area" href={p(`research/${a.id}/`)} style={`--wl:var(--nm-${a.laser_nm})`}>
+            <span class="area__nm">{a.laser_nm} nm</span>
+            <span>
+              <span class="area__name">{L(a, 'name')}</span>
+              <span class="area__q">{L(a, 'question')}</span>
+            </span>
+            <span class="area__heads">{a.heads.map(name).join(' · ')}</span>
+          </a>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="stratum">
+    <div class="wrap">
+      <div class="grid g-4">
+        <div><div style="font-family:var(--sans);font-size:var(--t-3xl);font-weight:600">{nDocentes}</div><div class="muted small">{T.fac}</div></div>
+        <div><div style="font-family:var(--sans);font-size:var(--t-3xl);font-weight:600">{nAreas}</div><div class="muted small">{T.labs}</div></div>
+        <div><div style="font-family:var(--sans);font-size:var(--t-3xl);font-weight:600">{nAtivos}</div><div class="muted small">{T.act}</div></div>
+        <div>
+          <a href={p('people/former-students/')} style="text-decoration:none">
+            <div style="font-family:var(--sans);font-size:var(--t-3xl);font-weight:600">{nFormados}</div>
+            <div class="muted small">{T.done}</div>
+          </a>
+        </div>
+      </div>
+      <p class="small muted" style="margin-top:1.5rem">{T.numNote}</p>
+    </div>
+  </section>
+
+  <section class="stratum stratum--sunk">
+    <div class="wrap">
+      <h2>{T.news}</h2>
+      {en && <p class="muted small">{t('pt.only')}</p>}
+      <div class="grid g-3" style="margin-top:1.5rem">
+        {news.news.slice(0, 3).map((n) => (
+          <article class="card">
+            <div class="card__meta">{n.date ?? T.dateTbc}</div>
+            <h3 lang={ptLang}>{n.title_pt}</h3>
+            {n.summary_pt && <p class="small" lang={ptLang}>{n.summary_pt}</p>}
+          </article>
+        ))}
+      </div>
+      <p style="margin-top:1.5rem"><a href={p('news/')}>{T.allNews}</a></p>
+    </div>
+  </section>
+
+  <section class="stratum">
+    <div class="wrap">
+      <LogoWall items={funders.programs} title={T.prog} note={T.progNote} />
+    </div>
+  </section>
+</Base>

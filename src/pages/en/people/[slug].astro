@@ -1,0 +1,8 @@
+---
+import Person from '../../../views/people/Person.astro';
+import people from '../../../data/people.json';
+export function getStaticPaths() {
+  return people.faculty.map((f) => ({ params: { slug: f.slug }, props: { f } }));
+}
+---
+<Person f={Astro.props.f} lang="en" />

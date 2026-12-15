@@ -1,0 +1,178 @@
+---
+import Base from '../layouts/Base.astro';
+import facilities from '../data/facilities.json';
+import areas from '../data/areas.json';
+import people from '../data/people.json';
+import tax from '../data/taxonomy.json';
+import { useLang } from '../i18n.js';
+
+const { lang = 'pt' } = Astro.props;
+const { L, href: p, asset } = useLang(lang);
+const en = lang === 'en';
+const T = en ? {
+  title: 'Facilities',
+  lede: (n) => `${n} experimental laboratories, the group's computing infrastructure and the Department of Physics multi-user facility, on the Morro do Cruzeiro campus.`,
+  multi: 'multi-user', logoOf: 'Logo of', logoCp: 'CPCMat logo', area: 'Area', lines: 'Research lines',
+  team: 'Team and contact', resp: 'Head', coord: 'Coordination', profs: 'Faculty', contact: 'Contact',
+  address: 'Address', specs: 'Specifications', equip: 'Equipment', pending: 'Pending',
+  TIPO: { computational: 'Computing infrastructure', experimental: 'Experimental laboratory', multiuser: 'Multi-user facility — DEFIS' },
+} : {
+  title: 'Laboratórios',
+  lede: (n) => `${n} laboratórios experimentais, a infraestrutura computacional do grupo e a central multiusuária do Departamento de Física, no campus Morro do Cruzeiro.`,
+  multi: 'multiusuário', logoOf: 'Logo do', logoCp: 'Logo da CPCMat', area: 'Área', lines: 'Linhas de pesquisa',
+  team: 'Equipe e contato', resp: 'Responsável', coord: 'Coordenação', profs: 'Professores', contact: 'Contato',
+  address: 'Endereço', specs: 'Especificações', equip: 'Equipamentos', pending: 'Pendente',
+  TIPO: { computational: 'Infraestrutura computacional', experimental: 'Laboratório experimental', multiuser: 'Infraestrutura multiusuária — DEFIS' },
+};
+const area = (id) => areas.areas.find((a) => a.id === id);
+const quem = (id) => people.faculty.find((f) => f.id === id);
+const term = (id) => tax.terms.find((t) => t.id === id);
+
+const labs = facilities.facilities;
+const nExp = labs.filter((l) => l.type === 'experimental').length;
+---
+
+<Base title={T.title} lang={lang}>
+  <section class="stratum">
+    <div class="wrap">
+      <h1>{T.title}</h1>
+      <p class="lede">{T.lede(nExp)}</p>
+
+      <ul class="labnav">
+        {labs.map((l) => {
+          const a = area(l.area);
+          return (
+            <li><a href={`#${l.id}`} style={`--wl:var(--nm-${a?.laser_nm ?? 488})`}>
+              <span class="labnav__name">{l.short}</span>
+              <span class="labnav__room">{L(l, 'room') ?? (l.type === 'multiuser' ? T.multi : '—')}</span>
+            </a></li>
+          );
+        })}
+      </ul>
+    </div>
+  </section>
+
+  {labs.map((l) => {
+    const a = area(l.area);
+    return (
+      <section class="stratum stratum--sunk" id={l.id} style={`--accent:var(--nm-${a?.laser_nm ?? 488})`}>
+        <div class="wrap">
+          <div class="labhead">
+            {(l.logo || l.logo_2) && (
+              <div class="labhead__logos">
+                {l.logo && <img src={asset(l.logo)} alt={`${T.logoOf} ${l.short}`} loading="lazy" />}
+                {l.logo_2 && <img src={asset(l.logo_2)} alt={T.logoCp} loading="lazy" />}
+              </div>
+            )}
+            <div>
+              <p class="mono muted">
+                {T.TIPO[l.type]}{L(l, 'room') && ` · ${L(l, 'room')}`}
+              </p>
+              <h2 style="margin-bottom:.3rem">{L(l, 'name')}</h2>
+              {a && <p class="small muted">{T.area}: <a href={p(`research/${a.id}/`)}>{L(a, 'name')}</a></p>}
+            </div>
+          </div>
+
+          <p style="max-width:66ch;margin-top:1.5rem">{L(l, 'summary')}</p>
+          {L(l, 'note') && <p class="small muted" style="max-width:66ch">{L(l, 'note')}</p>}
+
+          <div class="grid g-2" style="margin-top:2rem">
+            <div>
+              <h3 class="small hd">{T.lines}</h3>
+              <ul class="small" style="margin-top:.9rem;padding-left:1.1rem">
+                {L(l, 'lines')?.map((x) => <li style="margin-bottom:.45rem">{x}</li>)}
+              </ul>
+            </div>
+
+            <div>
+              <h3 class="small hd">{T.team}</h3>
+              <table class="tbl" style="margin-top:.9rem">
+                <tr><th style="width:8.5rem">{l.type === 'multiuser' ? T.resp : T.coord}</th><td>
+                  {l.coordinators.map((id, i) => (<>
+                    {i > 0 && <br />}
+                    <a href={p(`people/${quem(id)?.slug}/`)}>{quem(id)?.name}</a>
+                  </>))}
+                </td></tr>
+                {l.faculty?.length > 1 && (
+                  <tr><th>{T.profs}</th><td>
+                    {l.faculty.map((id) => quem(id)?.name).filter(Boolean).join(' · ')}
+                    {l.faculty_extra?.length > 0 && ` · ${l.faculty_extra.join(' · ')}`}
+                  </td></tr>
+                )}
+                <tr><th>{T.contact}</th><td>
+                  <a class="mono" href={`mailto:${l.contact}`}>{l.contact}</a>
+                  {l.contact_2 && <><br /><a class="mono" href={`mailto:${l.contact_2}`}>{l.contact_2}</a></>}
+                  {l.phone && <><br /><span class="mono">{l.phone}</span></>}
+                </td></tr>
+                {l.address && <tr><th>{T.address}</th><td class="small">{l.address}</td></tr>}
+                {l.links?.length > 0 && (
+                  <tr><th>Links</th><td>
+                    {l.links.map((k, i) => (<>{i > 0 && ' · '}<a href={k.url} rel="noopener">{k.label}</a></>))}
+                  </td></tr>
+                )}
+              </table>
+            </div>
+          </div>
+
+          {l.specs && (
+            <div style="margin-top:2.5rem">
+              <h3 class="small hd">{T.specs}</h3>
+              <table class="tbl" style="max-width:32rem;margin-top:.9rem">
+                {L(l, 'specs').map((s) => <tr><th>{s.label}</th><td class="mono">{s.value}</td></tr>)}
+              </table>
+            </div>
+          )}
+
+          {l.equipment && (
+            <div style="margin-top:2.5rem">
+              <h3 class="small hd">{T.equip}</h3>
+              <div class="grid g-3" style="margin-top:1.2rem">
+                {L(l, 'equipment').map((g) => (
+                  <div>
+                    <div class="card__meta" style="margin-bottom:.5rem">{g.group}</div>
+                    <ul class="small" style="padding-left:1.1rem;margin:0">
+                      {g.items.map((i) => <li style="margin-bottom:.3rem">{i}</li>)}
+                    </ul>
+                  </div>
+                ))}
+              </div>
+            </div>
+          )}
+
+          {l.techniques?.length > 0 && (
+            <div class="chips" style="margin-top:2rem">
+              {l.techniques.map((id) => { const t = term(id); return t && (
+                <a class="chip" href={p(`topics/${t.id}/`)}>{en ? t.en : t.pt}</a>); })}
+            </div>
+          )}
+
+          {!en && l.verify && <p class="small muted" style="margin-top:1.5rem">{T.pending}: {l.verify}</p>}
+        </div>
+      </section>
+    );
+  })}
+</Base>
+
+<style>
+  .hd { border-bottom: 2px solid var(--accent); padding-bottom: .4rem; display: inline-block; }
+
+  .labnav { list-style: none; padding: 0; margin: 2.5rem 0 0; display: flex; flex-wrap: wrap; gap: .75rem; }
+  .labnav a {
+    display: block; text-decoration: none; padding: .7rem 1rem;
+    border: 1px solid var(--line); border-left: 3px solid var(--wl); border-radius: 2px;
+    background: var(--paper-lift); transition: border-color .18s ease;
+  }
+  .labnav a:hover { border-color: var(--line-firm); border-left-color: var(--wl); }
+  .labnav__name { display: block; font-family: var(--sans); font-weight: 600; font-size: var(--t-s); }
+  .labnav__room { display: block; font-family: var(--sans); font-size: var(--t-xs); color: var(--slate); }
+
+  .labhead { display: flex; align-items: flex-start; gap: 1.75rem; flex-wrap: wrap; }
+  .labhead__logos { display: flex; align-items: center; gap: 1.1rem; flex: none; }
+  .labhead__logos img {
+    height: 84px; width: auto; max-width: 180px; object-fit: contain; display: block;
+  }
+  [data-theme='dark'] .labhead__logos img {
+    background: #F2F0EC; padding: .5rem .7rem; border-radius: 3px;
+  }
+  @media (max-width: 560px) { .labhead__logos img { height: 56px; } }
+</style>

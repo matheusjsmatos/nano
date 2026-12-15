@@ -1,0 +1,267 @@
+---
+// Perfil de docente (pt e en). Orientações vêm dos arquivos de alunos;
+// publicações e periódicos, de publications.json.
+import Base from '../../layouts/Base.astro';
+import areas from '../../data/areas.json';
+import tax from '../../data/taxonomy.json';
+import active from '../../data/students-active.json';
+import fs from '../../data/former-students.json';
+import fsMsc from '../../data/former-students-msc.json';
+import fsIc from '../../data/former-students-ic.json';
+import pubsData from '../../data/publications.json';
+import { useLang } from '../../i18n.js';
+
+const { f, lang = 'pt' } = Astro.props;
+const { L, href: p, asset } = useLang(lang);
+const en = lang === 'en';
+const T = en ? {
+  head: 'Leads', collab: 'Collaborates in', grad: 'Graduate programs', email: 'E-mail', links: 'Links',
+  topics: 'Research topics', ongoing: 'Ongoing supervision', done: 'Completed supervision',
+  coadv: 'co-supervision', tbc: 'title to be confirmed', allTraining: 'See all training at NANO',
+  none: 'No supervision on record', noneTxt: 'This professor does not appear as supervisor or co-supervisor in the scriptLattes data imported so far.',
+  recent: 'Recent articles', allPubs: 'See all {n} articles', journals: 'Journals with most articles',
+  jCol: 'Journal', nCol: 'Articles', since: 'Since', portrait: 'Portrait of',
+  pubNote: 'Journal articles recorded in the Lattes CV (scriptLattes), deduplicated by DOI.',
+  level: { POSDOC: 'Postdoc', PHD: 'PhD', MSC: "Master's", TCC: 'Undergraduate thesis', IC: 'Undergraduate research' },
+  dept: 'DEFIS/ICEB — UFOP',
+} : {
+  head: 'Responsável por', collab: 'Colabora em', grad: 'Pós-graduação', email: 'E-mail', links: 'Links',
+  topics: 'Temas de pesquisa', ongoing: 'Orientações em andamento', done: 'Orientações concluídas',
+  coadv: 'coorientação', tbc: 'título a confirmar', allTraining: 'Ver toda a formação no NANO',
+  none: 'Nenhuma orientação vinculada', noneTxt: 'Este docente não aparece como orientador ou coorientador nos dados do scriptLattes importados até agora.',
+  recent: 'Artigos recentes', allPubs: 'Ver todos os {n} artigos', journals: 'Periódicos com mais artigos',
+  jCol: 'Periódico', nCol: 'Artigos', since: 'Desde', portrait: 'Retrato de',
+  pubNote: 'Artigos em periódicos registrados no currículo Lattes (scriptLattes), deduplicados por DOI.',
+  level: { POSDOC: 'Pós-doutorado', PHD: 'Doutorado', MSC: 'Mestrado', TCC: 'TCC', IC: 'Iniciação científica' },
+  dept: 'DEFIS/ICEB — UFOP',
+};
+
+const area = (id) => areas.areas.find((a) => a.id === id);
+const term = (id) => tax.terms.find((t) => t.id === id);
+const wl = area(f.head_of[0])?.laser_nm ?? 488;
+
+// ---- publicações do docente
+const ARTIGO = new Set(['artigoEmPeriodico', 'artigoAceito']);
+const meus = pubsData.publications
+  .filter((x) => ARTIGO.has(x.type) && x.faculty.includes(f.id))
+  .sort((a, b) => (b.year ?? 0) - (a.year ?? 0));
+const recentes = meus.slice(0, 5);
+
+// periódicos: agrupa por nome normalizado, exibe a grafia mais frequente
+const chave = (s) => (s ?? '').normalize('NFD').replace(/[̀-ͯ]/g, '')
+  .toLowerCase().replace(/^the\s+/, '').replace(/&/g, 'and').replace(/[^a-z0-9]+/g, ' ').trim();
+const grupos = new Map();
+for (const x of meus) {
+  if (!x.venue) continue;
+  const k = chave(x.venue);
+  if (!grupos.has(k)) grupos.set(k, { n: 0, nomes: new Map(), qualis: new Map(), anos: [] });
+  const g = grupos.get(k);
+  g.n++; g.anos.push(x.year);
+  g.nomes.set(x.venue, (g.nomes.get(x.venue) ?? 0) + 1);
+  if (x.qualis) g.qualis.set(x.qualis, (g.qualis.get(x.qualis) ?? 0) + 1);
+}
+const moda = (m) => [...m.entries()].sort((a, b) => b[1] - a[1])[0]?.[0] ?? null;
+// grafia do Lattes → exibição: tira "(Cidade. Print)" e desfaz CAIXA ALTA
+const MINUS = new Set(['of', 'and', 'the', 'in', 'for', 'on', 'a', 'de', 'da', 'do', 'e']);
+const SIGLAS = new Set(['ACS', 'AIP', 'IOP', 'RSC', 'IEEE', 'MRS', 'II', 'III', 'B', 'C', 'A', 'D', 'E', 'X', '2D']);
+const bonito = (s) => {
+  let n = s.replace(/\s*\((?:[^()]*\.\s*)?(?:Print|Online|Impresso|Cd-Rom)\)\s*$/i, '').trim();
+  const letras = n.replace(/[^A-Za-z]/g, '');
+  if (letras && letras === letras.toUpperCase()) {
+    n = n.toLowerCase().split(' ').map((w, i) => {
+      const W = w.toUpperCase();
+      if (SIGLAS.has(W.replace(/[^A-Z0-9]/g, ''))) return W;
+      if (i > 0 && MINUS.has(w)) return w;
+      return w.charAt(0).toUpperCase() + w.slice(1);
+    }).join(' ');
+  }
+  return n;
+};
+const periodicos = [...grupos.values()]
+  .map((g) => ({ nome: bonito(moda(g.nomes)), n: g.n, qualis: moda(g.qualis), ultimo: Math.max(...g.anos) }))
+  .filter((g) => g.n >= 2)
+  .sort((a, b) => b.n - a.n || b.ultimo - a.ultimo)
+  .slice(0, 8);
+const maxN = periodicos[0]?.n ?? 1;
+
+// ---- orientações
+const andamento = [
+  ...(active.postdocs ?? []).map((x) => ({ ...x, level: 'POSDOC' })),
+  ...(active.phd ?? []).map((x) => ({ ...x, level: 'PHD' })),
+  ...(active.msc ?? []).map((x) => ({ ...x, level: 'MSC' })),
+  ...(active.ic ?? []).map((x) => ({ ...x, level: 'IC' })),
+].filter((s) => s.advisor === f.id || s.co_advisor === f.id);
+
+const toIc = (x) => ({
+  ...x, level: 'IC',
+  end_year: x.years ? Math.max(...x.years) : x.year,
+  start_year: x.years ? Math.min(...x.years) : x.year,
+  thesis_title: x.title,
+});
+const concluidas = [
+  ...(fs.former ?? []),
+  ...(fsMsc.msc ?? []).map((x) => ({ ...x, level: 'MSC' })),
+  ...(fsIc.ic ?? []).map(toIc),
+  ...(fsIc.outras_areas ?? fsIc.fora_do_escopo ?? []).map(toIc),
+]
+  .filter((s) => s.advisor === f.id || s.co_advisor === f.id)
+  .sort((a, b) => (b.end_year ?? 0) - (a.end_year ?? 0));
+
+const porNivel = (list) => ['POSDOC', 'PHD', 'MSC', 'TCC', 'IC']
+  .map((lvl) => [lvl, list.filter((s) => s.level === lvl)])
+  .filter(([, v]) => v.length > 0);
+
+const cargo = en ? f.title_en : f.title_pt;
+const autores = (a) => a.length > 6 ? a.slice(0, 5).join(' · ') + ` · … (+${a.length - 5})` : a.join(' · ');
+---
+
+<Base title={f.name} accent={wl} lang={lang}>
+  <section class="stratum">
+    <div class="wrap grid g-2">
+      <div>
+        <h1>{f.name}</h1>
+        <p class="lede">{cargo}{f.institution ? ` · ${f.institution}` : ` · ${T.dept}`}</p>
+        {L(f, 'bio') && <p>{L(f, 'bio')}</p>}
+        <table class="tbl" style="margin-top:2rem">
+          <tr><th>{T.head}</th><td>
+            {f.head_of.map((id, i) => (<>
+              {i > 0 && ', '}<a href={p(`research/${id}/`)}>{L(area(id), 'name')}</a>
+            </>))}
+          </td></tr>
+          {f.collaborator_in?.length > 0 && (
+            <tr><th>{T.collab}</th><td>{f.collaborator_in.map((id) => L(area(id), 'name')).join(', ')}</td></tr>)}
+          {f.programs?.length > 0 && <tr><th>{T.grad}</th><td>{f.programs.join(' · ')}</td></tr>}
+          {f.email && <tr><th>{T.email}</th><td><a href={`mailto:${f.email}`} class="mono">{f.email}</a></td></tr>}
+          {f.lattes && <tr><th>Lattes</th><td><a class="mono" href={`http://lattes.cnpq.br/${f.lattes}`}>{f.lattes}</a></td></tr>}
+          {f.orcid && <tr><th>ORCID</th><td><a class="mono" href={`https://orcid.org/${f.orcid}`}>{f.orcid}</a></td></tr>}
+          {f.links?.length > 0 && (
+            <tr><th>{T.links}</th><td>
+              {f.links.map((l, i) => (<>
+                {i > 0 && ' · '}<a href={l.url} rel="noopener me" target="_blank">{l.label}</a>
+              </>))}
+            </td></tr>)}
+        </table>
+      </div>
+      <div>
+        <div class="person__img" style="max-width:320px">
+          {f.photo ? <img src={asset(f.photo)} alt={`${T.portrait} ${f.name}`} />
+                   : <div class="person__ph" style={`background:linear-gradient(135deg,var(--nm-${wl}) 0%,transparent 70%)`}></div>}
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="stratum stratum--sunk">
+    <div class="wrap">
+      <h2>{T.topics}</h2>
+      <div class="chips" style="margin-top:1rem">
+        {f.terms.map((id) => { const t = term(id); return t && <a class="chip" href={p(`topics/${t.id}/`)}>{en ? t.en : t.pt}</a>; })}
+      </div>
+    </div>
+  </section>
+
+  {meus.length > 0 && (
+  <section class="stratum">
+    <div class="wrap pubgrid">
+      <div>
+        <h2>{T.recent}</h2>
+        <ol class="rec">
+          {recentes.map((x) => (
+            <li>
+              <div class="rec__meta mono">{x.year}{x.qualis && <> · Qualis {x.qualis}</>}</div>
+              <div class="rec__title">{x.url ? <a href={x.url} rel="noopener">{x.title}</a> : x.title}</div>
+              <div class="rec__aut">{autores(x.authors)}</div>
+              {x.venue && <div class="rec__ven">{bonito(x.venue)}</div>}
+            </li>))}
+        </ol>
+        <p style="margin-top:1.2rem"><a href={p(`publications/?doc=${f.id}`)}>{T.allPubs.replace('{n}', meus.length)}</a></p>
+      </div>
+
+      {periodicos.length > 0 && (
+      <div>
+        <h2>{T.journals}</h2>
+        <table class="tbl jr">
+          <thead><tr><th>{T.jCol}</th><th style="width:5.5rem;text-align:right">{T.nCol}</th></tr></thead>
+          <tbody>
+            {periodicos.map((j) => (
+              <tr>
+                <td>{j.nome}{j.qualis && <span class="muted small"> · Qualis {j.qualis}</span>}
+                  <div class="jr__bar" style={`width:${Math.round(100 * j.n / maxN)}%`}></div></td>
+                <td class="mono" style="text-align:right">{j.n}</td>
+              </tr>))}
+          </tbody>
+        </table>
+        <p class="muted small" style="margin-top:.8rem">{T.pubNote}</p>
+      </div>)}
+    </div>
+  </section>)}
+
+  {andamento.length > 0 && (
+  <section class="stratum stratum--sunk">
+    <div class="wrap">
+      <h2>{T.ongoing} <span class="muted" style="font-weight:400">({andamento.length})</span></h2>
+      {porNivel(andamento).map(([lvl, list]) => (
+        <div style="margin-top:2rem">
+          <h3 class="small muted">{T.level[lvl]} · {list.length}</h3>
+          <table class="tbl" style="margin-top:.5rem">
+            {list.map((s) => (
+              <tr>
+                <td style="width:24%">{s.name}</td>
+                <td class="mono" style="width:8%">{s.start_year ?? '—'}</td>
+                <td>{s.title ?? <span class="muted">{T.tbc}</span>}
+                  {s.co_advisor === f.id && <span class="muted small"><br />{T.coadv}</span>}</td>
+              </tr>))}
+          </table>
+        </div>))}
+    </div>
+  </section>)}
+
+  {concluidas.length > 0 && (
+  <section class="stratum">
+    <div class="wrap">
+      <h2>{T.done} <span class="muted" style="font-weight:400">({concluidas.length})</span></h2>
+      {porNivel(concluidas).map(([lvl, list]) => (
+        <div style="margin-top:2rem">
+          <h3 class="small muted">{T.level[lvl]} · {list.length}</h3>
+          <table class="tbl" style="margin-top:.5rem">
+            {list.map((s) => (
+              <tr>
+                <td style="width:24%">{s.name}</td>
+                <td class="mono" style="width:8%">
+                  {s.start_year && s.start_year !== s.end_year ? `${s.start_year}–${s.end_year}` : s.end_year ?? '—'}
+                </td>
+                <td>{s.thesis_title ?? <span class="muted">{T.tbc}</span>}
+                  {s.co_advisor === f.id && <span class="muted small"><br />{T.coadv}</span>}</td>
+              </tr>))}
+          </table>
+        </div>))}
+      <p style="margin-top:2rem"><a href={p('people/former-students/')}>{T.allTraining}</a></p>
+    </div>
+  </section>)}
+
+  {andamento.length === 0 && concluidas.length === 0 && (
+  <section class="stratum">
+    <div class="wrap">
+      <div class="empty">
+        <h3>{T.none}</h3>
+        <p>{T.noneTxt}</p>
+      </div>
+    </div>
+  </section>)}
+</Base>
+
+<style>
+  .pubgrid { display: grid; grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr); gap: clamp(2rem, 5vw, 4.5rem); align-items: start; }
+  @media (max-width: 900px) { .pubgrid { grid-template-columns: 1fr; } }
+  .rec { list-style: none; padding: 0; margin: 1rem 0 0; }
+  .rec li { padding: 1rem 0; border-bottom: 1px solid var(--line); }
+  .rec__meta { font-size: var(--t-xs); color: var(--slate); }
+  .rec__title { font-family: var(--sans); font-weight: 600; font-size: var(--t-s); line-height: 1.35; margin: .25rem 0; }
+  .rec__title a { text-decoration: none; }
+  .rec__title a:hover { text-decoration: underline; }
+  .rec__aut { font-family: var(--sans); font-size: var(--t-xs); color: var(--slate); }
+  .rec__ven { font-family: var(--serif); font-style: italic; font-size: var(--t-xs); margin-top: .15rem; }
+  .jr { margin-top: 1rem; }
+  .jr td { position: relative; }
+  .jr__bar { height: 3px; margin-top: .4rem; background: var(--accent); opacity: .55; border-radius: 1px; }
+</style>

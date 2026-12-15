@@ -1,0 +1,139 @@
+---
+// Pessoas: docentes, pós-docs e estudantes ativos.
+import Base from '../../layouts/Base.astro';
+import people from '../../data/people.json';
+import areas from '../../data/areas.json';
+import active from '../../data/students-active.json';
+import { useLang } from '../../i18n.js';
+import Mural from '../../components/Mural.astro';
+
+const { lang = 'pt' } = Astro.props;
+const { href: p, asset } = useLang(lang);
+const en = lang === 'en';
+const T = en ? {
+  title: 'People', mural: 'The group', faculty: 'Faculty', portrait: 'Portrait of',
+  groups: { postdocs: 'Postdocs', phd: 'PhD students', msc: "Master's students", ic: 'Undergraduate researchers' },
+  collab1: 'Collaborating professor', collabN: 'Collaborating professors',
+  name: 'Name', since: 'Since', topic: 'Topic', adv: 'Supervision', tbc: 'title to be confirmed',
+  training: 'Training at NANO',
+  trainingTxt: 'The group has trained researchers at five levels, from undergraduate research to postdoc, since 2005.',
+  trainingCta: 'See who has been through the group',
+  ptNote: 'Research topics are shown in Portuguese, as registered in the Lattes CVs.',
+  lede: (d, c, s) => `${d} faculty members${c ? `, ${c} collaborating professor${c > 1 ? 's' : ''}` : ''} and ${s} researchers in training in the group.`,
+} : {
+  title: 'Pessoas', mural: 'O grupo', faculty: 'Docentes', portrait: 'Retrato de',
+  groups: { postdocs: 'Pós-doutorandos', phd: 'Doutorandos', msc: 'Mestrandos', ic: 'Iniciação científica' },
+  collab1: 'Professor colaborador', collabN: 'Professores colaboradores',
+  name: 'Nome', since: 'Desde', topic: 'Tema', adv: 'Orientação', tbc: 'título a confirmar',
+  training: 'Formação no NANO',
+  trainingTxt: 'O grupo já formou pesquisadores em cinco níveis, da iniciação científica ao pós-doutorado, desde 2005.',
+  trainingCta: 'Ver quem passou pelo grupo',
+  ptNote: null,
+  lede: null,
+};
+const wl = (id) => areas.areas.find((a) => a.id === id)?.laser_nm ?? 488;
+const advisorName = (id) => people.faculty.find((f) => f.id === id)?.name ?? null;
+
+const GRUPOS = [
+  { id: 'postdocs', label: T.groups.postdocs, list: active.postdocs ?? [] },
+  { id: 'phd',      label: T.groups.phd,      list: active.phd ?? [] },
+  { id: 'msc',      label: T.groups.msc,      list: active.msc ?? [] },
+  { id: 'ic',       label: T.groups.ic,       list: active.ic ?? [] },
+];
+const totalAtivos = GRUPOS.reduce((n, g) => n + g.list.length, 0);
+const docentes = people.faculty.filter((f) => !f.collaborator);
+const colaboradores = people.faculty.filter((f) => f.collaborator);
+const EXTENSO = ['zero','um','dois','três','quatro','cinco','seis','sete','oito','nove','dez','onze','doze'];
+const ext = (n) => EXTENSO[n] ?? String(n);
+const cap = (s) => s.charAt(0).toUpperCase() + s.slice(1);
+---
+
+<Base title={T.title} lang={lang}>
+  <section class="stratum">
+    <div class="wrap">
+      <h1>{T.title}</h1>
+      {en ? <p class="lede">{T.lede(docentes.length, colaboradores.length, totalAtivos)}</p> :
+      <p class="lede">{cap(ext(docentes.length))} docentes{colaboradores.length > 0 && <>, {ext(colaboradores.length)} {colaboradores.length > 1 ? 'professores colaboradores' : 'professor colaborador'}</>} e {totalAtivos} pesquisadores em formação no grupo.</p>}
+    </div>
+  </section>
+
+  <section class="stratum">
+    <div class="wrap">
+      <h2>{T.mural}</h2>
+      <Mural lang={lang} />
+    </div>
+  </section>
+
+  <section class="stratum stratum--sunk">
+    <div class="wrap">
+      <h2>{T.faculty}</h2>
+      <div class="grid g-4" style="margin-top:1.5rem">
+        {docentes.map((f) => (
+          <a class="person" href={p(`people/${f.slug}/`)}>
+            <div class="person__img">
+              {f.photo ? <img src={asset(f.photo)} alt={`${T.portrait} ${f.name}`} loading="lazy" />
+                       : <div class="person__ph" style={`background:linear-gradient(135deg,var(--nm-${wl(f.head_of[0])}) 0%,transparent 70%)`}></div>}
+            </div>
+            <div class="person__name">{f.name}</div>
+            <div class="person__role">{en ? f.title_en : f.title_pt}</div>
+          </a>))}
+      </div>
+
+      {colaboradores.length > 0 && (<>
+        <h2 style="margin-top:3rem">{colaboradores.length > 1 ? T.collabN : T.collab1}</h2>
+        <div class="grid g-4" style="margin-top:1.5rem">
+          {colaboradores.map((f) => (
+            <a class="person" href={p(`people/${f.slug}/`)}>
+              <div class="person__img">
+                {f.photo ? <img src={asset(f.photo)} alt={`${T.portrait} ${f.name}`} loading="lazy" />
+                         : <div class="person__ph" style={`background:linear-gradient(135deg,var(--nm-${wl(f.head_of[0])}) 0%,transparent 70%)`}></div>}
+              </div>
+              <div class="person__name">{f.name}</div>
+              <div class="person__role">{en ? f.title_en : f.title_pt}{f.institution && <> · {f.institution}</>}</div>
+            </a>))}
+        </div>
+      </>)}
+    </div>
+  </section>
+
+  {GRUPOS.map((g) => g.list.length > 0 && (
+    <section class="stratum">
+      <div class="wrap">
+        <h2>{g.label} <span class="muted" style="font-weight:400">({g.list.length})</span></h2>
+        {T.ptNote && <p class="small muted">{T.ptNote}</p>}
+        <table class="tbl" style="margin-top:1.5rem">
+          <thead>
+            <tr>
+              <th style="width:26%">{T.name}</th>
+              <th style="width:8%">{T.since}</th>
+              <th>{T.topic}</th>
+              <th style="width:20%">{T.adv}</th>
+            </tr>
+          </thead>
+          <tbody>
+            {g.list.map((s) => (
+              <tr>
+                <td>{s.name}</td>
+                <td class="mono">{s.start_year ?? '—'}</td>
+                <td lang={s.title ? 'pt' : undefined}>{s.title ?? <span class="muted">{T.tbc}</span>}
+                  {s.funding && <span class="muted small"> · {s.funding}</span>}</td>
+                <td class="muted small">
+                  {advisorName(s.advisor) ?? advisorName(s.co_advisor) ?? '—'}
+                  {s.advisor && s.co_advisor && <><br />{advisorName(s.co_advisor)}</>}
+                </td>
+              </tr>))}
+          </tbody>
+        </table>
+      </div>
+    </section>))}
+
+  <section class="stratum stratum--sunk">
+    <div class="wrap">
+      <h2>{T.training}</h2>
+      <p>{T.trainingTxt}</p>
+      <div class="ctas" style="margin-top:1.5rem">
+        <a class="cta cta--solid" href={p('people/former-students/')}>{T.trainingCta}</a>
+      </div>
+    </div>
+  </section>
+</Base>

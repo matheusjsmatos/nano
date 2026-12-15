@@ -1,0 +1,33 @@
+---
+import Base from '../../layouts/Base.astro';
+import tax from '../../data/taxonomy.json';
+import { useLang } from '../../i18n.js';
+const { lang = 'pt' } = Astro.props;
+const { L, href: p } = useLang(lang);
+const en = lang === 'en';
+const T = en ? {
+  title: 'Topics',
+  lede: "The group's scientific taxonomy. Each term brings together the areas, people, publications, theses and projects connected to it — a way to find related work without knowing which laboratory it came from.",
+} : {
+  title: 'Temas',
+  lede: 'A taxonomia científica do grupo. Cada termo reúne as áreas, pessoas, publicações, teses e projetos que se conectam a ele — é assim que se encontram trabalhos correlatos sem precisar saber em qual laboratório eles nasceram.',
+};
+---
+<Base title={T.title} lang={lang}>
+  <section class="stratum">
+    <div class="wrap">
+      <h1>{T.title}</h1>
+      <p class="lede">{T.lede}</p>
+    </div>
+  </section>
+  {tax.facets.map(fc => (
+    <section class="stratum stratum--sunk">
+      <div class="wrap">
+        <h2>{L(fc, 'label')}</h2>
+        <div class="chips" style="margin-top:1rem">
+          {tax.terms.filter(t => t.facet === fc.id).map(t => (
+            <a class="chip" href={p(`topics/${t.id}/`)}>{en ? t.en : t.pt}</a>))}
+        </div>
+      </div>
+    </section>))}
+</Base>

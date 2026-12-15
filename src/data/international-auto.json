@@ -1,0 +1,1037 @@
+{
+ "_doc": "GERADO por importar-internacional.mjs — não editar à mão. Instituições estrangeiras que aparecem nas afiliações dos coautores dos artigos do grupo, segundo o OpenAlex. Coautoria, não acordo formal.",
+ "_gerado_em": "2026-12-15",
+ "articles_with_doi": 243,
+ "articles_resolved": 242,
+ "articles_international": 66,
+ "countries": [
+  {
+   "country_code": "US",
+   "papers": 36,
+   "institutions": 23
+  },
+  {
+   "country_code": "NL",
+   "papers": 9,
+   "institutions": 1
+  },
+  {
+   "country_code": "IL",
+   "papers": 7,
+   "institutions": 1
+  },
+  {
+   "country_code": "GB",
+   "papers": 6,
+   "institutions": 6
+  },
+  {
+   "country_code": "DE",
+   "papers": 6,
+   "institutions": 7
+  },
+  {
+   "country_code": "JP",
+   "papers": 4,
+   "institutions": 3
+  },
+  {
+   "country_code": "FR",
+   "papers": 3,
+   "institutions": 2
+  },
+  {
+   "country_code": "MX",
+   "papers": 2,
+   "institutions": 1
+  },
+  {
+   "country_code": "PL",
+   "papers": 2,
+   "institutions": 1
+  },
+  {
+   "country_code": "IN",
+   "papers": 2,
+   "institutions": 1
+  },
+  {
+   "country_code": "ES",
+   "papers": 2,
+   "institutions": 2
+  },
+  {
+   "country_code": "CN",
+   "papers": 1,
+   "institutions": 1
+  },
+  {
+   "country_code": "AR",
+   "papers": 1,
+   "institutions": 2
+  },
+  {
+   "country_code": "FI",
+   "papers": 1,
+   "institutions": 1
+  },
+  {
+   "country_code": "SE",
+   "papers": 1,
+   "institutions": 1
+  },
+  {
+   "country_code": "SG",
+   "papers": 1,
+   "institutions": 1
+  }
+ ],
+ "institutions": [
+  {
+   "id": "I63966007",
+   "name": "Massachusetts Institute of Technology",
+   "country_code": "US",
+   "ror": "https://ror.org/042nb2s44",
+   "type": "education",
+   "papers": 14,
+   "first_year": 2010,
+   "last_year": 2023,
+   "faculty": [
+    "barboza-ana-paula",
+    "batista-ronaldo",
+    "matos-matheus",
+    "oliveira-alan",
+    "soares-jaqueline"
+   ],
+   "dois": [
+    "10.1016/j.carbon.2020.11.038",
+    "10.1021/ac301200n",
+    "10.1021/acsanm.1c03002",
+    "10.1021/acsnano.2c01065",
+    "10.1021/nl103245q",
+    "10.1021/nl3016347",
+    "10.1038/s41467-017-00149-8",
+    "10.1038/s41565-023-01413-3",
+    "10.1038/srep02822",
+    "10.1038/srep07013",
+    "10.1038/srep09907",
+    "10.1063/5.0123283",
+    "10.1073/pnas.1215473110",
+    "10.4155/bio.13.337"
+   ]
+  },
+  {
+   "id": "I169381384",
+   "name": "University of Groningen",
+   "country_code": "NL",
+   "ror": "https://ror.org/012p63287",
+   "type": "education",
+   "papers": 9,
+   "first_year": 2014,
+   "last_year": 2026,
+   "faculty": [
+    "barboza-ana-paula",
+    "batista-ronaldo",
+    "brant-juliana",
+    "matos-matheus"
+   ],
+   "dois": [
+    "10.1016/j.ceramint.2023.03.115",
+    "10.1016/j.mtcomm.2024.110878",
+    "10.1021/acsanm.1c03002",
+    "10.1021/acsnano.2c01065",
+    "10.1039/d0nj03525d",
+    "10.1039/d5cp04922a",
+    "10.1063/1.4886096",
+    "10.1063/5.0068548",
+    "10.1103/physrevlett.113.086602"
+   ]
+  },
+  {
+   "id": "I130769515",
+   "name": "Pennsylvania State University",
+   "country_code": "US",
+   "ror": "https://ror.org/04p491231",
+   "type": "education",
+   "papers": 7,
+   "first_year": 2013,
+   "last_year": 2026,
+   "faculty": [
+    "barboza-ana-paula",
+    "brant-juliana",
+    "matos-matheus"
+   ],
+   "dois": [
+    "10.1002/smll.202405434",
+    "10.1002/smtd.70996",
+    "10.1021/acs.jpcc.5c00951",
+    "10.1063/5.0251288",
+    "10.1088/2053-1583/abce07",
+    "10.1103/physrevb.106.115301",
+    "10.1103/physrevb.88.085401"
+   ]
+  },
+  {
+   "id": "I53964585",
+   "name": "Weizmann Institute of Science",
+   "country_code": "IL",
+   "ror": "https://ror.org/0316ej306",
+   "type": "education",
+   "papers": 7,
+   "first_year": 2010,
+   "last_year": 2015,
+   "faculty": [
+    "barboza-ana-paula",
+    "batista-ronaldo",
+    "oliveira-alan",
+    "soares-jaqueline"
+   ],
+   "dois": [
+    "10.1002/pssb.201100070",
+    "10.1021/acs.nanolett.5b01982",
+    "10.1021/nl103245q",
+    "10.1021/nl3016347",
+    "10.1039/c5nr03547c",
+    "10.1103/physrevlett.110.105502",
+    "10.1557/opl.2011.220"
+   ]
+  },
+  {
+   "id": "I148283060",
+   "name": "Lawrence Berkeley National Laboratory",
+   "country_code": "US",
+   "ror": "https://ror.org/02jbv0t02",
+   "type": "facility",
+   "papers": 4,
+   "first_year": 2007,
+   "last_year": 2025,
+   "faculty": [
+    "batista-ronaldo",
+    "brant-juliana",
+    "manhabosco-taise",
+    "matos-matheus",
+    "oliveira-alan",
+    "soares-jaqueline"
+   ],
+   "dois": [
+    "10.1021/acs.jpcc.9b02491",
+    "10.1103/physrevb.76.233407",
+    "10.1103/tdbk-3mv8",
+    "10.21926/rpm.1904005"
+   ]
+  },
+  {
+   "id": "I145311948",
+   "name": "Johns Hopkins University",
+   "country_code": "US",
+   "ror": "https://ror.org/00za53h95",
+   "type": "education",
+   "papers": 4,
+   "first_year": 2013,
+   "last_year": 2015,
+   "faculty": [
+    "soares-jaqueline"
+   ],
+   "dois": [
+    "10.1038/srep02822",
+    "10.1038/srep07013",
+    "10.1038/srep09907",
+    "10.4155/bio.13.337"
+   ]
+  },
+  {
+   "id": "I1294671590",
+   "name": "Centre National de la Recherche Scientifique",
+   "country_code": "FR",
+   "ror": "https://ror.org/02feahw73",
+   "type": "government",
+   "papers": 3,
+   "first_year": 2018,
+   "last_year": 2026,
+   "faculty": [
+    "barboza-ana-paula",
+    "manhabosco-taise",
+    "matos-matheus"
+   ],
+   "dois": [
+    "10.1016/j.corsci.2018.05.026",
+    "10.1039/d5tc02919h",
+    "10.1088/1361-6528/ab3732"
+   ]
+  },
+  {
+   "id": "I111088046",
+   "name": "Boston University",
+   "country_code": "US",
+   "ror": "https://ror.org/05qwgg493",
+   "type": "education",
+   "papers": 3,
+   "first_year": 2007,
+   "last_year": 2025,
+   "faculty": [
+    "brant-juliana",
+    "matos-matheus"
+   ],
+   "dois": [
+    "10.1002/pssb.200879591",
+    "10.1103/physrevb.76.201401",
+    "10.1103/tdbk-3mv8"
+   ]
+  },
+  {
+   "id": "I190082696",
+   "name": "Durham University",
+   "country_code": "GB",
+   "ror": "https://ror.org/01v29qb04",
+   "type": "education",
+   "papers": 2,
+   "first_year": 2019,
+   "last_year": 2026,
+   "faculty": [
+    "manhabosco-taise",
+    "matos-matheus"
+   ],
+   "dois": [
+    "10.1039/c8cp07005a",
+    "10.1039/d5tc02919h"
+   ]
+  },
+  {
+   "id": "I241749",
+   "name": "University of Cambridge",
+   "country_code": "GB",
+   "ror": "https://ror.org/013meh722",
+   "type": "education",
+   "papers": 2,
+   "first_year": 2007,
+   "last_year": 2026,
+   "faculty": [
+    "batista-ronaldo",
+    "manhabosco-taise"
+   ],
+   "dois": [
+    "10.1039/d5tc02919h",
+    "10.1103/physrevb.75.041402"
+   ]
+  },
+  {
+   "id": "I205401836",
+   "name": "National Institute for Materials Science",
+   "country_code": "JP",
+   "ror": "https://ror.org/026v1ze26",
+   "type": "facility",
+   "papers": 2,
+   "first_year": 2019,
+   "last_year": 2025,
+   "faculty": [
+    "almeida-ive",
+    "barboza-ana-paula"
+   ],
+   "dois": [
+    "10.1002/aelm.201901167",
+    "10.1088/2053-1583/ae06b0"
+   ]
+  },
+  {
+   "id": "I8961855",
+   "name": "Universidad Nacional Autónoma de México",
+   "country_code": "MX",
+   "ror": "https://ror.org/01tmp8f25",
+   "type": "education",
+   "papers": 2,
+   "first_year": 2006,
+   "last_year": 2023,
+   "faculty": [
+    "batista-ronaldo",
+    "matos-matheus"
+   ],
+   "dois": [
+    "10.1038/s41565-023-01413-3",
+    "10.1103/physrevlett.96.116802"
+   ]
+  },
+  {
+   "id": "I58956616",
+   "name": "Case Western Reserve University",
+   "country_code": "US",
+   "ror": "https://ror.org/051fd9666",
+   "type": "education",
+   "papers": 2,
+   "first_year": 2012,
+   "last_year": 2015,
+   "faculty": [
+    "soares-jaqueline"
+   ],
+   "dois": [
+    "10.1038/srep09907",
+    "10.1073/pnas.1215473110"
+   ]
+  },
+  {
+   "id": "I169333911",
+   "name": "Gdańsk University of Technology",
+   "country_code": "PL",
+   "ror": "https://ror.org/006x4sc24",
+   "type": "education",
+   "papers": 2,
+   "first_year": 2012,
+   "last_year": 2014,
+   "faculty": [
+    "soares-jaqueline"
+   ],
+   "dois": [
+    "10.1021/ac301200n",
+    "10.4155/bio.13.337"
+   ]
+  },
+  {
+   "id": "I78577930",
+   "name": "Columbia University",
+   "country_code": "US",
+   "ror": "https://ror.org/00hj8s172",
+   "type": "education",
+   "papers": 2,
+   "first_year": 2010,
+   "last_year": 2013,
+   "faculty": [
+    "barboza-ana-paula",
+    "brant-juliana"
+   ],
+   "dois": [
+    "10.1103/physrevb.87.201401",
+    "10.1103/physrevlett.104.056801"
+   ]
+  },
+  {
+   "id": "I3018473509",
+   "name": "Fraunhofer Institute for Manufacturing Engineering and Automation",
+   "country_code": "DE",
+   "ror": "https://ror.org/01rvqha10",
+   "type": "facility",
+   "papers": 2,
+   "first_year": 2009,
+   "last_year": 2011,
+   "faculty": [
+    "manhabosco-taise"
+   ],
+   "dois": [
+    "10.1016/j.corsci.2011.01.057",
+    "10.1590/s0100-40422009000900004"
+   ]
+  },
+  {
+   "id": "I68891433",
+   "name": "Indian Institute of Technology Delhi",
+   "country_code": "IN",
+   "ror": "https://ror.org/049tgcd06",
+   "type": "education",
+   "papers": 2,
+   "first_year": 2010,
+   "last_year": 2011,
+   "faculty": [
+    "oliveira-alan"
+   ],
+   "dois": [
+    "10.1063/1.3429254",
+    "10.1063/1.3613669"
+   ]
+  },
+  {
+   "id": "I9340077",
+   "name": "Comisión Nacional de Energía Atómica",
+   "country_code": "AR",
+   "ror": "https://ror.org/01xz39a70",
+   "type": "government",
+   "papers": 1,
+   "first_year": 2026,
+   "last_year": 2026,
+   "faculty": [
+    "manhabosco-taise"
+   ],
+   "dois": [
+    "10.1016/j.jmrt.2026.08.174"
+   ]
+  },
+  {
+   "id": "I151201029",
+   "name": "Consejo Nacional de Investigaciones Científicas y Técnicas",
+   "country_code": "AR",
+   "ror": "https://ror.org/03cqe8w59",
+   "type": "government",
+   "papers": 1,
+   "first_year": 2026,
+   "last_year": 2026,
+   "faculty": [
+    "manhabosco-taise"
+   ],
+   "dois": [
+    "10.1016/j.jmrt.2026.08.174"
+   ]
+  },
+  {
+   "id": "I99065089",
+   "name": "Tsinghua University",
+   "country_code": "CN",
+   "ror": "https://ror.org/03cve4549",
+   "type": "education",
+   "papers": 1,
+   "first_year": 2026,
+   "last_year": 2026,
+   "faculty": [
+    "matos-matheus"
+   ],
+   "dois": [
+    "10.1021/acsnanomed.5c00118"
+   ]
+  },
+  {
+   "id": "I74775410",
+   "name": "Rice University",
+   "country_code": "US",
+   "ror": "https://ror.org/008zs3103",
+   "type": "education",
+   "papers": 1,
+   "first_year": 2025,
+   "last_year": 2025,
+   "faculty": [
+    "matos-matheus"
+   ],
+   "dois": [
+    "10.1103/tdbk-3mv8"
+   ]
+  },
+  {
+   "id": "I137975476",
+   "name": "Shinshu University",
+   "country_code": "JP",
+   "ror": "https://ror.org/0244rem06",
+   "type": "education",
+   "papers": 1,
+   "first_year": 2025,
+   "last_year": 2025,
+   "faculty": [
+    "matos-matheus"
+   ],
+   "dois": [
+    "10.1063/5.0251288"
+   ]
+  },
+  {
+   "id": "I36234482",
+   "name": "University of Bristol",
+   "country_code": "GB",
+   "ror": "https://ror.org/0524sp257",
+   "type": "education",
+   "papers": 1,
+   "first_year": 2025,
+   "last_year": 2025,
+   "faculty": [
+    "matos-matheus"
+   ],
+   "dois": [
+    "10.1103/tdbk-3mv8"
+   ]
+  },
+  {
+   "id": "I106165777",
+   "name": "University of Central Florida",
+   "country_code": "US",
+   "ror": "https://ror.org/036nfer12",
+   "type": "education",
+   "papers": 1,
+   "first_year": 2025,
+   "last_year": 2025,
+   "faculty": [
+    "barboza-ana-paula"
+   ],
+   "dois": [
+    "10.1088/2053-1583/ae06b0"
+   ]
+  },
+  {
+   "id": "I158012942",
+   "name": "University of Richmond",
+   "country_code": "US",
+   "ror": "https://ror.org/03y71xh61",
+   "type": "education",
+   "papers": 1,
+   "first_year": 2025,
+   "last_year": 2025,
+   "faculty": [
+    "matos-matheus"
+   ],
+   "dois": [
+    "10.1002/pssr.202400410"
+   ]
+  },
+  {
+   "id": "I32971472",
+   "name": "Yale University",
+   "country_code": "US",
+   "ror": "https://ror.org/03v76x132",
+   "type": "education",
+   "papers": 1,
+   "first_year": 2025,
+   "last_year": 2025,
+   "faculty": [
+    "barboza-ana-paula"
+   ],
+   "dois": [
+    "10.1016/j.ijbiomac.2025.146883"
+   ]
+  },
+  {
+   "id": "I8204097",
+   "name": "Ludwig-Maximilians-Universität München",
+   "country_code": "DE",
+   "ror": "https://ror.org/05591te55",
+   "type": "education",
+   "papers": 1,
+   "first_year": 2024,
+   "last_year": 2024,
+   "faculty": [
+    "matos-matheus"
+   ],
+   "dois": [
+    "10.1002/smll.202405434"
+   ]
+  },
+  {
+   "id": "I166337079",
+   "name": "Queen Mary University of London",
+   "country_code": "GB",
+   "ror": "https://ror.org/026zzn846",
+   "type": "education",
+   "papers": 1,
+   "first_year": 2024,
+   "last_year": 2024,
+   "faculty": [
+    "barboza-ana-paula"
+   ],
+   "dois": [
+    "10.1080/17435889.2024.2345044"
+   ]
+  },
+  {
+   "id": "I98677209",
+   "name": "University of Edinburgh",
+   "country_code": "GB",
+   "ror": "https://ror.org/01nrxwf90",
+   "type": "education",
+   "papers": 1,
+   "first_year": 2024,
+   "last_year": 2024,
+   "faculty": [
+    "barboza-ana-paula"
+   ],
+   "dois": [
+    "10.1080/17435889.2024.2345044"
+   ]
+  },
+  {
+   "id": "I201448701",
+   "name": "University of Washington",
+   "country_code": "US",
+   "ror": "https://ror.org/00cvxb145",
+   "type": "education",
+   "papers": 1,
+   "first_year": 2023,
+   "last_year": 2023,
+   "faculty": [
+    "matos-matheus"
+   ],
+   "dois": [
+    "10.1063/5.0123283"
+   ]
+  },
+  {
+   "id": "I9927081",
+   "name": "Aalto University",
+   "country_code": "FI",
+   "ror": "https://ror.org/020hwjq30",
+   "type": "education",
+   "papers": 1,
+   "first_year": 2021,
+   "last_year": 2021,
+   "faculty": [
+    "brant-juliana"
+   ],
+   "dois": [
+    "10.1088/2053-1583/abce07"
+   ]
+  },
+  {
+   "id": "I1282105669",
+   "name": "Argonne National Laboratory",
+   "country_code": "US",
+   "ror": "https://ror.org/05gvnxz63",
+   "type": "facility",
+   "papers": 1,
+   "first_year": 2021,
+   "last_year": 2021,
+   "faculty": [
+    "batista-ronaldo",
+    "matos-matheus",
+    "oliveira-alan"
+   ],
+   "dois": [
+    "10.1016/j.carbon.2020.11.038"
+   ]
+  },
+  {
+   "id": "I103163165",
+   "name": "Florida State University",
+   "country_code": "US",
+   "ror": "https://ror.org/05g3dte14",
+   "type": "education",
+   "papers": 1,
+   "first_year": 2021,
+   "last_year": 2021,
+   "faculty": [
+    "brant-juliana"
+   ],
+   "dois": [
+    "10.1088/2053-1583/abce07"
+   ]
+  },
+  {
+   "id": "I4210156597",
+   "name": "Forschungsverbund Berlin",
+   "country_code": "DE",
+   "ror": "https://ror.org/059m1v232",
+   "type": "facility",
+   "papers": 1,
+   "first_year": 2020,
+   "last_year": 2020,
+   "faculty": [
+    "matos-matheus"
+   ],
+   "dois": [
+    "10.1016/j.carbon.2020.05.064"
+   ]
+  },
+  {
+   "id": "I4405269036",
+   "name": "NanoLund",
+   "country_code": "SE",
+   "ror": "https://ror.org/02x6a8337",
+   "type": "facility",
+   "papers": 1,
+   "first_year": 2020,
+   "last_year": 2020,
+   "faculty": [
+    "matos-matheus"
+   ],
+   "dois": [
+    "10.1016/j.carbon.2020.05.064"
+   ]
+  },
+  {
+   "id": "I4210116306",
+   "name": "Paul Drude Institute for Solid State Electronics",
+   "country_code": "DE",
+   "ror": "https://ror.org/01mk1hj86",
+   "type": "facility",
+   "papers": 1,
+   "first_year": 2020,
+   "last_year": 2020,
+   "faculty": [
+    "matos-matheus"
+   ],
+   "dois": [
+    "10.1016/j.carbon.2020.05.064"
+   ]
+  },
+  {
+   "id": "I130828816",
+   "name": "University of Leeds",
+   "country_code": "GB",
+   "ror": "https://ror.org/024mrxd33",
+   "type": "education",
+   "papers": 1,
+   "first_year": 2020,
+   "last_year": 2020,
+   "faculty": [
+    "oliveira-alan"
+   ],
+   "dois": [
+    "10.1063/5.0031084"
+   ]
+  },
+  {
+   "id": "I4210118524",
+   "name": "Université Bourgogne Franche-Comté",
+   "country_code": "FR",
+   "ror": "https://ror.org/02dn7x778",
+   "type": "education",
+   "papers": 1,
+   "first_year": 2018,
+   "last_year": 2018,
+   "faculty": [
+    "manhabosco-taise"
+   ],
+   "dois": [
+    "10.1016/j.corsci.2018.05.026"
+   ]
+  },
+  {
+   "id": "I205783295",
+   "name": "Cornell University",
+   "country_code": "US",
+   "ror": "https://ror.org/05bnh6r87",
+   "type": "education",
+   "papers": 1,
+   "first_year": 2015,
+   "last_year": 2015,
+   "faculty": [
+    "almeida-ive"
+   ],
+   "dois": [
+    "10.1063/1.4918683"
+   ]
+  },
+  {
+   "id": "I4210107240",
+   "name": "District of Columbia Department of Health",
+   "country_code": "US",
+   "ror": "https://ror.org/01ja5zt45",
+   "type": "government",
+   "papers": 1,
+   "first_year": 2015,
+   "last_year": 2015,
+   "faculty": [
+    "soares-jaqueline"
+   ],
+   "dois": [
+    "10.1038/srep09907"
+   ]
+  },
+  {
+   "id": "I2610724",
+   "name": "Chemnitz University of Technology",
+   "country_code": "DE",
+   "ror": "https://ror.org/00a208s56",
+   "type": "education",
+   "papers": 1,
+   "first_year": 2014,
+   "last_year": 2014,
+   "faculty": [
+    "matos-matheus",
+    "prado-mariana"
+   ],
+   "dois": [
+    "10.1021/jp503784v"
+   ]
+  },
+  {
+   "id": "I206011266",
+   "name": "Kwansei Gakuin University",
+   "country_code": "JP",
+   "ror": "https://ror.org/02qf2tx24",
+   "type": "education",
+   "papers": 1,
+   "first_year": 2014,
+   "last_year": 2014,
+   "faculty": [
+    "soares-jaqueline"
+   ],
+   "dois": [
+    "10.1038/srep07013"
+   ]
+  },
+  {
+   "id": "I3018417779",
+   "name": "Leibniz Institute for Solid State and Materials Research",
+   "country_code": "DE",
+   "ror": "https://ror.org/04zb59n70",
+   "type": "facility",
+   "papers": 1,
+   "first_year": 2014,
+   "last_year": 2014,
+   "faculty": [
+    "matos-matheus",
+    "prado-mariana"
+   ],
+   "dois": [
+    "10.1021/jp503784v"
+   ]
+  },
+  {
+   "id": "I111979921",
+   "name": "Northwestern University",
+   "country_code": "US",
+   "ror": "https://ror.org/000e0be47",
+   "type": "education",
+   "papers": 1,
+   "first_year": 2013,
+   "last_year": 2013,
+   "faculty": [
+    "prado-mariana"
+   ],
+   "dois": [
+    "10.1063/1.4807425"
+   ]
+  },
+  {
+   "id": "I189196454",
+   "name": "The University of Texas at Arlington",
+   "country_code": "US",
+   "ror": "https://ror.org/019kgqr73",
+   "type": "education",
+   "papers": 1,
+   "first_year": 2013,
+   "last_year": 2013,
+   "faculty": [
+    "soares-jaqueline"
+   ],
+   "dois": [
+    "10.1038/srep02822"
+   ]
+  },
+  {
+   "id": "I4210108791",
+   "name": "University Hospitals Cleveland Medical Center",
+   "country_code": "US",
+   "ror": "https://ror.org/01gc0wp38",
+   "type": "healthcare",
+   "papers": 1,
+   "first_year": 2012,
+   "last_year": 2012,
+   "faculty": [
+    "soares-jaqueline"
+   ],
+   "dois": [
+    "10.1073/pnas.1215473110"
+   ]
+  },
+  {
+   "id": "I3004594783",
+   "name": "Institute of High Performance Computing",
+   "country_code": "SG",
+   "ror": "https://ror.org/02n0ejh50",
+   "type": "facility",
+   "papers": 1,
+   "first_year": 2011,
+   "last_year": 2011,
+   "faculty": [
+    "oliveira-alan"
+   ],
+   "dois": [
+    "10.1103/physrevb.83.134101"
+   ]
+  },
+  {
+   "id": "I54009628",
+   "name": "University of Bayreuth",
+   "country_code": "DE",
+   "ror": "https://ror.org/0234wmv40",
+   "type": "education",
+   "papers": 1,
+   "first_year": 2011,
+   "last_year": 2011,
+   "faculty": [
+    "oliveira-alan"
+   ],
+   "dois": [
+    "10.1103/physrevb.83.134101"
+   ]
+  },
+  {
+   "id": "I19772626",
+   "name": "Yeshiva University",
+   "country_code": "US",
+   "ror": "https://ror.org/045x93337",
+   "type": "education",
+   "papers": 1,
+   "first_year": 2011,
+   "last_year": 2011,
+   "faculty": [
+    "oliveira-alan"
+   ],
+   "dois": [
+    "10.1103/physrevb.83.134101"
+   ]
+  },
+  {
+   "id": "I1344073410",
+   "name": "Howard Hughes Medical Institute",
+   "country_code": "US",
+   "ror": "https://ror.org/006w34k90",
+   "type": "facility",
+   "papers": 1,
+   "first_year": 2010,
+   "last_year": 2010,
+   "faculty": [
+    "soares-jaqueline"
+   ],
+   "dois": [
+    "10.1088/0957-4484/21/38/385101"
+   ]
+  },
+  {
+   "id": "I5388228",
+   "name": "University of Rochester",
+   "country_code": "US",
+   "ror": "https://ror.org/022kthw22",
+   "type": "education",
+   "papers": 1,
+   "first_year": 2010,
+   "last_year": 2010,
+   "faculty": [
+    "barboza-ana-paula",
+    "soares-jaqueline"
+   ],
+   "dois": [
+    "10.1021/nl103245q"
+   ]
+  },
+  {
+   "id": "I71999127",
+   "name": "Universitat de Barcelona",
+   "country_code": "ES",
+   "ror": "https://ror.org/021018s57",
+   "type": "education",
+   "papers": 1,
+   "first_year": 2008,
+   "last_year": 2008,
+   "faculty": [
+    "oliveira-alan"
+   ],
+   "dois": [
+    "10.1063/1.2830706"
+   ]
+  },
+  {
+   "id": "I134820265",
+   "name": "Consejo Superior de Investigaciones Científicas",
+   "country_code": "ES",
+   "ror": "https://ror.org/02gfc7t72",
+   "type": "government",
+   "papers": 1,
+   "first_year": 2007,
+   "last_year": 2007,
+   "faculty": [
+    "batista-ronaldo"
+   ],
+   "dois": [
+    "10.1103/physrevb.75.041402"
+   ]
+  },
+  {
+   "id": "I95457486",
+   "name": "University of California, Berkeley",
+   "country_code": "US",
+   "ror": "https://ror.org/01an7q238",
+   "type": "education",
+   "papers": 1,
+   "first_year": 2007,
+   "last_year": 2007,
+   "faculty": [
+    "brant-juliana"
+   ],
+   "dois": [
+    "10.1103/physrevb.76.233407"
+   ]
+  }
+ ]
+}

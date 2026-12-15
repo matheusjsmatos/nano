@@ -1,0 +1,130 @@
+---
+import '../styles/global.css';
+import LogoWall from '../components/LogoWall.astro';
+import funders from '../data/funders.json';
+import { useLang, altPath } from '../i18n.js';
+const { lang = 'pt', funding = true, title, description, accent } = Astro.props;
+const { t, href, asset } = useLang(lang);
+const p = href;
+const desc = description ?? t('site.desc');
+const here = Astro.url.pathname.replace(/\/$/, '') || '/';
+const alt = altPath(Astro.url.pathname);
+const LOGO = asset('media/brand/nano-logo.png');
+const nav = ['research', 'people', 'publications', 'projects', 'facilities', 'international', 'awards', 'news', 'about']
+  .map((k) => [t(`nav.${k}`), p(`${k}/`)]);
+---
+<!doctype html>
+<html lang={lang === 'en' ? 'en' : 'pt-BR'}>
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>{title ? `${title} — NANO` : 'NANO — The Nanoscale Physics Group'}</title>
+  <meta name="description" content={desc} />
+  <link rel="alternate" hreflang={alt.lang === 'en' ? 'en' : 'pt-BR'} href={new URL(alt.path, Astro.site).href} />
+  <link rel="canonical" href={Astro.url.href} />
+  <link rel="icon" href={LOGO} />
+  <meta property="og:title" content={title ?? 'NANO — The Nanoscale Physics Group'} />
+  <meta property="og:description" content={desc} />
+  <meta property="og:image" content={LOGO} />
+  <meta property="og:type" content="website" />
+  <script is:inline>
+    (() => { const t = localStorage.getItem('nano-theme');
+      if (t === 'dark' || (!t && matchMedia('(prefers-color-scheme:dark)').matches))
+        document.documentElement.dataset.theme = 'dark'; })();
+  </script>
+  {accent && <style set:html={`:root{--accent:var(--nm-${accent})}`} />}
+  <style>
+    .brand { display: flex; align-items: center; text-decoration: none; }
+    .brand img { height: 34px; width: auto; display: block; }
+    /* o PNG tem tinta escura; no modo escuro clareia para nao sumir no grafite */
+    [data-theme='dark'] .brand img { filter: brightness(1.45) saturate(1.15); }
+    .ftr .brand img { height: 42px; filter: brightness(0) invert(1); opacity: .92; }
+    @media (max-width: 900px) { .brand img { height: 28px; } }
+    .funding { padding-block: 2.5rem; }
+    .lang { text-decoration: none; font-weight: 600; letter-spacing: .04em; }
+    .funding__h { font-family: var(--sans); font-size: var(--t-xs); font-weight: 600;
+      letter-spacing: .08em; text-transform: uppercase; color: var(--slate); margin: 0 0 1.4rem; }
+  </style>
+</head>
+<body>
+  <a class="skip" href="#main">{t('skip')}</a>
+  <header class="hdr">
+    <div class="wrap hdr__in">
+      <a class="brand" href={p('')}>
+        <img src={LOGO} alt="NANO — The Nanoscale Physics Group" />
+      </a>
+      <nav class="nav" id="nav" aria-label="Principal">
+        {nav.map(([label, href]) => (
+          <a href={href} aria-current={here.startsWith(href.replace(/\/$/, '')) && href !== p('') ? 'page' : undefined}>{label}</a>
+        ))}
+      </nav>
+      <div class="hdr__tools">
+        <a class="iconbtn lang" href={alt.path} hreflang={alt.lang} lang={alt.lang} aria-label={t('lang.switch.aria')}>
+          <span aria-hidden="true">{lang === 'en' ? 'PT' : 'EN'}</span></a>
+        <button class="iconbtn" id="theme" aria-label={t('theme')}>◐</button>
+        <button class="iconbtn burger" id="burger" aria-expanded="false" aria-controls="nav" data-open={t('close')} data-closed={t('menu')}>{t('menu')}</button>
+      </div>
+    </div>
+  </header>
+  <main id="main"><slot /></main>
+  {funding && (
+    <section class="stratum stratum--sunk funding" aria-labelledby="funding-h">
+      <div class="wrap">
+        <h2 id="funding-h" class="funding__h">{t('funding')}</h2>
+        <LogoWall items={funders.funders} />
+      </div>
+    </section>)}
+  <footer class="ftr">
+    <div class="wrap">
+      <div class="grid g-4">
+        <div>
+          <a class="brand" href={p('')}>
+            <img src={LOGO} alt="NANO — The Nanoscale Physics Group" />
+          </a>
+          <p class="small" style="opacity:.7;margin-top:.9rem">
+            {t('ftr.dept')}<br />
+            {t('ftr.univ')}
+          </p>
+        </div>
+        <div><h4>{t('ftr.research')}</h4><ul>
+          <li><a href={p('research/')}>{t('ftr.areas')}</a></li>
+          <li><a href={p('topics/')}>{t('ftr.topics')}</a></li>
+          <li><a href={p('publications/')}>{t('nav.publications')}</a></li>
+          <li><a href={p('projects/')}>{t('nav.projects')}</a></li>
+        </ul></div>
+        <div><h4>{t('ftr.group')}</h4><ul>
+          <li><a href={p('people/')}>{t('nav.people')}</a></li>
+          <li><a href={p('people/former-students/')}>{t('ftr.training')}</a></li>
+          <li><a href={p('facilities/')}>{t('nav.facilities')}</a></li>
+          <li><a href={p('awards/')}>{t('nav.awards')}</a></li>
+          <li><a href={p('international/')}>{t('ftr.intl')}</a></li>
+        </ul></div>
+        <div><h4>{t('ftr.contact')}</h4><ul>
+          <li><a href={p('join-us/')}>{t('ftr.join')}</a></li>
+          <li><a href={p('about/')}>{t('nav.about')}</a></li>
+          <li><a href="https://www.linkedin.com/company/144213459/" rel="noopener">LinkedIn</a></li>
+          <li>Campus Morro do Cruzeiro<br />Ouro Preto — MG — 35400-000</li>
+        </ul></div>
+      </div>
+      <div class="ftr__base">
+        <span>© {new Date().getFullYear()} {t('ftr.univ')}</span>
+        <a href="http://dgp.cnpq.br/dgp/espelhogrupo/479477">{t('ftr.dgp')}</a>
+      </div>
+    </div>
+  </footer>
+  <script is:inline>
+    document.getElementById('theme').addEventListener('click', () => {
+      const d = document.documentElement;
+      const next = d.dataset.theme === 'dark' ? 'light' : 'dark';
+      d.dataset.theme = next === 'dark' ? 'dark' : '';
+      localStorage.setItem('nano-theme', next);
+    });
+    const b = document.getElementById('burger'), n = document.getElementById('nav');
+    b.addEventListener('click', () => {
+      const open = n.classList.toggle('nav--open');
+      b.setAttribute('aria-expanded', String(open));
+      b.textContent = open ? b.dataset.open : b.dataset.closed;
+    });
+  </script>
+</body>
+</html>

@@ -1,0 +1,77 @@
+// Internacionalização do site. Português na raiz, inglês em /en/.
+//
+//   import { useLang } from '../i18n.js';
+//   const { t, L, href, lang } = useLang(Astro.props.lang);
+//   t('nav.people')            -> texto da interface
+//   L(area, 'name')            -> area.name_en (em inglês) ou area.name_pt (fallback)
+//   href('people/')            -> /nano/people/  ou  /nano/en/people/
+//   asset('media/x.png')       -> /nano/media/x.png (independe do idioma)
+
+export const LANGS = ['pt', 'en'];
+
+export const UI = {
+  pt: {
+    'site.desc': 'Grupo de pesquisa em física da matéria condensada e nanociência da Universidade Federal de Ouro Preto.',
+    'skip': 'Pular para o conteúdo',
+    'nav.research': 'Pesquisa', 'nav.people': 'Pessoas', 'nav.publications': 'Publicações',
+    'nav.projects': 'Projetos', 'nav.facilities': 'Laboratórios', 'nav.international': 'Internacional',
+    'nav.awards': 'Prêmios', 'nav.news': 'Notícias', 'nav.about': 'Sobre',
+    'theme': 'Alternar modo claro e escuro', 'menu': 'Menu', 'close': 'Fechar',
+    'lang.switch': 'English', 'lang.switch.aria': 'Read this page in English',
+    'ftr.dept': 'Departamento de Física — ICEB', 'ftr.univ': 'Universidade Federal de Ouro Preto',
+    'ftr.research': 'Pesquisa', 'ftr.areas': 'Áreas', 'ftr.topics': 'Temas',
+    'ftr.group': 'Grupo', 'ftr.training': 'Formação no NANO', 'ftr.intl': 'Cooperação internacional',
+    'ftr.contact': 'Contato', 'ftr.join': 'Venha para o NANO', 'ftr.dgp': 'Diretório de Grupos CNPq',
+    'funding': 'Financiamento',
+    'pt.only': 'Conteúdo disponível apenas em português.',
+  },
+  en: {
+    'site.desc': 'Condensed matter physics and nanoscience research group at the Federal University of Ouro Preto, Brazil.',
+    'skip': 'Skip to content',
+    'nav.research': 'Research', 'nav.people': 'People', 'nav.publications': 'Publications',
+    'nav.projects': 'Projects', 'nav.facilities': 'Facilities', 'nav.international': 'International',
+    'nav.awards': 'Awards', 'nav.news': 'News', 'nav.about': 'About',
+    'theme': 'Toggle light and dark mode', 'menu': 'Menu', 'close': 'Close',
+    'lang.switch': 'Português', 'lang.switch.aria': 'Ler esta página em português',
+    'ftr.dept': 'Department of Physics — ICEB', 'ftr.univ': 'Federal University of Ouro Preto',
+    'ftr.research': 'Research', 'ftr.areas': 'Areas', 'ftr.topics': 'Topics',
+    'ftr.group': 'Group', 'ftr.training': 'Training at NANO', 'ftr.intl': 'International cooperation',
+    'ftr.contact': 'Contact', 'ftr.join': 'Join NANO', 'ftr.dgp': 'CNPq Research Groups Directory',
+    'funding': 'Funding',
+    'pt.only': 'This content is available in Portuguese only.',
+  },
+};
+
+const BASE = import.meta.env.BASE_URL;
+export const asset = (s) => (BASE + '/' + s).replace(/\/{2,}/g, '/');
+
+export function useLang(lang = 'pt') {
+  const dict = UI[lang] ?? UI.pt;
+  return {
+    lang,
+    t: (k, vars) => {
+      let s = dict[k] ?? UI.pt[k] ?? k;
+      if (vars) for (const [a, b] of Object.entries(vars)) s = s.replaceAll(`{${a}}`, b);
+      return s;
+    },
+    // campo bilíngue: obj.<campo>_en em inglês, com retorno ao _pt; aceita também {pt,en}
+    L: (obj, field) => {
+      if (!obj) return null;
+      if (lang === 'en') return obj[`${field}_en`] ?? obj[`${field}_pt`] ?? obj[field] ?? null;
+      return obj[`${field}_pt`] ?? obj[field] ?? null;
+    },
+    href: (s = '') => asset((lang === 'en' ? 'en/' : '') + s),
+    asset,
+    // número e data no formato do idioma
+    num: (n) => new Intl.NumberFormat(lang === 'en' ? 'en-US' : 'pt-BR').format(n),
+    country: (cc) => new Intl.DisplayNames([lang === 'en' ? 'en' : 'pt-BR'], { type: 'region' }).of(cc),
+  };
+}
+
+// caminho equivalente no outro idioma (para o botão PT/EN)
+export function altPath(pathname) {
+  const b = BASE.replace(/\/$/, '');
+  const rest = pathname.startsWith(b) ? pathname.slice(b.length) : pathname;
+  if (rest === '/en' || rest.startsWith('/en/')) return { lang: 'pt', path: b + (rest.slice(3) || '/') };
+  return { lang: 'en', path: b + '/en' + (rest || '/') };
+}

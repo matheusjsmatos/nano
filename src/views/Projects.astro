@@ -1,0 +1,296 @@
+---
+import Base from '../layouts/Base.astro';
+import LogoWall from '../components/LogoWall.astro';
+import lattes from '../data/projects-lattes.json';
+import redemat from '../data/projects.json';
+import funders from '../data/funders.json';
+import people from '../data/people.json';
+import { useLang } from '../i18n.js';
+
+const { lang = 'pt' } = Astro.props;
+const { href: p } = useLang(lang);
+const en = lang === 'en';
+const NAT_EN = { 'Pesquisa': 'Research', 'Extensão': 'Outreach', 'Desenvolvimento': 'Development', 'Ensino': 'Teaching' };
+const MOD_EN = { 'Auxilio financeiro': 'grant', 'Bolsa': 'fellowship', 'Outro': 'other', 'Cooperacao': 'cooperation', 'Fomento Interno - Bolsa': 'internal fellowship' };
+const T = en ? {
+  title: 'Projects',
+  lede: (n, a, pp, s) => `${n} projects with participation of group faculty, ${a} ongoing. They bring together ${pp} researchers, including ${s} current and former NANO students.`,
+  propose: 'Propose a collaboration', ptNote: 'Project titles and summaries are available in Portuguese only.',
+  search: 'Search by title, person, agency or grant number', searchAria: 'Search',
+  status: 'Status', allF: 'all', all: 'all', ongoing: 'ongoing', done: 'completed',
+  fac: 'Professor', ag: 'Agency', student: 'with a group student', clear: 'Clear',
+  groups: { active: 'Ongoing', completed: 'Completed' },
+  team: (n) => `Team — ${n} members`, coord: 'coordinator', student1: 'student', alumni: 'alumnus',
+  note: 'Projects extracted from the Lattes CVs via scriptLattes. A project that appears in the CV of several professors is merged into a single record, and the member lists are combined — the result is usually more complete than any single CV. Amounts and grant numbers, when shown, come from the REDEMAT funding spreadsheet.',
+  progT: 'Graduate programs', progN: 'Programs in which NANO faculty supervise and co-supervise master\'s and doctoral students.',
+  cAll: '{n} projects', cSome: '{n} of {t} projects',
+  nat: (k) => NAT_EN[k] ?? k, mod: (k) => MOD_EN[k] ?? k,
+} : {
+  title: 'Projetos',
+  lede: (n, a, pp, s) => `${n} projetos com participação de docentes do grupo, ${a} em andamento. Reúnem ${pp} pesquisadores, entre eles ${s} estudantes e ex-alunos do NANO.`,
+  propose: 'Propor uma colaboração', ptNote: null,
+  search: 'Buscar por título, pessoa, agência ou processo', searchAria: 'Buscar',
+  status: 'Situação', allF: 'todas', all: 'todos', ongoing: 'em andamento', done: 'concluídos',
+  fac: 'Docente', ag: 'Agência', student: 'com aluno do grupo', clear: 'Limpar',
+  groups: { active: 'Em andamento', completed: 'Concluídos' },
+  team: (n) => `Equipe — ${n} integrantes`, coord: 'coordenação', student1: 'estudante', alumni: 'ex-aluno',
+  note: 'Projetos extraídos dos currículos Lattes via scriptLattes. Um projeto que aparece no currículo de vários docentes é fundido num registro só, e as listas de integrantes são unidas — o resultado costuma ser mais completo que qualquer currículo isolado. Valores e números de processo, quando exibidos, vêm da planilha de captação da REDEMAT.',
+  progT: 'Programas de pós-graduação', progN: 'Programas em que os docentes do NANO orientam e coorientam mestrado e doutorado.',
+  cAll: '{n} projetos', cSome: '{n} de {t} projetos',
+  nat: (k) => k, mod: (k) => k,
+};
+const quem = (id) => people.faculty.find((f) => f.id === id);
+
+const norm = (s) => (s ?? '').normalize('NFD').replace(/[\u0300-\u036f]/g, '')
+  .toUpperCase().replace(/[^A-Z0-9]/g, '');
+
+// A planilha da REDEMAT traz valor e número de processo que o Lattes não tem.
+// Casamos por número de processo quando os dois lados o possuem.
+const porGrant = new Map();
+for (const r of redemat.projects) if (r.grant) porGrant.set(norm(r.grant), r);
+
+const projetos = lattes.projects.map((x) => {
+  const r = x.grant ? porGrant.get(norm(x.grant)) : null;
+  return { ...x, value_brl: r?.value_brl ?? null, agency_norm: r?.agency ?? null };
+});
+
+const brl = (v) => v == null ? null
+  : v.toLocaleString(en ? 'en-US' : 'pt-BR', { style: 'currency', currency: 'BRL', maximumFractionDigits: 0 });
+
+const GRUPOS = [
+  { id: 'active', label: T.groups.active },
+  { id: 'completed', label: T.groups.completed },
+];
+
+// agências: normaliza as grafias longas do Lattes
+const APELIDO = [
+  [/conselho nacional de desenvolvimento|cnpq/i, 'CNPq'],
+  [/funda[çc][ãa]o de amparo.*minas|fapemig/i, 'FAPEMIG'],
+  [/coordena[çc][ãa]o de aperfei[çc]oamento|capes/i, 'CAPES'],
+  [/financiadora de estudos|finep/i, 'FINEP'],
+  [/funda[çc][ãa]o gorceix/i, 'Fundação Gorceix'],
+  [/universidade federal de ouro preto|ufop/i, 'UFOP'],
+  [/\bvale\b/i, 'Vale'],
+];
+const apelida = (n) => (APELIDO.find(([re]) => re.test(n)) ?? [null, n])[1];
+
+const agencias = [...new Set(projetos.flatMap((x) => x.funders.map((f) => apelida(f.name))))]
+  .map((a) => ({ a, n: projetos.filter((x) => x.funders.some((f) => apelida(f.name) === a)).length }))
+  .sort((x, y) => y.n - x.n);
+
+const docentes = people.faculty
+  .map((f) => ({ ...f, n: projetos.filter((x) => x.nano_faculty.includes(f.id)).length }))
+  .filter((f) => f.n > 0).sort((a, b) => b.n - a.n);
+
+const nAtivos = projetos.filter((x) => x.status === 'active').length;
+const nPessoas = new Set(projetos.flatMap((x) => x.team.map((m) => norm(m.name)))).size;
+const nAlunos = new Set(projetos.flatMap((x) => x.nano_students)).size;
+
+const idxDe = (x) => [x.title_pt, x.summary_pt, x.grant,
+  x.team.map((m) => m.name).join(' '), x.funders.map((f) => f.name).join(' ')]
+  .filter(Boolean).join(' ').toLowerCase();
+---
+
+<Base title={T.title} lang={lang}>
+  <section class="stratum">
+    <div class="wrap">
+      <h1>{T.title}</h1>
+      <p class="lede">{T.lede(projetos.length, nAtivos, nPessoas, nAlunos)}</p>
+      {T.ptNote && <p class="small muted">{T.ptNote}</p>}
+      <div class="ctas" style="margin-top:1.5rem">
+        <a class="cta cta--solid" href={p('join-us/')}>{T.propose}</a>
+      </div>
+
+      <div class="filtros">
+        <input type="search" id="q" placeholder={T.search} aria-label={T.searchAria} />
+        <div class="fgrupo">
+          <label for="fstatus">{T.status}</label>
+          <select id="fstatus">
+            <option value="">{T.allF}</option>
+            <option value="active">{T.ongoing} ({nAtivos})</option>
+            <option value="completed">{T.done} ({projetos.length - nAtivos})</option>
+          </select>
+        </div>
+        <div class="fgrupo">
+          <label for="fdoc">{T.fac}</label>
+          <select id="fdoc"><option value="">{T.all}</option>
+            {docentes.map((f) => <option value={f.id}>{f.name} ({f.n})</option>)}</select>
+        </div>
+        <div class="fgrupo">
+          <label for="fag">{T.ag}</label>
+          <select id="fag"><option value="">{T.allF}</option>
+            {agencias.map(({ a, n }) => <option value={a}>{a} ({n})</option>)}</select>
+        </div>
+        <label class="fcheck"><input type="checkbox" id="faluno" /> {T.student}</label>
+        <button class="iconbtn" id="limpar">{T.clear}</button>
+      </div>
+      <p class="muted small" id="contagem" aria-live="polite" style="margin-top:1rem" data-all={T.cAll} data-some={T.cSome}></p>
+    </div>
+  </section>
+
+  {GRUPOS.map((g) => {
+    const lista = projetos.filter((x) => x.status === g.id);
+    if (!lista.length) return null;
+    return (
+      <section class="stratum stratum--sunk" data-secao={g.id}>
+        <div class="wrap">
+          <h2 data-titulo={g.label}>{g.label} <span class="muted" style="font-weight:400">({lista.length})</span></h2>
+          <div class="proj" style="margin-top:1.75rem">
+            {lista.map((x) => (
+              <article class="pcard"
+                data-status={x.status}
+                data-doc={x.nano_faculty.join(' ')}
+                data-ag={[...new Set(x.funders.map((f) => apelida(f.name)))].join('|')}
+                data-aluno={x.nano_students.length ? '1' : '0'}
+                data-idx={idxDe(x)}>
+
+                <div class="pcard__meta">
+                  <span class="mono">{x.period}</span>
+                  {x.grant && <span class="mono grant">{x.grant}</span>}
+                  {x.value_brl != null && <span class="mono">{brl(x.value_brl)}</span>}
+                  {x.nature && <span>{T.nat(x.nature)}</span>}
+                </div>
+
+                <h3 lang="pt">{x.title_pt}</h3>
+
+                {x.summary_pt && <p class="pcard__desc small" lang="pt">{x.summary_pt}</p>}
+
+                {x.funders.length > 0 && (
+                  <p class="small muted pcard__fin">
+                    {x.funders.map((f, i) => (<>{i > 0 && ' · '}
+                      <b>{apelida(f.name)}</b>{f.modalidade ? ` (${T.mod(f.modalidade)})` : ''}</>))}
+                  </p>)}
+
+                {x.team.length > 0 && (
+                  <details class="equipe" open={x.team.length <= 8}>
+                    <summary>{T.team(x.team.length)}</summary>
+                    <ul class="equipe__lista">
+                      {[...x.team].sort((a, b) =>
+                        (b.role === 'coordenador') - (a.role === 'coordenador') ||
+                        (b.nano === true) - (a.nano === true)
+                      ).map((m) => (
+                        <li class={m.nano ? 'is-nano' : ''}>
+                          {m.faculty_id
+                            ? <a href={p(`people/${quem(m.faculty_id)?.slug}/`)}>{m.name}</a>
+                            : m.name}
+                          {m.role === 'coordenador' && <span class="tag tag--coord">{T.coord}</span>}
+                          {m.faculty_id && <span class="tag tag--doc">NANO</span>}
+                          {m.student && <span class="tag tag--est">{m.student.status === 'ativo' ? T.student1 : T.alumni}</span>}
+                        </li>))}
+                    </ul>
+                  </details>)}
+              </article>))}
+          </div>
+        </div>
+      </section>);
+  })}
+
+  <section class="stratum">
+    <div class="wrap">
+      <p class="small muted" style="max-width:72ch">{T.note}</p>
+    </div>
+  </section>
+
+  <section class="stratum stratum--sunk">
+    <div class="wrap">
+      <LogoWall items={funders.programs} title={T.progT} note={T.progN} />
+    </div>
+  </section>
+</Base>
+
+<script is:inline>
+  const $ = (s) => document.querySelector(s);
+  const cards = [...document.querySelectorAll('.pcard')];
+  const campos = ['#q', '#fstatus', '#fdoc', '#fag', '#faluno'].map($);
+
+  function aplicar() {
+    const q = $('#q').value.trim().toLowerCase();
+    const st = $('#fstatus').value, doc = $('#fdoc').value;
+    const ag = $('#fag').value, al = $('#faluno').checked;
+    let n = 0;
+    for (const el of cards) {
+      const d = el.dataset;
+      const ok = (!q || d.idx.includes(q)) &&
+        (!st || d.status === st) &&
+        (!doc || d.doc.split(' ').includes(doc)) &&
+        (!ag || d.ag.split('|').includes(ag)) &&
+        (!al || d.aluno === '1');
+      el.style.display = ok ? '' : 'none';
+      if (ok) n++;
+    }
+    for (const sec of document.querySelectorAll('[data-secao]')) {
+      const vis = [...sec.querySelectorAll('.pcard')].filter((e) => e.style.display !== 'none').length;
+      sec.style.display = vis ? '' : 'none';
+      const h = sec.querySelector('h2');
+      if (h) h.innerHTML = h.dataset.titulo + ' <span class="muted" style="font-weight:400">(' + vis + ')</span>';
+    }
+    const c = $('#contagem');
+    c.textContent = (n === cards.length ? c.dataset.all : c.dataset.some)
+      .replace('{n}', n).replace('{t}', cards.length);
+  }
+
+  campos.forEach((c) => { c.addEventListener('input', aplicar); c.addEventListener('change', aplicar); });
+  $('#limpar').addEventListener('click', () => {
+    $('#q').value = ''; $('#faluno').checked = false;
+    ['#fstatus', '#fdoc', '#fag'].forEach((s) => ($(s).value = ''));
+    aplicar();
+  });
+  const u = new URLSearchParams(location.search);
+  for (const [k, s] of [['doc', '#fdoc'], ['ag', '#fag'], ['status', '#fstatus']])
+    if (u.get(k)) $(s).value = u.get(k);
+  aplicar();
+</script>
+
+<style>
+  .filtros {
+    display: flex; flex-wrap: wrap; gap: .75rem 1rem; align-items: flex-end;
+    margin-top: 2rem; padding-bottom: 1.25rem; border-bottom: 1px solid var(--line);
+  }
+  .filtros input[type='search'] {
+    flex: 1 1 20rem; font-family: var(--sans); font-size: var(--t-s);
+    padding: .6rem .8rem; border: 1px solid var(--line-firm); border-radius: 2px;
+    background: var(--paper-lift); color: var(--graphite);
+  }
+  .fgrupo { display: flex; flex-direction: column; gap: .25rem; }
+  .fgrupo label { font-family: var(--sans); font-size: var(--t-xs); color: var(--slate); }
+  .fgrupo select {
+    font-family: var(--sans); font-size: var(--t-s); padding: .5rem .6rem;
+    border: 1px solid var(--line); border-radius: 2px;
+    background: var(--paper-lift); color: var(--graphite); max-width: 14rem;
+  }
+  .fcheck { font-family: var(--sans); font-size: var(--t-s); display: flex; align-items: center; gap: .4rem; }
+
+  .proj { display: grid; gap: 1.25rem; grid-template-columns: repeat(auto-fill, minmax(min(100%, 27rem), 1fr)); }
+  .pcard { border: 1px solid var(--line); background: var(--paper-lift); padding: 1.25rem; border-radius: 2px; }
+  .pcard__meta {
+    display: flex; flex-wrap: wrap; gap: .75rem; align-items: center;
+    font-family: var(--sans); font-size: var(--t-xs); color: var(--slate);
+  }
+  .pcard__meta .grant { color: var(--graphite); border: 1px solid var(--line-firm); padding: .1rem .45rem; border-radius: 2px; }
+  .pcard h3 { font-size: var(--t-m); margin: .5rem 0 .5rem; line-height: 1.3; }
+  .pcard__desc {
+    max-width: none; color: var(--slate);
+    display: -webkit-box; -webkit-line-clamp: 4; -webkit-box-orient: vertical; overflow: hidden;
+  }
+  .pcard__fin { max-width: none; margin: .6rem 0 0; }
+
+  .equipe { margin-top: .9rem; border-top: 1px solid var(--line); padding-top: .7rem; }
+  .equipe summary {
+    font-family: var(--sans); font-size: var(--t-xs); color: var(--slate); cursor: pointer;
+  }
+  .equipe__lista { list-style: none; padding: 0; margin: .7rem 0 0; font-size: var(--t-xs); }
+  .equipe__lista li {
+    padding: .22rem 0; font-family: var(--sans); color: var(--slate);
+    display: flex; flex-wrap: wrap; gap: .35rem; align-items: baseline;
+  }
+  .equipe__lista li.is-nano { color: var(--graphite); font-weight: 500; }
+  .equipe__lista a { text-decoration: none; }
+  .equipe__lista a:hover { text-decoration: underline; }
+  .tag {
+    font-size: .65rem; line-height: 1; padding: .2rem .4rem; border-radius: 100px;
+    letter-spacing: .02em; white-space: nowrap;
+  }
+  .tag--coord { background: var(--graphite); color: var(--paper); }
+  .tag--doc { background: var(--accent); color: var(--paper); }
+  .tag--est { border: 1px solid var(--accent); color: var(--accent); }
+</style>

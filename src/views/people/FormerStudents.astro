@@ -1,0 +1,147 @@
+---
+// Formação no NANO — lê as três fontes de ex-alunos e agrupa por nível e orientador.
+// Uma pessoa aparece em cada nível que concluiu no grupo.
+// Tudo que está no Lattes entra, independente da área.
+import Base from '../../layouts/Base.astro';
+import people from '../../data/people.json';
+import fs from '../../data/former-students.json';
+import fsMsc from '../../data/former-students-msc.json';
+import fsIc from '../../data/former-students-ic.json';
+import { useLang } from '../../i18n.js';
+import { programa } from './programas.js';
+
+const { lang = 'pt' } = Astro.props;
+const en = lang === 'en';
+const T = en ? {
+  title: 'Training at NANO',
+  lede: (t, y) => `Everyone who graduated here, grouped by level and by supervisor. ${t} completed degrees since ${y}.`,
+  note: 'Anyone who completed more than one level in the group appears in each of them. A PhD that started as undergraduate research counts as two degrees, because there were two.',
+  levels: { IC: 'Undergraduate research', TCC: 'Undergraduate thesis', MSC: "Master's", PHD: 'PhD', POSDOC: 'Postdoc' },
+  advTbc: 'Supervisor to be confirmed', name: 'Name', period: 'Period', work: 'Thesis topic', prog: 'Program',
+  tbc: 'title to be confirmed', coadv: 'Co-supervision:',
+  ptNote: 'Thesis titles are shown in Portuguese, as registered in the Lattes CVs.',
+  source: 'Data extracted from the faculty Lattes CVs via scriptLattes. Records that appear in the CV of more than one supervisor were merged; yearly renewals of the same undergraduate research project count as one degree, with the full period.',
+} : {
+  title: 'Formação no NANO',
+  lede: (t, y) => `Todo mundo que se formou aqui, agrupado por nível e por orientador. São ${t} formações concluídas desde ${y}.`,
+  note: 'Quem concluiu mais de um nível no grupo aparece em cada um deles. Um doutorado que começou como iniciação científica conta como duas formações, porque foram duas.',
+  levels: { IC: 'Iniciação científica', TCC: 'Trabalho de conclusão de curso', MSC: 'Mestrado', PHD: 'Doutorado', POSDOC: 'Pós-doutorado' },
+  advTbc: 'Orientador a confirmar', name: 'Nome', period: 'Período', work: 'Tema do trabalho', prog: 'Programa',
+  tbc: 'título a confirmar', coadv: 'Coorientação:',
+  ptNote: null,
+  source: 'Dados extraídos dos currículos Lattes dos docentes via scriptLattes. Registros que constam no currículo de mais de um orientador foram fundidos; renovações anuais do mesmo projeto de iniciação científica contam como uma formação, com o período completo.',
+};
+
+const toIc = (x) => ({
+  ...x,
+  level: 'IC',
+  end_year: x.years ? Math.max(...x.years) : x.year,
+  start_year: x.years ? Math.min(...x.years) : x.year,
+  thesis_title: x.title,
+  program: x.course ?? null,
+});
+
+const all = [
+  ...fs.former,
+  ...fsMsc.msc.map((x) => ({ ...x, level: 'MSC' })),
+  ...fsIc.ic.map(toIc),
+  ...(fsIc.outras_areas ?? fsIc.fora_do_escopo ?? []).map(toIc),
+];
+
+const LEVELS = ['IC', 'TCC', 'MSC', 'PHD', 'POSDOC'].map((id) => ({ id, label: T.levels[id] }));
+
+const advisorName = (id) =>
+  people.faculty.find((f) => f.id === id)?.name ?? T.advTbc;
+
+const byLevel = (lvl) =>
+  all.filter((x) => x.level === lvl).sort((a, b) => (b.end_year ?? 0) - (a.end_year ?? 0));
+
+const byAdvisor = (list) => {
+  const m = new Map();
+  for (const x of list) {
+    const key = x.advisor ?? x.co_advisor ?? 'sem-orientador';
+    if (!m.has(key)) m.set(key, []);
+    m.get(key).push(x);
+  }
+  return [...m.entries()].sort((a, b) => b[1].length - a[1].length);
+};
+
+const total = all.length;
+const counts = Object.fromEntries(LEVELS.map((l) => [l.id, byLevel(l.id).length]));
+const firstYear = Math.min(...all.map((x) => x.start_year ?? x.end_year ?? 9999));
+---
+
+<Base title={T.title} lang={lang}>
+  <section class="stratum">
+    <div class="wrap">
+      <h1>{T.title}</h1>
+      <p class="lede">{T.lede(total, firstYear)}</p>
+      <p class="small muted">{T.note}</p>
+      {T.ptNote && <p class="small muted">{T.ptNote}</p>}
+
+      <div class="grid g-4" style="margin-top:2.5rem">
+        {LEVELS.map((l) => (
+          <a href={`#${l.id}`} style="text-decoration:none">
+            <div style="font-family:var(--sans);font-size:var(--t-2xl);font-weight:600">{counts[l.id]}</div>
+            <div class="muted small">{l.label}</div>
+          </a>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  {LEVELS.map((lvl) => {
+    const list = byLevel(lvl.id);
+    if (list.length === 0) return null;
+    return (
+      <section class="stratum stratum--sunk" id={lvl.id}>
+        <div class="wrap">
+          <h2>{lvl.label} <span class="muted" style="font-weight:400">({list.length})</span></h2>
+          {byAdvisor(list).map(([adv, students]) => (
+            <div style="margin-top:2.5rem">
+              <h3 class="small" style="border-bottom:2px solid var(--accent);padding-bottom:.4rem;display:inline-block">
+                {advisorName(adv)} <span class="muted">· {students.length}</span>
+              </h3>
+              <table class="tbl" style="margin-top:1rem">
+                <thead>
+                  <tr>
+                    <th style="width:22%">{T.name}</th>
+                    <th style="width:10%">{T.period}</th>
+                    <th>{T.work}</th>
+                    <th style="width:18%">{T.prog}</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  {students.map((s) => (
+                    <tr>
+                      <td>{s.name}</td>
+                      <td class="mono">
+                        {s.start_year && s.start_year !== s.end_year
+                          ? `${s.start_year}–${s.end_year}`
+                          : s.end_year ?? '—'}
+                      </td>
+                      <td>
+                        {s.thesis_title ? <span lang="pt">{s.thesis_title}</span> : <span class="muted">{T.tbc}</span>}
+                        {s.advisor && s.co_advisor && (
+                          <span class="muted small"><br />{T.coadv} {advisorName(s.co_advisor)}</span>
+                        )}
+                        {s.funding && <span class="muted small"> · {s.funding}</span>}
+                      </td>
+                      <td class="muted small">{programa(s.program, lang) ?? '—'}</td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+          ))}
+        </div>
+      </section>
+    );
+  })}
+
+  <section class="stratum">
+    <div class="wrap">
+      <p class="small muted">{T.source}</p>
+    </div>
+  </section>
+</Base>

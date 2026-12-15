@@ -1,0 +1,178 @@
+---
+import Base from '../../layouts/Base.astro';
+import tax from '../../data/taxonomy.json';
+import areas from '../../data/areas.json';
+import people from '../../data/people.json';
+import pubsData from '../../data/publications.json';
+import projects from '../../data/projects.json';
+import facilities from '../../data/facilities.json';
+import active from '../../data/students-active.json';
+import fs0 from '../../data/former-students.json';
+import fsM from '../../data/former-students-msc.json';
+import fsI from '../../data/former-students-ic.json';
+import { useLang } from '../../i18n.js';
+
+const { t, lang = 'pt' } = Astro.props;
+const { L, href: p } = useLang(lang);
+const en = lang === 'en';
+const T = en ? {
+  partOf: 'Part of', counts: (a, b, c) => `${a} articles · ${b} theses and student projects · ${c} projects`,
+  alsoAs: 'Also indexed as', areas: 'Areas', researchers: 'Researchers', noPeople: 'No faculty indexed under this term.',
+  labs: 'Facilities', projects: 'Projects', noProj: 'No project indexed under this term.',
+  training: 'Training in this topic', name: 'Name', level: 'Level', year: 'Year', work: 'Work',
+  since: 'since', tbc: 'title to be confirmed', adv: 'Supervisor', articles: 'Articles',
+  all: (n) => `See all ${n} articles on this topic`, noArt: 'No article indexed under this term',
+  noArtTxt: "Indexing matches each article's title against the term's synonyms. If you know of work that should appear here, a synonym is probably missing from the taxonomy.",
+  LABEL: { POSDOC: 'Postdoc', PHD: 'PhD', MSC: "Master's", TCC: 'Undergraduate thesis', IC: 'Undergraduate research' },
+} : {
+  partOf: 'Faz parte de', counts: (a, b, c) => `${a} artigos · ${b} trabalhos de formação · ${c} projetos`,
+  alsoAs: 'Também indexado como', areas: 'Áreas', researchers: 'Pesquisadores', noPeople: 'Nenhum docente indexado neste termo.',
+  labs: 'Laboratórios', projects: 'Projetos', noProj: 'Nenhum projeto indexado neste termo.',
+  training: 'Formação neste tema', name: 'Nome', level: 'Nível', year: 'Ano', work: 'Trabalho',
+  since: 'desde', tbc: 'título a confirmar', adv: 'Orientação', articles: 'Artigos',
+  all: (n) => `Ver todos os ${n} artigos deste tema`, noArt: 'Nenhum artigo indexado neste termo',
+  noArtTxt: 'A indexação cruza o título de cada artigo com os sinônimos do termo. Se você souber de trabalhos que deveriam aparecer aqui, provavelmente falta um sinônimo na taxonomia.',
+  LABEL: { POSDOC: 'Pós-doutorado', PHD: 'Doutorado', MSC: 'Mestrado', TCC: 'TCC', IC: 'Iniciação científica' },
+};
+const nm = (x) => (en ? x.en : x.pt);
+const quem = (id) => people.faculty.find((f) => f.id === id);
+
+// ex-alunos vêm dos três arquivos; os ativos, de students-active
+const toIc = (x) => ({ ...x, level: 'IC', end_year: x.years ? Math.max(...x.years) : x.year,
+                       start_year: x.years ? Math.min(...x.years) : x.year, thesis_title: x.title });
+const formados = [
+  ...(fs0.former ?? []),
+  ...(fsM.msc ?? []).map((x) => ({ ...x, level: 'MSC' })),
+  ...(fsI.ic ?? []).map(toIc),
+  ...(fsI.outras_areas ?? fsI.fora_do_escopo ?? []).map(toIc),
+];
+const ativos = ['postdocs', 'phd', 'msc', 'ic'].flatMap((k) =>
+  (active[k] ?? []).map((s) => ({ ...s, level: k.toUpperCase(), thesis_title: s.title, em_andamento: true })));
+
+const relAreas   = areas.areas.filter((a) => (t.areas ?? []).includes(a.id));
+const relPeople  = people.faculty.filter((f) => f.terms?.includes(t.id));
+const relPubs    = (pubsData.publications ?? []).filter((x) => x.terms?.includes(t.id))
+                     .sort((a, b) => b.year - a.year);
+const relProj    = (projects.projects ?? []).filter((x) => x.terms?.includes(t.id));
+const relLabs    = (facilities.facilities ?? []).filter((l) => l.techniques?.includes(t.id));
+const relTrab    = [...ativos, ...formados].filter((x) => x.terms?.includes(t.id))
+                     .sort((a, b) => (b.end_year ?? b.start_year ?? 0) - (a.end_year ?? a.start_year ?? 0));
+
+const facet = tax.facets.find((f) => f.id === t.facet);
+const wl = relAreas[0]?.laser_nm ?? 488;
+const narrower = tax.terms.filter((x) => x.broader === t.id);
+const broader = t.broader ? tax.terms.find((x) => x.id === t.broader) : null;
+const total = relPubs.length + relTrab.length + relProj.length;
+---
+
+<Base title={nm(t)} accent={wl} lang={lang}>
+  <section class="stratum">
+    <div class="wrap">
+      <p class="mono muted">{L(facet, 'label')}</p>
+      <h1>{nm(t)}</h1>
+      <p class="lede">{en ? t.pt : t.en}</p>
+
+      {broader && <p class="small muted">{T.partOf} <a href={p(`topics/${broader.id}/`)}>{nm(broader)}</a></p>}
+      {narrower.length > 0 && (
+        <div class="chips" style="margin-top:1rem">
+          {narrower.map((n) => <a class="chip" href={p(`topics/${n.id}/`)}>{nm(n)}</a>)}
+        </div>)}
+
+      {total > 0 && (
+        <p class="small muted" style="margin-top:1.5rem">{T.counts(relPubs.length, relTrab.length, relProj.length)}</p>)}
+
+      <p class="small muted" style="margin-top:1rem">{T.alsoAs}: {(t.syn ?? []).join(' · ')}</p>
+    </div>
+  </section>
+
+  {relAreas.length > 0 && (
+  <section class="stratum stratum--sunk">
+    <div class="wrap">
+      <h2>{T.areas}</h2>
+      <div class="areas" style="margin-top:1rem">
+        {relAreas.map((a) => (
+          <a class="area" href={p(`research/${a.id}/`)} style={`--wl:var(--nm-${a.laser_nm})`}>
+            <span class="area__nm">{a.laser_nm} nm</span>
+            <span><span class="area__name">{L(a, 'name')}</span></span>
+            <span></span>
+          </a>))}
+      </div>
+    </div>
+  </section>)}
+
+  <section class="stratum">
+    <div class="wrap grid g-2">
+      <div>
+        <h2>{T.researchers}</h2>
+        {relPeople.length > 0 ? (
+          <div class="chips" style="margin-top:1rem">
+            {relPeople.map((f) => <a class="chip" href={p(`people/${f.slug}/`)}>{f.name}</a>)}
+          </div>
+        ) : <p class="small muted">{T.noPeople}</p>}
+
+        {relLabs.length > 0 && (<>
+          <h2 style="margin-top:2.5rem">{T.labs}</h2>
+          <div class="chips" style="margin-top:1rem">
+            {relLabs.map((l) => <a class="chip" href={p(`facilities/#${l.id}`)}>{l.short}</a>)}
+          </div>
+        </>)}
+      </div>
+
+      <div>
+        <h2>{T.projects}</h2>
+        {relProj.length > 0 ? (
+          <ul class="small" style="margin-top:1rem">
+            {relProj.map((x) => (
+              <li style="margin-bottom:.6rem">{L(x, 'title')}
+                <span class="muted"> · {x.agency}</span></li>))}
+          </ul>
+        ) : <p class="small muted">{T.noProj}</p>}
+      </div>
+    </div>
+  </section>
+
+  {relTrab.length > 0 && (
+  <section class="stratum stratum--sunk">
+    <div class="wrap">
+      <h2>{T.training} <span class="muted" style="font-weight:400">({relTrab.length})</span></h2>
+      <table class="tbl" style="margin-top:1.5rem">
+        <thead><tr><th style="width:22%">{T.name}</th><th style="width:12%">{T.level}</th>
+          <th style="width:9%">{T.year}</th><th>{T.work}</th></tr></thead>
+        <tbody>
+          {relTrab.map((s) => (
+            <tr>
+              <td>{s.name}</td>
+              <td class="muted small">{T.LABEL[s.level] ?? s.level}</td>
+              <td class="mono">{s.em_andamento ? `${T.since} ${s.start_year}` : (s.end_year ?? '—')}</td>
+              <td>{s.thesis_title ?? <span class="muted">{T.tbc}</span>}
+                {s.advisor && <span class="muted small"><br />{T.adv}: {quem(s.advisor)?.name ?? '—'}</span>}</td>
+            </tr>))}
+        </tbody>
+      </table>
+    </div>
+  </section>)}
+
+  <section class="stratum">
+    <div class="wrap">
+      <h2>{T.articles} <span class="muted" style="font-weight:400">({relPubs.length})</span></h2>
+      {relPubs.length > 0 ? (<>
+        <ul class="small" style="margin-top:1.5rem;list-style:none;padding:0">
+          {relPubs.slice(0, 20).map((x) => (
+            <li style="padding:.7rem 0;border-bottom:1px solid var(--line)">
+              <span class="mono muted">{x.year}</span>{' '}
+              {x.url ? <a href={x.url} rel="noopener">{x.title}</a> : x.title}
+              {x.venue && <span class="muted"> · {x.venue}</span>}
+            </li>))}
+        </ul>
+        {relPubs.length > 20 && (
+          <p style="margin-top:1.5rem">
+            <a href={p(`publications/?tema=${t.id}`)}>{T.all(relPubs.length)}</a>
+          </p>)}
+      </>) : (
+        <div class="empty" style="margin-top:1rem">
+          <h3>{T.noArt}</h3>
+          <p>{T.noArtTxt}</p>
+        </div>)}
+    </div>
+  </section>
+</Base>

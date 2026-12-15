@@ -1,0 +1,586 @@
+{
+  "_doc": "Projetos com participacao de docentes do NANO. Fonte: planilha REDEMAT APCN 2026 — Panorama de Captacao por Professor (recorte 2021-2026), filtrada para os docentes do grupo.",
+  "projects": [
+    {
+      "id": "vale-multiescala",
+      "title_pt": "Modelagem de multiescala aplicada a processos de aglomeração a frio",
+      "agency": "Vale",
+      "call": "Centro de Tecnologia de Ferrosos",
+      "grant": null,
+      "status": "active",
+      "pi": "matos-matheus",
+      "team": [
+        "oliveira-alan",
+        "barboza-ana-paula"
+      ],
+      "period": "2023–2026",
+      "value_brl": 7392000,
+      "area": "computational-physics",
+      "summary_pt": "Desenvolver a competência do Centro de Tecnologia de Ferrosos em simulações computacionais multiescala — dinâmica molecular e primeiros princípios — para otimizar processos de aglomeração a frio de minério de ferro.",
+      "terms": [
+        "molecular-dynamics",
+        "dft",
+        "mining",
+        "mechanical-properties"
+      ]
+    },
+    {
+      "id": "inct-nanocarbono",
+      "title_pt": "Instituto Nacional de Ciência e Tecnologia em Nanocarbono e Materiais 2D",
+      "agency": "CNPq",
+      "call": "INCT",
+      "grant": "408649/2024-0",
+      "status": "active",
+      "pi": null,
+      "team": [
+        "matos-matheus",
+        "barboza-ana-paula",
+        "almeida-ive"
+      ],
+      "period": null,
+      "value_brl": 12173600,
+      "area": "computational-physics",
+      "summary_pt": null,
+      "terms": [
+        "graphene",
+        "2d-materials",
+        "nanowires"
+      ]
+    },
+    {
+      "id": "inct-renovacao-fapemig",
+      "title_pt": "Renovação FAPEMIG — INCT Nanocarbono",
+      "agency": "FAPEMIG",
+      "call": "INCT",
+      "grant": null,
+      "status": "verify",
+      "pi": null,
+      "team": [
+        "matos-matheus",
+        "almeida-ive",
+        "oliveira-alan",
+        "barboza-ana-paula"
+      ],
+      "period": null,
+      "value_brl": 5172933.38,
+      "area": "computational-physics",
+      "summary_pt": null,
+      "terms": [
+        "graphene",
+        "2d-materials"
+      ]
+    },
+    {
+      "id": "rede2d-red-00079-23",
+      "title_pt": "Rede Mineira de Pesquisa em Materiais Bidimensionais e suas Aplicações — Rede 2D",
+      "agency": "FAPEMIG",
+      "call": "Rede",
+      "grant": "RED-00079-23",
+      "status": "active",
+      "pi": null,
+      "team": [
+        "barboza-ana-paula",
+        "matos-matheus",
+        "oliveira-alan",
+        "almeida-ive"
+      ],
+      "period": "2024–2026",
+      "value_brl": 1998413.2,
+      "area": "nanomaterials",
+      "summary_pt": "Rede estadual dedicada a produzir materiais 2D novos e tradicionais com propriedades diversas, visando aplicações das engenharias à nanomedicina.",
+      "terms": [
+        "2d-materials",
+        "graphene",
+        "tmd",
+        "exfoliation"
+      ]
+    },
+    {
+      "id": "rede2d-red-00185-16",
+      "title_pt": "Estudos e aplicações de materiais 2D",
+      "agency": "FAPEMIG",
+      "call": "Rede",
+      "grant": "RED-00185-16",
+      "status": "verify",
+      "pi": null,
+      "team": [
+        "matos-matheus",
+        "barboza-ana-paula",
+        "almeida-ive",
+        "oliveira-alan"
+      ],
+      "period": null,
+      "value_brl": 1374143.25,
+      "area": "nanomaterials",
+      "summary_pt": null,
+      "terms": [
+        "2d-materials",
+        "graphene"
+      ]
+    },
+    {
+      "id": "minerais-abundantes",
+      "title_pt": "Novos materiais bidimensionais a partir de minerais abundantes: agregação de valor e aplicações estratégicas",
+      "agency": "FAPEMIG",
+      "call": null,
+      "grant": "APQ-01402-23",
+      "status": "active",
+      "pi": null,
+      "team": [
+        "matos-matheus",
+        "barboza-ana-paula"
+      ],
+      "period": "2023–2026",
+      "value_brl": 195412,
+      "area": "nanomaterials",
+      "summary_pt": "Obtenção de novos materiais 2D acessíveis, a partir de minerais abundantes, com propriedades variadas para aplicação industrial e biomédica.",
+      "terms": [
+        "2d-materials",
+        "exfoliation",
+        "mining",
+        "talc"
+      ]
+    },
+    {
+      "id": "pq-matos",
+      "title_pt": "Materiais 2D e moléculas orgânicas: estudo computacional com colaborações experimentais",
+      "agency": "CNPq",
+      "call": "Bolsa PQ",
+      "grant": null,
+      "status": "active",
+      "pi": "matos-matheus",
+      "team": [],
+      "period": "2023–2026",
+      "value_brl": 75600,
+      "area": "computational-physics",
+      "summary_pt": null,
+      "terms": [
+        "dft",
+        "2d-materials",
+        "organic-electronics"
+      ]
+    },
+    {
+      "id": "pq-matos-2020",
+      "title_pt": "Bolsa de Produtividade em Pesquisa",
+      "agency": "CNPq",
+      "call": "Chamada 09/2020",
+      "grant": "309740/2020-7",
+      "status": "verify",
+      "pi": "matos-matheus",
+      "team": [],
+      "period": null,
+      "value_brl": 39600,
+      "area": "computational-physics",
+      "summary_pt": null,
+      "terms": [
+        "dft"
+      ]
+    },
+    {
+      "id": "nanomanipulacao",
+      "title_pt": "Modulação de propriedades de materiais bidimensionais via nanomanipulação mecânica",
+      "agency": "CNPq",
+      "call": null,
+      "grant": "409719/2023-4",
+      "status": "active",
+      "pi": "matos-matheus",
+      "team": [],
+      "period": "2023–2026",
+      "value_brl": 130000,
+      "area": "scanning-probe-microscopy",
+      "summary_pt": null,
+      "terms": [
+        "2d-materials",
+        "strain",
+        "spm",
+        "electromechanical"
+      ]
+    },
+    {
+      "id": "simulacoes-multiescala-quanticos",
+      "title_pt": "Simulações multiescala de materiais quânticos para colaboração experimental: estados excitados e propriedades vibracionais e mecânicas",
+      "agency": "FAPEMIG",
+      "call": null,
+      "grant": "APQ-06083-25",
+      "status": "active",
+      "pi": "matos-matheus",
+      "team": [],
+      "period": "2025–2026",
+      "value_brl": 106900.58,
+      "area": "computational-physics",
+      "summary_pt": "Integrar DFT, GW-BSE e aprendizado de máquina a experimentos em materiais 2D e quânticos.",
+      "terms": [
+        "dft",
+        "2d-materials",
+        "phonons",
+        "mechanical-properties",
+        "excitons"
+      ]
+    },
+    {
+      "id": "mofs",
+      "title_pt": "MOFs: produção e aplicação em tecnologias emergentes",
+      "agency": "FAPEMIG",
+      "call": null,
+      "grant": "APQ-03469-25",
+      "status": "active",
+      "pi": null,
+      "team": [
+        "matos-matheus"
+      ],
+      "period": "2025–2026",
+      "value_brl": 368102.93,
+      "area": "computational-physics",
+      "summary_pt": null,
+      "terms": [
+        "molecular-dynamics",
+        "diffusion",
+        "energy"
+      ]
+    },
+    {
+      "id": "celulas-solares",
+      "title_pt": "Estudo das interações entre moléculas orgânicas e nanomateriais de carbono para aplicação em células solares",
+      "agency": "FAPEMIG",
+      "call": null,
+      "grant": "APQ-01607-22",
+      "status": "active",
+      "pi": null,
+      "team": [
+        "matos-matheus"
+      ],
+      "period": "2022–2026",
+      "value_brl": null,
+      "area": "computational-physics",
+      "summary_pt": null,
+      "terms": [
+        "dft",
+        "organic-electronics",
+        "graphene",
+        "energy"
+      ]
+    },
+    {
+      "id": "plataformas-biofuncionais",
+      "title_pt": "Plataformas nanoestruturadas híbridas inteligentes: design, síntese e avaliação de sistemas biofuncionais para aplicações tecnológicas",
+      "agency": "FAPEMIG",
+      "call": null,
+      "grant": "APQ-03436-26",
+      "status": "verify",
+      "pi": null,
+      "team": [
+        "matos-matheus"
+      ],
+      "period": null,
+      "value_brl": 330619.2,
+      "area": "computational-physics",
+      "summary_pt": null,
+      "terms": [
+        "biophysics",
+        "self-assembly",
+        "quantum-dots"
+      ]
+    },
+    {
+      "id": "primeiros-principios-nanoestruturas",
+      "title_pt": "Estudo de primeiros princípios de nanoestruturas: abordagem teórica e colaborações teórico-experimentais",
+      "agency": "FAPEMIG",
+      "call": "CEX",
+      "grant": "APQ-02202-17",
+      "status": "completed",
+      "pi": "matos-matheus",
+      "team": [],
+      "period": "2017–2024",
+      "value_brl": 45675,
+      "area": "computational-physics",
+      "summary_pt": null,
+      "terms": [
+        "dft",
+        "2d-materials"
+      ]
+    },
+    {
+      "id": "banda-g-grafeno",
+      "title_pt": "Banda G em dobras de grafeno por dinâmica molecular",
+      "agency": "CNPq",
+      "call": "Bolsa PQ-2",
+      "grant": null,
+      "status": "active",
+      "pi": "oliveira-alan",
+      "team": [],
+      "period": "2023–2026",
+      "value_brl": 87000,
+      "area": "computational-physics",
+      "summary_pt": "Correlacionar morfologia, strain/stress e assinatura Raman da banda G em grafeno dobrado.",
+      "terms": [
+        "molecular-dynamics",
+        "graphene",
+        "raman",
+        "phonons",
+        "strain"
+      ]
+    },
+    {
+      "id": "dessalinizacao-nanotubos",
+      "title_pt": "Dessalinização de água por meio de nanotubos deformados na presença de campo elétrico",
+      "agency": "FAPEMIG",
+      "call": "CEX PPM",
+      "grant": "00715-17",
+      "status": "completed",
+      "pi": "oliveira-alan",
+      "team": [],
+      "period": "2017–2023",
+      "value_brl": 50400,
+      "area": "computational-physics",
+      "summary_pt": null,
+      "terms": [
+        "molecular-dynamics",
+        "nanowires",
+        "diffusion",
+        "energy"
+      ]
+    },
+    {
+      "id": "spm-modificacao-2d",
+      "title_pt": "Microscopia de varredura por sonda aplicada à modificação controlada de materiais 2D",
+      "agency": "FAPEMIG",
+      "call": "Universal",
+      "grant": "APQ-00967-18",
+      "status": "completed",
+      "pi": "barboza-ana-paula",
+      "team": [],
+      "period": "2018–2024",
+      "value_brl": 34639.5,
+      "area": "scanning-probe-microscopy",
+      "summary_pt": "Investigação e modificação das propriedades de materiais bidimensionais e heteroestruturas por SPM, pressão, campo elétrico e simulações computacionais.",
+      "terms": [
+        "spm",
+        "afm",
+        "2d-materials",
+        "heterostructures",
+        "strain"
+      ]
+    },
+    {
+      "id": "spm-novos-2d",
+      "title_pt": "Microscopia de varredura por sonda aplicada ao estudo de novos materiais bidimensionais",
+      "agency": "CNPq",
+      "call": null,
+      "grant": null,
+      "status": "active",
+      "pi": "barboza-ana-paula",
+      "team": [],
+      "period": "2024–2026",
+      "value_brl": 39600,
+      "area": "scanning-probe-microscopy",
+      "summary_pt": "Caracterização nanoestrutural e de propriedades de nanomateriais por técnicas de sonda local.",
+      "terms": [
+        "spm",
+        "afm",
+        "2d-materials"
+      ]
+    },
+    {
+      "id": "camara-umidade",
+      "title_pt": "Construção de uma câmara de controle de umidade para o estudo de propriedades elétricas de nanomateriais por microscopia de varredura por sonda",
+      "agency": "CNPq",
+      "call": null,
+      "grant": null,
+      "status": "verify",
+      "pi": "barboza-ana-paula",
+      "team": [],
+      "period": null,
+      "value_brl": null,
+      "area": "scanning-probe-microscopy",
+      "summary_pt": "A SPM permite medir diferentes tipos de interação entre a ponta do microscópio e a amostra, obtendo informações morfológicas, elétricas e mecânicas em alta resolução.",
+      "terms": [
+        "spm",
+        "afm",
+        "electronic-properties"
+      ]
+    },
+    {
+      "id": "mos2-eletro-opticas",
+      "title_pt": "Estudo da modulação de propriedades eletro-ópticas de dissulfeto de molibdênio com moléculas oticamente ativas",
+      "agency": "CNPq",
+      "call": null,
+      "grant": null,
+      "status": "verify",
+      "pi": "barboza-ana-paula",
+      "team": [],
+      "period": null,
+      "value_brl": null,
+      "area": "scanning-probe-microscopy",
+      "summary_pt": "A SPM é usada como técnica principal para investigar estruturas auto-construídas em contato com materiais bidimensionais, com avaliação conjunta por Raman e fotoluminescência.",
+      "terms": [
+        "spm",
+        "tmd",
+        "self-assembly",
+        "optical-properties",
+        "raman",
+        "photoluminescence"
+      ]
+    },
+    {
+      "id": "producao-2d-modificados",
+      "title_pt": "Produção e caracterização de materiais 2D modificados",
+      "agency": "CNPq",
+      "call": null,
+      "grant": null,
+      "status": "verify",
+      "pi": null,
+      "team": [
+        "barboza-ana-paula"
+      ],
+      "period": null,
+      "value_brl": 146971.73,
+      "area": "nanomaterials",
+      "summary_pt": "Produção escalável e controle de propriedades de materiais 2D, por modificações físicas e estruturais.",
+      "terms": [
+        "2d-materials",
+        "exfoliation",
+        "doping"
+      ]
+    },
+    {
+      "id": "biocompositos-talco",
+      "title_pt": "Biocompósitos nanoestruturados com talco 2D para regeneração óssea: inovação biomédica e valorização mineral",
+      "agency": "FAPEMIG",
+      "call": null,
+      "grant": "APQ-03032-25",
+      "status": "verify",
+      "pi": "manhabosco-taise",
+      "team": [],
+      "period": null,
+      "value_brl": 449754,
+      "area": "films-and-surfaces",
+      "summary_pt": null,
+      "terms": [
+        "talc",
+        "biophysics",
+        "hydroxyapatite",
+        "2d-materials",
+        "mining"
+      ]
+    },
+    {
+      "id": "revestimentos-rejeito-fosfatico",
+      "title_pt": "Desenvolvimento e caracterização de revestimentos compósitos com incorporação de rejeito magnético obtido a partir do beneficiamento da rocha fosfática",
+      "agency": "FAPEMIG",
+      "call": null,
+      "grant": null,
+      "status": "verify",
+      "pi": "manhabosco-taise",
+      "team": [],
+      "period": null,
+      "value_brl": 76475.82,
+      "area": "films-and-surfaces",
+      "summary_pt": null,
+      "terms": [
+        "thin-films",
+        "corrosion",
+        "magnetic-properties",
+        "mining"
+      ]
+    },
+    {
+      "id": "eletrodeposicao-niquel",
+      "title_pt": "Aprimoramento do processo de eletrodeposição de revestimentos de níquel e revestimentos compósitos de níquel/niguard",
+      "agency": "Fundação Gorceix",
+      "call": null,
+      "grant": null,
+      "status": "verify",
+      "pi": "manhabosco-taise",
+      "team": [],
+      "period": null,
+      "value_brl": 20000,
+      "area": "films-and-surfaces",
+      "summary_pt": null,
+      "terms": [
+        "electrodeposition",
+        "thin-films",
+        "corrosion"
+      ]
+    },
+    {
+      "id": "colaboracao-teorico-experimental",
+      "title_pt": "Consolidação e fortalecimento da colaboração teórico-experimental na UFOP",
+      "agency": "FAPEMIG",
+      "call": null,
+      "grant": null,
+      "status": "active",
+      "pi": null,
+      "team": [
+        "manhabosco-taise"
+      ],
+      "period": "2018–2026",
+      "value_brl": 50400,
+      "area": "films-and-surfaces",
+      "summary_pt": "Integrar modelagem, experimentação e caracterização avançada em materiais.",
+      "terms": [
+        "dft",
+        "molecular-dynamics",
+        "thin-films"
+      ]
+    },
+    {
+      "id": "universal-2021-ive",
+      "title_pt": "Chamada Universal CNPq/MCTI/FNDCT 18/2021",
+      "agency": "CNPq",
+      "call": "Universal",
+      "grant": "407032/2021-5",
+      "status": "verify",
+      "pi": null,
+      "team": [
+        "almeida-ive"
+      ],
+      "period": null,
+      "value_brl": 188000,
+      "area": "nanomaterials",
+      "summary_pt": null,
+      "terms": [
+        "cvd",
+        "2d-materials"
+      ]
+    },
+    {
+      "id": "biocombustiveis-nanoview",
+      "title_pt": "Desenvolvimento de uma plataforma nanoestruturada portátil e de baixo custo para monitoramento e controle de qualidade de biocombustíveis",
+      "agency": "FAPEMIG",
+      "call": "Compete Minas — Tríplice Hélice",
+      "grant": "APQ-01048-23",
+      "status": "verify",
+      "pi": null,
+      "team": [
+        "almeida-ive"
+      ],
+      "period": null,
+      "value_brl": 440000,
+      "area": "nanomaterials",
+      "summary_pt": "Plataforma nanoestruturada portátil para controle de qualidade de biocombustíveis, em parceria com a start-up NanoView Nanotecnologia.",
+      "terms": [
+        "sensors",
+        "nanoelectronics",
+        "energy"
+      ]
+    },
+    {
+      "id": "sbf-outono",
+      "title_pt": "Encontro de Outono da Sociedade Brasileira de Física",
+      "agency": "FAPEMIG",
+      "call": "Organização de evento",
+      "grant": "OET-00385-22",
+      "status": "completed",
+      "pi": null,
+      "team": [
+        "matos-matheus"
+      ],
+      "period": null,
+      "value_brl": 94721.6,
+      "area": null,
+      "summary_pt": null,
+      "terms": []
+    }
+  ]
+}

@@ -1,0 +1,141 @@
+---
+// Carrossel de imagens. Lê os arquivos de public/media/carrossel/ no build;
+// legendas opcionais em src/data/carrossel.json.
+import fs from 'node:fs';
+import path from 'node:path';
+import cfg from '../data/carrossel.json';
+import { useLang } from '../i18n.js';
+
+const { lang = 'pt', title = null } = Astro.props;
+const { asset } = useLang(lang);
+const en = lang === 'en';
+
+const PASTA = path.join(process.cwd(), 'public', 'media', 'carrossel');
+const arquivos = fs.existsSync(PASTA)
+  ? fs.readdirSync(PASTA).filter((f) => /\.(jpe?g|png|webp|gif|avif)$/i.test(f) && !f.startsWith('_'))
+      .sort((a, b) => b.localeCompare(a))
+  : [];
+const slides = arquivos.map((f) => {
+  const m = cfg.itens?.[f] ?? {};
+  return {
+    src: asset(`media/carrossel/${encodeURIComponent(f)}`),
+    rotulo: en ? m.rotulo_en ?? m.rotulo_pt : m.rotulo_pt,
+    legenda: en ? m.legenda_en ?? m.legenda_pt : m.legenda_pt,
+    link: m.link ?? null,
+  };
+});
+const ms = Math.max(2, Number(cfg.intervalo_s) || 4) * 1000;
+const L = en
+  ? { prev: 'Previous image', next: 'Next image', go: 'Go to image', pause: 'Pause', play: 'Play', region: 'Image highlights' }
+  : { prev: 'Imagem anterior', next: 'Próxima imagem', go: 'Ir para a imagem', pause: 'Pausar', play: 'Continuar', region: 'Destaques em imagens' };
+---
+{slides.length > 0 && (
+<div class="car" data-ms={ms} data-pause={L.pause} data-play={L.play} role="region" aria-roledescription="carousel" aria-label={title ?? L.region}>
+  {title && <h2 class="car__title">{title}</h2>}
+  <div class="car__stage">
+    {slides.map((s, i) => (
+      <figure class="car__slide" data-i={i} aria-hidden={i === 0 ? 'false' : 'true'} aria-roledescription="slide" aria-label={`${i + 1} / ${slides.length}`}>
+        <div class="car__img">
+          {s.link
+            ? <a href={s.link} rel="noopener" tabindex={i === 0 ? undefined : '-1'}><img src={s.src} alt={s.legenda ?? ''} loading={i === 0 ? 'eager' : 'lazy'} /></a>
+            : <img src={s.src} alt={s.legenda ?? ''} loading={i === 0 ? 'eager' : 'lazy'} />}
+        </div>
+        {(s.rotulo || s.legenda) && (
+          <figcaption class="car__cap">
+            {s.rotulo && <span class="car__rot">{s.rotulo}</span>}
+            {s.legenda && <span class="car__leg">{s.legenda}</span>}
+          </figcaption>)}
+      </figure>))}
+  </div>
+  {slides.length > 1 && (
+    <div class="car__ctl">
+      <button class="iconbtn car__prev" aria-label={L.prev}>←</button>
+      <div class="car__dots">
+        {slides.map((_, i) => <button class="car__dot" aria-label={`${L.go} ${i + 1}`} aria-current={i === 0 ? 'true' : undefined} data-i={i}></button>)}
+      </div>
+      <button class="iconbtn car__next" aria-label={L.next}>→</button>
+      <button class="iconbtn car__pp" aria-label={L.pause}>❚❚</button>
+    </div>)}
+</div>)}
+
+<script>
+  document.querySelectorAll<HTMLElement>('.car').forEach((car) => {
+    const slides = [...car.querySelectorAll<HTMLElement>('.car__slide')];
+    const dots = [...car.querySelectorAll<HTMLElement>('.car__dot')];
+    const pp = car.querySelector<HTMLButtonElement>('.car__pp');
+    if (slides.length < 2) return;
+    const ms = Number(car.dataset.ms) || 4000;
+    const reduz = matchMedia('(prefers-reduced-motion: reduce)').matches;
+    let i = 0, timer: number | undefined, pausado = reduz, hover = false;
+
+    const ir = (n: number) => {
+      i = (n + slides.length) % slides.length;
+      slides.forEach((s, k) => {
+        s.setAttribute('aria-hidden', String(k !== i));
+        s.querySelectorAll('a').forEach((a) => (k === i ? a.removeAttribute('tabindex') : a.setAttribute('tabindex', '-1')));
+      });
+      dots.forEach((d, k) => (k === i ? d.setAttribute('aria-current', 'true') : d.removeAttribute('aria-current')));
+    };
+    const tocar = () => {
+      clearInterval(timer);
+      if (!pausado && !hover && !document.hidden) timer = window.setInterval(() => ir(i + 1), ms);
+    };
+    const marcarPP = () => {
+      if (!pp) return;
+      pp.textContent = pausado ? '▶' : '❚❚';
+      pp.setAttribute('aria-label', pausado ? car.dataset.play! : car.dataset.pause!);
+    };
+
+    car.querySelector('.car__prev')?.addEventListener('click', () => { ir(i - 1); tocar(); });
+    car.querySelector('.car__next')?.addEventListener('click', () => { ir(i + 1); tocar(); });
+    dots.forEach((d) => d.addEventListener('click', () => { ir(Number(d.dataset.i)); tocar(); }));
+    pp?.addEventListener('click', () => { pausado = !pausado; marcarPP(); tocar(); });
+    car.addEventListener('mouseenter', () => { hover = true; tocar(); });
+    car.addEventListener('mouseleave', () => { hover = false; tocar(); });
+    car.addEventListener('focusin', () => { hover = true; tocar(); });
+    car.addEventListener('focusout', () => { hover = false; tocar(); });
+    document.addEventListener('visibilitychange', tocar);
+    // deslizar no celular
+    let x0: number | null = null;
+    car.addEventListener('touchstart', (e) => { x0 = e.touches[0].clientX; }, { passive: true });
+    car.addEventListener('touchend', (e) => {
+      if (x0 === null) return;
+      const dx = e.changedTouches[0].clientX - x0; x0 = null;
+      if (Math.abs(dx) > 40) { ir(i + (dx < 0 ? 1 : -1)); tocar(); }
+    });
+    marcarPP(); tocar();
+  });
+</script>
+
+<style>
+  /* A imagem aparece no tamanho natural (altura fixa, largura proporcional),
+     sem faixas; a legenda ocupa o espaço ao lado, sobre o fundo da página. */
+  .car__title { margin-bottom: 1.2rem; }
+  .car__stage { position: relative; height: clamp(340px, 42vw, 540px); }
+  .car__slide { position: absolute; inset: 0; margin: 0; opacity: 0; transition: opacity .8s ease;
+    display: flex; align-items: stretch; gap: clamp(1.5rem, 4vw, 3.5rem); pointer-events: none; }
+  .car__slide[aria-hidden='false'] { opacity: 1; pointer-events: auto; }
+  .car__img { flex: 0 1 auto; height: 100%; max-width: 68%; display: flex; }
+  .car__img a { display: flex; height: 100%; }
+  .car__img img { height: 100%; width: auto; max-width: 100%; object-fit: contain; object-position: left center;
+    display: block; border-radius: 2px; }
+  .car__cap { flex: 1 1 0; min-width: 0; display: flex; flex-direction: column; justify-content: center; gap: .8rem;
+    font-family: var(--sans); max-width: 46ch; }
+  .car__rot { font-size: var(--t-xs); letter-spacing: .08em; text-transform: uppercase; color: var(--accent); font-weight: 600; }
+  .car__leg { font-family: var(--serif); font-size: var(--t-l); line-height: 1.45; }
+  .car__ctl { display: flex; align-items: center; gap: .6rem; margin-top: 1.1rem; }
+  .car__dots { display: flex; gap: .4rem; margin-inline: .3rem; }
+  .car__dot { width: 9px; height: 9px; padding: 0; border-radius: 50%; border: 1px solid var(--line-firm); background: transparent; cursor: pointer; }
+  .car__dot[aria-current='true'] { background: var(--accent); border-color: var(--accent); }
+  .car__pp { margin-left: auto; min-width: 2.4rem; }
+  @media (max-width: 760px) {
+    .car__stage { height: auto; aspect-ratio: 3 / 5; }
+    .car__slide { flex-direction: column; gap: 1rem; }
+    .car__img { height: auto; max-width: 100%; flex: 1 1 0; min-height: 0; justify-content: center; }
+    .car__img a { height: auto; }
+    .car__img img { height: 100%; max-height: 100%; object-position: center; }
+    .car__cap { flex: 0 0 auto; justify-content: flex-start; }
+    .car__leg { font-size: var(--t-s); }
+  }
+  @media (prefers-reduced-motion: reduce) { .car__slide { transition: none; } }
+</style>
