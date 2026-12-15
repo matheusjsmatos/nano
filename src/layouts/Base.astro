@@ -10,7 +10,7 @@ const desc = description ?? t('site.desc');
 const here = Astro.url.pathname.replace(/\/$/, '') || '/';
 const alt = altPath(Astro.url.pathname);
 const LOGO = asset('media/brand/nano-logo.png');
-const nav = ['research', 'people', 'publications', 'projects', 'facilities', 'international', 'awards', 'news', 'about']
+const nav = ['research', 'people', 'publications', 'projects', 'facilities', 'international', 'outreach', 'news', 'about']
   .map((k) => [t(`nav.${k}`), p(`${k}/`)]);
 ---
 <!doctype html>
@@ -98,6 +98,7 @@ const nav = ['research', 'people', 'publications', 'projects', 'facilities', 'in
           <li><a href={p('facilities/')}>{t('nav.facilities')}</a></li>
           <li><a href={p('awards/')}>{t('nav.awards')}</a></li>
           <li><a href={p('international/')}>{t('ftr.intl')}</a></li>
+          <li><a href={p('outreach/')}>{t('ftr.outreach')}</a></li>
         </ul></div>
         <div><h4>{t('ftr.contact')}</h4><ul>
           <li><a href={p('join-us/')}>{t('ftr.join')}</a></li>

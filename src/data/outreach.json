@@ -1,0 +1,26 @@
+{
+  "_doc": "Divulgação científica. 'channels': canais do grupo, dos laboratórios e dos pesquisadores. Campos: platform (instagram | youtube | linkedin | github | tiktok | site | podcast | outro), handle, url, owner ('group', o id de um laboratório em facilities.json, ou o id de um docente em people.json), description_pt/_en (opcional). 'actions' são montadas automaticamente a partir das notícias com category 'outreach' ou 'event' em news.json — para incluir uma ação, publique a notícia lá.",
+
+  "intro_pt": "Ciência também se faz para fora do laboratório. Aqui estão os canais em que o NANO, seus laboratórios e pesquisadores compartilham o que fazem — de tutoriais de simulação a bastidores de experimentos — e as ações de divulgação do grupo.",
+  "intro_en": "Science is also made outside the lab. These are the channels where NANO, its laboratories and researchers share what they do — from simulation tutorials to behind-the-scenes experiments — and the group's outreach activities.",
+
+  "channels": [
+    { "platform": "instagram", "handle": "@nanoufop", "url": "https://www.instagram.com/nanoufop/", "owner": "group",
+      "description_pt": "O dia a dia do grupo: artigos, defesas, eventos e a vida no laboratório.",
+      "description_en": "Day-to-day life in the group: papers, defenses, events and life in the lab." },
+    { "platform": "linkedin", "handle": "NANO UFOP", "url": "https://www.linkedin.com/company/144213459/", "owner": "group",
+      "description_pt": "Notícias institucionais, oportunidades e parcerias.",
+      "description_en": "Institutional news, opportunities and partnerships." },
+
+    { "platform": "instagram", "handle": "@lab.microscopia", "url": "https://www.instagram.com/lab.microscopia/", "owner": "lab-microscopia" },
+    { "platform": "instagram", "handle": "@led.ufop", "url": "https://www.instagram.com/led.ufop/", "owner": "led" },
+    { "platform": "instagram", "handle": "@scnanolab", "url": "https://www.instagram.com/scnanolab/", "owner": "scnano" },
+
+    { "platform": "youtube", "handle": "@mjsmatos", "url": "https://www.youtube.com/@mjsmatos", "owner": "matos-matheus",
+      "description_pt": "Tutoriais de física computacional e simulação de materiais.",
+      "description_en": "Tutorials on computational physics and materials simulation." },
+    { "platform": "github", "handle": "matheusjsmatos", "url": "https://github.com/matheusjsmatos", "owner": "matos-matheus",
+      "description_pt": "Códigos, scripts e materiais de apoio dos tutoriais.",
+      "description_en": "Code, scripts and supporting material for the tutorials." }
+  ]
+}

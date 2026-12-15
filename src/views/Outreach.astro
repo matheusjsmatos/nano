@@ -1,0 +1,130 @@
+---
+// Divulgação científica (pt e en). Canais em src/data/outreach.json;
+// ações vêm das notícias de divulgação/evento em news.json.
+import Base from '../layouts/Base.astro';
+import data from '../data/outreach.json';
+import news from '../data/news.json';
+import people from '../data/people.json';
+import facilities from '../data/facilities.json';
+import areas from '../data/areas.json';
+import { useLang } from '../i18n.js';
+
+const { lang = 'pt' } = Astro.props;
+const { L, href: p, asset, t } = useLang(lang);
+const en = lang === 'en';
+const T = en ? {
+  title: 'Science outreach', group: 'NANO group', labs: 'Laboratories', people: 'Researchers',
+  actions: 'Outreach activities', all: 'See all news', follow: 'Follow',
+  noActions: 'Outreach activities will appear here as they are published in the news board.',
+  invite: 'Do you run a channel connected to the group? Send us the link and we will add it here.',
+} : {
+  title: 'Divulgação científica', group: 'Grupo NANO', labs: 'Laboratórios', people: 'Pesquisadores',
+  actions: 'Ações de divulgação', all: 'Ver todas as notícias', follow: 'Seguir',
+  noActions: 'As ações de divulgação aparecem aqui à medida que forem publicadas no mural de notícias.',
+  invite: 'Mantém um canal ligado ao grupo? Mande o link e a gente inclui aqui.',
+};
+const PLAT = {
+  instagram: 'Instagram', youtube: 'YouTube', linkedin: 'LinkedIn', github: 'GitHub',
+  tiktok: 'TikTok', site: 'Site', podcast: 'Podcast', outro: en ? 'Other' : 'Outro',
+};
+const lab = (id) => facilities.facilities.find((f) => f.id === id);
+const doc = (id) => people.faculty.find((f) => f.id === id);
+const corArea = (id) => areas.areas.find((a) => a.id === id)?.laser_nm ?? 488;
+
+const enriquece = (c) => {
+  const l = lab(c.owner), d = doc(c.owner);
+  return {
+    ...c,
+    quem: c.owner === 'group' ? 'NANO' : l ? (en ? l.name_en ?? l.name : l.name) : d?.name ?? c.owner,
+    logo: c.owner === 'group' ? 'media/brand/nano-logo.png' : l?.logo ?? null,
+    foto: d?.photo ?? null,
+    perfil: d ? p(`people/${d.slug}/`) : null,
+    cor: l ? corArea(l.area) : d ? corArea(d.head_of[0]) : 488,
+    desc: L(c, 'description'),
+  };
+};
+const canais = data.channels.map(enriquece);
+const doGrupo = canais.filter((c) => c.owner === 'group');
+const dosLabs = canais.filter((c) => lab(c.owner));
+const dasPessoas = canais.filter((c) => doc(c.owner));
+
+const acoes = news.news
+  .filter((n) => ['outreach', 'event'].includes(n.category))
+  .sort((a, b) => (b.date ?? '').localeCompare(a.date ?? ''));
+const ptLang = (n, f) => en && !n[`${f}_en`] ? 'pt' : undefined;
+---
+<Base title={T.title} lang={lang}>
+  <section class="stratum">
+    <div class="wrap">
+      <h1>{T.title}</h1>
+      <p class="lede">{L(data, 'intro')}</p>
+    </div>
+  </section>
+
+  {[[T.group, doGrupo], [T.labs, dosLabs], [T.people, dasPessoas]].map(([titulo, lista], k) => lista.length > 0 && (
+    <section class={`stratum${k % 2 === 0 ? ' stratum--sunk' : ''}`}>
+      <div class="wrap">
+        <h2>{titulo}</h2>
+        <ul class="canais">
+          {lista.map((c) => (
+            <li class="canal" style={`--c:var(--nm-${c.cor})`}>
+              <a class="canal__link" href={c.url} rel="noopener me" target="_blank">
+                <span class="canal__plat">{PLAT[c.platform] ?? c.platform}</span>
+                <span class="canal__handle">{c.handle}</span>
+              </a>
+              <div class="canal__quem">
+                {c.foto ? <img src={asset(c.foto)} alt="" class="canal__av" loading="lazy" />
+                  : c.logo ? <img src={asset(c.logo)} alt="" class="canal__logo" loading="lazy" /> : null}
+                {c.perfil ? <a href={c.perfil}>{c.quem}</a> : <span>{c.quem}</span>}
+              </div>
+              {c.desc && <p class="canal__desc">{c.desc}</p>}
+              <a class="canal__cta" href={c.url} rel="noopener" target="_blank" aria-hidden="true" tabindex="-1">{T.follow} →</a>
+            </li>))}
+        </ul>
+      </div>
+    </section>))}
+
+  <section class="stratum">
+    <div class="wrap">
+      <h2>{T.actions}</h2>
+      {acoes.length === 0 ? <p class="muted">{T.noActions}</p> : (<>
+        {en && acoes.some((n) => !n.title_en) && <p class="muted small">{t('pt.only')}</p>}
+        <div class="grid g-3" style="margin-top:1.2rem">
+          {acoes.map((n) => (
+            <article class="card">
+              {n.image && <img class={`acao__img${n.image_fit === 'contain' ? ' acao__img--contain' : ''}`} src={asset(n.image)} alt="" loading="lazy" />}
+              <div class="card__meta mono">{n.date ?? ''}</div>
+              <h3 style="margin-top:.3rem" lang={ptLang(n, 'title')}>{L(n, 'title')}</h3>
+              {L(n, 'summary') && <p class="small" lang={ptLang(n, 'summary')}>{L(n, 'summary').length > 260 ? L(n, 'summary').slice(0, 250).replace(/\s+\S*$/, '') + '…' : L(n, 'summary')}</p>}
+              {n.link && <p class="small" style="margin:0"><a href={n.link} rel="noopener">{(en ? n.link_label_en : n.link_label_pt) ?? (en ? 'Read more' : 'Saiba mais')} →</a></p>}
+            </article>))}
+        </div>
+      </>)}
+      <p style="margin-top:1.5rem"><a href={p('news/')}>{T.all}</a></p>
+      <p class="muted small" style="margin-top:2rem">{T.invite}</p>
+    </div>
+  </section>
+</Base>
+
+<style>
+  .canais { list-style: none; padding: 0; margin: 1.2rem 0 0; display: grid; gap: 1.2rem;
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 260px), 1fr)); }
+  .canal { position: relative; border: 1px solid var(--line); border-top: 3px solid var(--c); background: var(--paper-lift);
+    padding: 1.1rem 1.15rem 1rem; border-radius: 2px; display: flex; flex-direction: column; gap: .55rem;
+    transition: transform .18s ease, box-shadow .18s ease; }
+  .canal:hover { transform: translateY(-2px); box-shadow: 0 6px 18px rgba(0,0,0,.08); }
+  .canal__link { text-decoration: none; display: flex; flex-direction: column; gap: .15rem; }
+  .canal__link::after { content: ''; position: absolute; inset: 0; } /* cartão inteiro clicável */
+  .canal__plat { font-family: var(--sans); font-size: var(--t-xs); font-weight: 600; letter-spacing: .08em; text-transform: uppercase; color: var(--c); }
+  .canal__handle { font-family: var(--mono); font-size: var(--t-m); font-weight: 500; }
+  .canal__quem { display: flex; align-items: center; gap: .5rem; font-family: var(--sans); font-size: var(--t-s); color: var(--slate); }
+  .canal__quem a { position: relative; z-index: 1; color: inherit; }
+  .canal__av { width: 26px; height: 26px; border-radius: 50%; object-fit: cover; }
+  .canal__logo { height: 22px; width: auto; max-width: 70px; object-fit: contain; }
+  [data-theme='dark'] .canal__logo { background: #F2F0EC; padding: 2px 4px; border-radius: 2px; }
+  .canal__desc { font-family: var(--sans); font-size: var(--t-s); margin: 0; }
+  .canal__cta { font-family: var(--sans); font-size: var(--t-xs); color: var(--c); text-decoration: none; margin-top: auto; }
+  .acao__img { display: block; width: calc(100% + 2.3rem); max-width: none; margin: -1.15rem -1.15rem 1rem;
+    aspect-ratio: 3 / 1; object-fit: cover; border-bottom: 1px solid var(--line); }
+  .acao__img--contain { aspect-ratio: 4 / 3; object-fit: contain; background: var(--paper-sunk); padding: .8rem 0; }
+</style>
